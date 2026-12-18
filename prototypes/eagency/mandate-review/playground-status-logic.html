@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status and timeline playground – Mandate Review</title>
+<link rel="stylesheet" href="PSSD/wwwroot/bootstrap.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+<style>
+:root{
+  --teal-950:#00332e; --teal-900:#004d40; --teal-700:#006060; --teal-500:#317773; --teal-50:#e6f2f1;
+  --ink:#1a1a1a; --ink-2:#3e4848; --ink-3:#535959; --line:#cccccc; --line-2:#e6e6e6; --page:#fff; --panel:#e6e6e6;
+  --focus:#1a1a1a; --error:#b3120c; --error-bg:#fdecea;
+  --radius:6px; --shadow:0 1px 2px rgba(0,40,40,.06),0 2px 8px rgba(0,40,40,.06);
+}
+html{font-size:16px}
+body{font-family:Raleway,"Open Sans","Helvetica Neue",Helvetica,sans-serif;font-size:1rem;line-height:1.5;color:var(--ink);background:var(--page);margin:0}
+h1,h2,h3{font-family:inherit;color:var(--ink);margin-top:0;letter-spacing:0;text-wrap:balance}
+h1{font-size:2rem;font-weight:700;margin-bottom:.35rem;line-height:1.2}
+h2{font-size:1.375rem;font-weight:700;margin-bottom:.75rem;line-height:1.3}
+h3{font-size:1.0625rem;font-weight:700;margin:0 0 .45rem}
+p{margin:0 0 .75rem}
+a{color:var(--teal-700);text-decoration:underline;text-underline-offset:.18em}
+a:hover{color:var(--teal-950)}
+::selection{background:var(--teal-700);color:#fff}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 5px #fff}
+.mr-header :focus-visible{outline-color:#fff;box-shadow:0 0 0 5px var(--ink)}
+.ms{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:1.25em;line-height:1;display:inline-block;vertical-align:-.22em;white-space:nowrap;direction:ltr;font-feature-settings:"liga";overflow:hidden;width:1em}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+[hidden]{display:none!important}
+.skip{position:absolute;left:1rem;top:-4rem;background:#fff;color:var(--ink);padding:.5rem 1rem;min-height:44px;z-index:100;font-weight:600}
+.skip:focus{top:.5rem}
+.mr-header{color:#fff}
+.mr-topbar{background:#000;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;min-height:64px;padding-right:1.25rem}
+.brand{display:block;height:64px;background:#000;border-radius:0 200px 200px 0}
+.brand img{height:100%;width:auto;padding:10px}
+.top-link{color:#fff}
+.mr-page{max-width:76rem;margin:0 auto;padding:1.25rem 2rem 3rem}
+.lede{color:var(--ink-2);max-width:68ch;margin-bottom:1.25rem}
+.panel-mr{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem 1.5rem;margin:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1.25rem;align-items:start}
+.results-col{position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow:auto}
+.result + .result{border-top:1px solid var(--line-2);margin-top:1.1rem;padding-top:1.1rem}
+.btn{text-decoration:none!important;font-family:inherit;font-weight:600;font-size:.9375rem;border-radius:var(--radius);padding:.5rem 1rem;line-height:1.4;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;min-width:44px;white-space:normal;text-align:left;cursor:pointer}
+.btn-primary{background:var(--teal-700);border:1px solid var(--teal-900);color:#fff}
+.btn-primary:hover,.btn-primary:focus{background:var(--teal-900);border-color:var(--teal-950);color:#fff}
+.btn-default{background:#fff;color:var(--teal-700);border:1px solid var(--teal-700)}
+.btn-default:hover,.btn-default:focus{background:var(--teal-50);color:var(--teal-950);border-color:var(--teal-900)}
+.btn-sm{padding:.3rem .7rem;font-size:.875rem}
+.btn:focus,.btn:active:focus{outline:none}
+.btn:focus-visible,.btn:active:focus-visible{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 5px #fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn[aria-pressed="true"]{background:var(--teal-700);border-color:var(--teal-700);color:#fff}
+label,.label-like{font-weight:600;font-size:.9375rem;margin-bottom:.3rem;display:block;color:var(--ink)}
+.form-control{height:auto;min-height:44px;padding:.45rem .65rem;font-size:1rem;border:1px solid #7b8787;border-radius:4px;color:var(--ink);box-shadow:none;background:#fff;width:100%}
+.form-control:focus{border-color:var(--ink);box-shadow:none;outline:3px solid var(--focus);outline-offset:1px}
+.form-control:disabled{background:var(--panel);color:var(--ink-3)}
+.hint{color:var(--ink-3);font-size:.875rem;margin:.15rem 0 .4rem}
+.form-group{margin-bottom:1rem}
+fieldset.group{border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem 1.1rem;margin:0 0 1rem}
+fieldset.group > legend{font-size:1.0625rem;font-weight:700;width:auto;padding:0 .4rem;margin:0;border:0;color:var(--ink)}
+.choice{display:flex;align-items:flex-start;gap:.55rem;margin:0;font-weight:400;cursor:pointer}
+.choice input{margin:.25rem 0 0;width:1.15rem;height:1.15rem;flex:none;accent-color:var(--teal-700)}
+.choices-inline{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem}
+.examples{background:var(--teal-50);border:1px solid #b7d4d2;border-radius:var(--radius);padding:1rem 1.15rem;margin:0 0 1.25rem}
+.examples h2{font-size:1.0625rem;margin-bottom:.2rem}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 0;padding:0;border:0}
+.review-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.35rem 1rem;margin-bottom:.9rem}
+.review-head h2{margin-bottom:.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.75rem 1rem}
+.chip{display:inline-flex;align-items:center;gap:.3rem;padding:.1rem .6rem;border:1px solid;border-radius:999px;font-size:.8125rem;font-weight:600;line-height:1.6;white-space:normal}
+.chip .ms{font-size:1.05rem}
+.st-notStarted{background:#f1f3f3;color:#394242;border-color:#98a3a3}
+.st-inProgress{background:#e8f1fa;color:#0b4a7d;border-color:#7fa9cf}
+.st-approved{background:#eef0fb;color:#353a86;border-color:#9ea3d8}
+.st-complete{background:#e9f6ec;color:#1c5e2e;border-color:#8cc79c}
+.st-onHold{background:#fff6e8;color:#6b4a00;border-color:#e0b15a}
+.st-overdue{background:var(--error-bg);color:var(--error);border-color:#e3928c}
+.st-draft{background:#f1f3f3;color:#394242;border-color:#98a3a3}
+.st-awaitingMinistry{background:#f5eefb;color:#5b2b86;border-color:#b493d3}
+.st-awaitingAgu{background:#fff4e0;color:#713c00;border-color:#d99a45}
+.st-open{background:var(--teal-50);color:#00524f;border-color:#86bdb8}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.owner{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.02em;padding:0 .4rem;border-radius:3px;margin-right:.35rem;border:1px solid}
+.owner-AGU{color:#713c00;border-color:#d99a45;background:#fff4e0}
+.owner-Ministry{color:#5b2b86;border-color:#b493d3;background:#f5eefb}
+.owner-None{color:#394242;border-color:#98a3a3;background:#f1f3f3}
+.due-rel{display:block;font-size:.875rem;color:var(--ink-3)}
+.due-rel.is-late{color:var(--error);font-weight:600}
+.stepper{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:.25rem 0 0;padding:0;list-style:none}
+.stepper li{position:relative;text-align:center;padding:0 .25rem;font-size:.875rem}
+.stepper li::before{content:"";position:absolute;top:.85rem;left:calc(-50% + 1rem);right:calc(50% + 1rem);height:2px;background:#8c8c8c}
+.stepper li:first-child::before{display:none}
+.stepper li.done::before,.stepper li.now::before{background:var(--teal-700)}
+.stepper .dot{display:grid;place-items:center;width:1.75rem;height:1.75rem;margin:0 auto .3rem;border-radius:50%;border:2px solid #8c8c8c;background:#fff;color:#fff;position:relative;z-index:1}
+.stepper .dot .ms{font-size:1.1rem}
+.stepper li.done .dot{background:var(--teal-700);border-color:var(--teal-700)}
+.stepper li.now .dot{border-color:var(--teal-700);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 10px var(--teal-700)}
+.stepper .nm{display:block;font-weight:600}
+.stepper li.now .nm{color:var(--teal-900)}
+.stepper .dt{display:block;font-size:.8125rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.why{color:var(--ink-2);font-size:.9375rem;margin:.55rem 0 0;max-width:68ch}
+.why strong{color:var(--ink)}
+.src{font-size:.8125rem}
+.minute{border:1px solid var(--line-2);border-radius:var(--radius);padding:.85rem .9rem;margin:0 0 .75rem}
+.minute h3{font-size:1rem}
+.moves{display:flex;flex-wrap:wrap;gap:.4rem;margin:.35rem 0 0}
+.field-error{color:var(--error);font-weight:600;font-size:.9375rem;margin:.35rem 0 0}
+[aria-invalid="true"]{border-color:var(--error)!important;border-width:2px!important}
+.note{margin:.5rem 0 0;color:var(--ink-2)}
+.trace{list-style:none;margin:0;padding:0}
+.trace li{padding:.45rem .7rem;border-left:3px solid var(--line);margin:0 0 .35rem}
+.trace li.is-match{border-color:var(--teal-700);background:var(--teal-50)}
+.trace li.is-skip{color:var(--ink-3);border-color:var(--line-2)}
+.trace .mark{display:block;font-size:.75rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;margin-bottom:.1rem}
+.trace .detail{display:block;margin-top:.15rem}
+.gate{display:flex;gap:.45rem;align-items:flex-start;margin:0 0 .45rem}
+.gate .ms{margin-top:.1rem}
+.check-ok{color:var(--ink-3);font-size:.875rem;margin:1.5rem 0 0}
+.check-bad{border:2px solid var(--error);background:#fff;border-radius:var(--radius);padding:1rem 1.1rem;margin:0 0 1rem}
+.diagram{margin:1.5rem 0 0;border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem 1.25rem;overflow:auto}
+.diagram figcaption{margin-bottom:.75rem;max-width:75ch}
+.diagram h3{margin-top:1rem}
+.other-role{margin:.45rem 0 0;color:var(--ink-2)}
+.pg{cursor:help}
+p.pg,.hint.pg,legend.pg,label.pg{text-decoration:underline dotted var(--line);text-decoration-thickness:1px;text-underline-offset:.18em}
+.mr-footer{margin-top:2rem}
+.credits{margin:0;font-size:.875rem;font-weight:400;line-height:1.5;color:var(--ink-2);text-align:right}
+.view-title{font-size:2rem;font-weight:700;line-height:1.2;margin-bottom:.35rem}
+@media (max-width:62rem){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .results-col{position:static;max-height:none}
+  .mr-page{padding:1rem}
+  .stepper{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1rem}
+  .stepper li:nth-child(4)::before{display:none}
+}
+@media (max-width:40rem){
+  h1,.view-title{font-size:1.625rem}
+  .panel-mr{padding:1rem}
+  .stepper{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stepper li:nth-child(4)::before{display:block}
+  .stepper li:nth-child(odd)::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main" class="mr-page" tabindex="-1">
+  <h1 id="module-title" tabindex="-1">Mandate Review</h1>
+  <h2 class="view-title">Status and timeline playground</h2>
+  <p class="lede">Load an example, or fill in a brand new review. The right side shows what the system would show.</p>
+  <div id="check"></div>
+  <div class="split">
+    <form id="inputs" aria-labelledby="in-h">
+      <section class="examples pg" title="Playground only. Not part of the actual screen.">
+        <h2>Examples</h2>
+        <p class="hint">Load a sample. It fills the review below, and you can change any of it.</p>
+        <div class="presets">
+          <button type="button" class="btn btn-default btn-sm" data-preset="kickoff" aria-pressed="false">Kick-off answered</button>
+          <button type="button" class="btn btn-default btn-sm" data-preset="feedback" aria-pressed="false">Report feedback in</button>
+          <button type="button" class="btn btn-default btn-sm" data-preset="final" aria-pressed="false">Final report in</button>
+          <button type="button" class="btn btn-default btn-sm" data-preset="approved" aria-pressed="false">TB/MBC approved</button>
+          <button type="button" class="btn btn-default btn-sm" data-preset="drafts" aria-pressed="false">Approved with drafts</button>
+          <button type="button" class="btn btn-default btn-sm" data-preset="mixed" aria-pressed="false">Mixed minutes</button>
+          <button type="button" class="btn btn-default btn-sm" data-preset="overdue" aria-pressed="false">Overdue</button>
+          <button type="button" class="btn btn-default btn-sm" data-preset="done" aria-pressed="false">All addressed</button>
+          <button type="button" class="btn btn-default btn-sm" data-preset="hold-progress" aria-pressed="false">On hold, in progress</button>
+          <button type="button" class="btn btn-default btn-sm" data-preset="hold-complete" aria-pressed="false">On hold, complete</button>
+        </div>
+        <p class="hint" id="preset-note"></p>
+      </section>
+
+      <section class="panel-mr">
+      <div class="review-head">
+        <div>
+          <h2 id="in-h">Brand new review</h2>
+          <p class="hint" id="review-note">Start with the milestone dates.</p>
+        </div>
+        <button type="button" class="btn btn-default btn-sm" id="start-over">Back to brand new</button>
+      </div>
+
+      <fieldset class="group">
+        <legend>Milestone dates</legend>
+        <fieldset class="form-group" style="border:0;padding:0;margin:0 0 1rem">
+          <legend class="label-like">Kick-off meeting required</legend>
+          <div class="choices-inline">
+            <label class="choice"><input type="radio" name="ko" value="" checked> Not answered</label>
+            <label class="choice"><input type="radio" name="ko" value="yes"> Yes</label>
+            <label class="choice"><input type="radio" name="ko" value="no"> No</label>
+          </div>
+          <p class="hint pg" title="Playground only. Not part of the actual screen.">Answering Yes or No moves the status. Leaving it unanswered does not.</p>
+        </fieldset>
+        <div class="grid-2">
+          <div class="form-group" id="ko-date-wrap" hidden>
+            <label for="ko-date">Kick-off meeting date</label>
+            <input id="ko-date" class="form-control" type="date">
+            <p class="hint pg" id="ko-date-hint" title="Playground only. Not part of the actual screen.">Shown on the timeline only. It does not move the status.</p>
+          </div>
+          <div class="form-group">
+            <label for="feedback">Report feedback date</label>
+            <input id="feedback" class="form-control" type="date" disabled>
+            <p class="hint" id="feedback-hint">Optional. Answer whether a kick-off meeting is required first.</p>
+          </div>
+          <div class="form-group">
+            <label for="final">Final report received</label>
+            <input id="final" class="form-control" type="date" disabled>
+            <p class="hint" id="final-hint">Optional. Answer whether a kick-off meeting is required first.</p>
+          </div>
+          <div class="form-group">
+            <label for="tbmbc">TB/MBC approval date</label>
+            <input id="tbmbc" class="form-control" type="date" disabled>
+            <p class="hint" id="tbmbc-hint">Needs the kick-off answer. Report feedback and the final report can stay blank.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-default btn-sm pg" id="reset-dates" title="Playground only. Not part of the actual screen."><span class="ms" aria-hidden="true">undo</span>Reset dates</button>
+        <div class="review-head" style="margin-top:1rem">
+          <p class="hint" id="hold-note" style="margin:0">On Hold is only available from In progress or Complete.</p>
+          <button type="button" class="btn btn-default btn-sm" id="hold-toggle">Put on hold</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Minutes</legend>
+        <p class="hint pg" title="Playground only. Not part of the actual screen.">Every minute starts as Draft. Use the buttons to move it along.</p>
+        <div id="minute-list"></div>
+        <button type="button" class="btn btn-primary btn-sm" id="add-minute" disabled><span class="ms" aria-hidden="true">add</span>Add a minute</button>
+        <p class="hint" id="add-hint"></p>
+      </fieldset>
+      </section>
+    </form>
+
+    <div id="results" class="panel-mr results-col" tabindex="0" role="region" aria-labelledby="out-h"></div>
+  </div>
+
+  <figure class="diagram" tabindex="0" aria-label="Diagram of how dates, minutes and actions connect">
+    <h2>How it connects</h2>
+    <h3>How the status is calculated</h3>
+    <pre class="mermaid">
+flowchart TD
+  FLAG{"On Hold, and the dates say In progress or Complete?"} -->|Yes| OH["On Hold"]
+  FLAG -->|No| KO{"Kick-off meeting required?"}
+  KO -->|Not answered yet| NS["Not started"]
+  KO -->|Yes| IP["In progress<br/>Feedback and final report<br/>can both be recorded"]
+  KO -->|No, not needed| IP
+  IP -->|Final report date, optional| COMP["Complete"]
+  IP -->|TB/MBC date| AP["TB/MBC approved. Minutes can be added"]
+  COMP -->|TB/MBC date| AP
+    </pre>
+    <p class="hint pg" title="Playground only. Not part of the actual screen.">On Hold is shown only when the dates say In progress or Complete. Kick-off Yes and kick-off not needed both make the status In progress. Report feedback and the final report can be recorded either way. A final report date makes the status Complete. A TB/MBC date makes it TB/MBC approved.</p>
+    <h3>How a review moves</h3>
+    <pre class="mermaid">
+stateDiagram-v2
+  [*] --> NotStarted: Created
+  NotStarted --> InProgress: Kick-off or feedback
+  InProgress --> Complete: Final report
+  InProgress --> Approved: TB/MBC date
+  Complete --> Approved: TB/MBC date
+  InProgress --> OnHold: Put on hold
+  Complete --> OnHold: Put on hold
+  OnHold --> InProgress: Back to In progress
+  OnHold --> Complete: Back to Complete
+  state "Not started" as NotStarted
+  state "In progress" as InProgress
+  state "Complete" as Complete
+  state "TB/MBC approved" as Approved
+  state "On Hold" as OnHold
+    </pre>
+    <p class="hint pg" title="Playground only. Not part of the actual screen.">Not started and TB/MBC approved have no path to On Hold. Take off hold returns to In progress or Complete, whichever the dates still say. Minutes are not part of this move, and the ministry does not see a review that is on hold.</p>
+    <h3>How a minute moves</h3>
+    <p class="hint pg" title="Playground only. Not part of the actual screen.">Legend: the words in the boxes are the minute statuses, for this diagram only.</p>
+    <pre class="mermaid">
+flowchart TD
+  Draft -->|Release| Resp["Ministry response required"]
+  Resp -->|Submit response| Agu["AGU assessment required"]
+  Insuf["Insufficient Update"] -->|Submit response| Agu
+  Prog["Minute In Progress"] -->|Submit response| Agu
+  Agu -->|Assess: Minute addressed| Addr[Addressed]
+  Agu -->|Assess: Minute In Progress| Prog
+  Agu -->|Insufficient Update| Insuf
+  Insuf -->|Answer the TBS Feedback| Insuf
+    </pre>
+    <p class="hint pg" title="Playground only. Not part of the actual screen.">Those minute statuses, plus the review status, decide the next action. Only a released minute that is not addressed can be overdue. On Hold does not change a minute.</p>
+  </figure>
+</main>
+<footer class="mr-footer"><p class="credits">Sohel Shekh</p></footer>
+<dialog id="hold-dlg" aria-labelledby="hold-title">
+  <h2 id="hold-title">Change the review status?</h2>
+  <p id="hold-body"></p>
+  <p class="hint" id="hold-warn"></p>
+  <div style="display:flex;justify-content:flex-end;gap:.75rem;margin-top:1.25rem">
+    <button type="button" class="btn btn-default" id="hold-cancel">Cancel</button>
+    <button type="button" class="btn btn-primary" id="hold-ok">Put on hold</button>
+  </div>
+</dialog>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js"></script>
+<script>
+/* ponytail: the rules below are copied from mockup-mandate-review.html, not shared.
+   If a rule changes there, change it here too. Line numbers refer to that file.
+   days() reads TODAY_ISO so this page can move "today"; the mockup uses a fixed date. */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd = iso => { if (!iso) return null; const [y,m,d] = iso.slice(0,10).split("-").map(Number); return new Date(y, m - 1, d); };
+let TODAY_ISO = "2026-11-03";
+const fmt = iso => iso ? pd(iso).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) : "";
+const days = iso => { const t = pd(TODAY_ISO), d = pd(iso); if (!t || !d) return null; return Math.round((d - t) / 86400000); };
+const plural = (n, w, ws) => `${n} ${n === 1 ? w : (ws || w + "s")}`;
+const relDue = iso => { const n = days(iso); if (n === null) return {text:"", late:false}; if (n < 0) return {text:`${plural(-n,"day")} overdue`, late:true}; if (n === 0) return {text:"Due today", late:true}; return {text:`In ${plural(n,"day")}`, late:false}; };
+
+const REVIEW_STATUS = {
+  notStarted:{label:"Not started", icon:"radio_button_unchecked"},
+  onHold:{label:"On Hold", icon:"pause_circle"},
+  inProgress:{label:"In progress", icon:"pending"},
+  complete:{label:"Complete", icon:"check_circle"},
+  approved:{label:"TB/MBC approved", icon:"gavel"}
+};
+const HOLD_TEXT = "AGB has put this review on hold.";
+const MILESTONES = [
+  {key:"kickoff", short:"Kick-off"},
+  {key:"feedback", short:"Report feedback"},
+  {key:"final", short:"Final report"},
+  {key:"tbmbc", short:"TB/MBC approval"}
+];
+const MINUTE_STATUS = {
+  "Draft":{cls:"st-draft", icon:"edit_note"},
+  "Ministry response required":{cls:"st-awaitingMinistry", icon:"account_balance"},
+  "AGU assessment required":{cls:"st-awaitingAgu", icon:"inbox"},
+  "Insufficient Update":{cls:"st-awaitingMinistry", icon:"undo"},
+  "Minute In Progress":{cls:"st-open", icon:"event_repeat"},
+  "Addressed":{cls:"st-complete", icon:"check_circle"}
+};
+const MINUTE_ORDER = Object.keys(MINUTE_STATUS);
+const MINISTRY_TURN = ["Ministry response required","Insufficient Update","Minute In Progress"];
+const isReleased = m => m.status !== "Draft"; /* line 652 */
+const milestoneReady = (r, k) => k === "kickoff" ? r.kickoff.required !== null : !!r[k]; /* line 635 */
+
+function dateStatus(r){ /* lines 658-664 */
+  const d = k => milestoneReady(r, k);
+  if (d("tbmbc")) return "approved";
+  if (d("final")) return "complete";
+  if (d("kickoff") || d("feedback")) return "inProgress";
+  return "notStarted";
+}
+function canHold(r){
+  const d = dateStatus(r);
+  return d === "inProgress" || d === "complete";
+}
+function reviewStatus(r){
+  if (r.onHold && canHold(r)) return "onHold";
+  return dateStatus(r);
+}
+const minuteOverdue = (m, r) => isReleased(m) && m.status !== "Addressed" && m.due && days(m.due) < 0; /* line 656 */
+const overdueMinutes = r => r.minutes.filter(m => minuteOverdue(m, r)); /* line 673 */
+const earliestDue = list => list.filter(m => m.due).map(m => m.due).sort()[0] || null;
+
+function nextAction(r, role){ /* lines 676-702 */
+  if (reviewStatus(r) === "onHold" && role === "agu") return {owner:"None", text:HOLD_TEXT, due:null};
+  const st = reviewStatus(r);
+  const agu = role === "agu";
+  const ministryList = r.minutes.filter(m => MINISTRY_TURN.includes(m.status));
+  const aguList = r.minutes.filter(m => m.status === "AGU assessment required");
+  const drafts = r.minutes.filter(m => m.status === "Draft");
+  if (st !== "approved"){
+    const next = MILESTONES.find(x => !milestoneReady(r, x.key) && !(st === "complete" && x.key !== "tbmbc"));
+    const record = {kickoff:"Record whether a kick-off meeting is needed", feedback:"Record the report feedback date", final:"Record when the final report is received", tbmbc:"Record the TB/MBC approval date"};
+    const t = record[next ? next.key : "tbmbc"];
+    return agu ? {owner:"AGU", text:t, due:null} : {owner:"None", text:"Nothing to do yet. Review is with AGU", due:null};
+  }
+  if (aguList.length){
+    const extra = ministryList.length ? `; ${plural(ministryList.length,"minute")} also with the ministry` : "";
+    return agu ? {owner:"AGU", text:`Assess ${plural(aguList.length,"submitted response")}${extra}`, due:earliestDue(aguList)}
+               : (ministryList.length ? {owner:"Ministry", text:`Respond to ${plural(ministryList.length,"minute")}`, due:earliestDue(ministryList)}
+                                      : {owner:"None", text:`AGU is assessing ${plural(aguList.length,"response")}`, due:null});
+  }
+  if (ministryList.length){
+    const ret = ministryList.filter(m => m.status === "Insufficient Update").length;
+    const retTxt = ret ? ` (${ret} with TBS Feedback)` : "";
+    return {owner:"Ministry", text:`${agu ? "Ministry to respond" : "Respond"} to ${plural(ministryList.length,"minute")}${retTxt}`, due:earliestDue(ministryList)};
+  }
+  if (r.minutes.length && r.minutes.every(m => m.status === "Addressed")) return {owner:"None", text:"No action. All minutes addressed", due:null};
+  return agu ? {owner:"AGU", text: drafts.length ? `Release ${plural(drafts.length,"draft minute")}` : "Add the TB/MBC minutes", due:null}
+             : {owner:"None", text:"Nothing to do yet. AGU is preparing the minutes", due:null};
+}
+
+/* A review is visible to the ministry only after AGU releases a minute. */
+const ministrySees = r => r.minutes.some(isReleased);
+/* Entered dates stay in order. Feedback and the final report are optional. TB/MBC needs the kick-off answer. */
+const dateOrderProblem = r => {
+  const koDate = r.kickoff.required === true ? r.kickoff.date : "";
+  if (koDate && r.feedback && r.feedback < koDate) return "Report feedback cannot be before the kick-off meeting.";
+  if (koDate && r.final && r.final < koDate) return "The final report cannot be before the kick-off meeting.";
+  if (r.final && r.feedback && r.final < r.feedback) return "The final report cannot be before the report feedback.";
+  if (r.tbmbc && r.final && r.tbmbc < r.final) return "TB/MBC approval cannot be before the final report.";
+  if (r.tbmbc && !r.final && r.feedback && r.tbmbc < r.feedback) return "TB/MBC approval cannot be before the report feedback.";
+  if (r.tbmbc && koDate && r.tbmbc < koDate) return "TB/MBC approval cannot be before the kick-off meeting.";
+  return "";
+};
+const canAddMinutes = r => r.kickoff.required !== null && !!r.tbmbc && !dateOrderProblem(r);
+/* line 1663 compares the date strings. ISO dates sort in calendar order. */
+const deadlineProblem = (r, m) => (m.reportBack && m.due && r.tbmbc && m.due < r.tbmbc) ? `Report-back deadline cannot be before ${fmt(r.tbmbc)}` : "";
+
+/* Minute moves, lines 1566, 1832, 1855-1857, 1798. */
+function applyMove(m, kind){
+  m.error = "";
+  if (kind === "release" && m.status === "Draft") m.status = "Ministry response required";
+  else if (kind === "submit" && MINISTRY_TURN.includes(m.status)){ m.status = "AGU assessment required"; m.note = ""; }
+  else if (kind === "addressed" && m.status === "AGU assessment required") m.status = "Addressed";
+  else if (kind === "open" && m.status === "AGU assessment required"){
+    m.status = "Minute In Progress";
+    if (m.followUp) m.due = m.followUp;
+  }
+  else if (kind === "return" && m.status === "AGU assessment required") m.status = "Insufficient Update";
+  else if (kind === "answer" && m.status === "Insufficient Update") m.note = "Answer posted. The status stays Insufficient Update until the ministry submits the response.";
+  else return false;
+  return true;
+}
+
+function blank(){ return {onHold:false, kickoff:{required:null, date:""}, feedback:"", final:"", tbmbc:"", minutes:[]}; }
+function minute(p){ return Object.assign({status:"Draft", reportBack:true, due:"", followUp:"", note:"", error:""}, p); }
+const PRESETS = [
+  {id:"new", label:"Brand new", like:"Nothing recorded yet.", fill(){}},
+  {id:"kickoff", label:"Kick-off answered", like:"Kick-off answered Yes. The meeting date is still empty, and the status still moves.", fill(s){ s.kickoff.required = true; }},
+  {id:"feedback", label:"Report feedback in", like:"Kick-off is answered and the report feedback date is in. The final report is still empty, so no minutes yet.", fill(s){ s.kickoff.required = true; s.kickoff.date = "2026-03-02"; s.feedback = "2026-05-01"; }},
+  {id:"final", label:"Final report in", like:"Kick-off answered No, then report feedback and the final report.", fill(s){ s.kickoff.required = false; s.feedback = "2026-08-20"; s.final = "2026-10-08"; }},
+  {id:"approved", label:"TB/MBC approved", like:"The date chain is complete, including the TB/MBC date. No minutes have been added.", fill(s){ s.kickoff.required = true; s.kickoff.date = "2026-01-15"; s.feedback = "2026-03-01"; s.final = "2026-04-15"; s.tbmbc = "2026-06-01"; }},
+  {id:"drafts", label:"Approved with drafts", like:"The date chain is complete and the only minute is still a draft, so the ministry cannot see the review yet.", fill(s){ s.kickoff.required = true; s.kickoff.date = "2025-03-04"; s.feedback = "2025-06-10"; s.final = "2025-09-15"; s.tbmbc = "2026-06-10"; s.minutes = [minute({due:"2027-01-29"})]; }},
+  {id:"mixed", label:"Mixed minutes", like:"One minute waits on AGU and two wait on the ministry. AGU's task wins. The ministry can see the review because a minute was released.", fill(s){ s.kickoff.required = true; s.kickoff.date = "2026-02-10"; s.feedback = "2026-04-22"; s.final = "2026-05-30"; s.tbmbc = "2026-07-15"; s.minutes = [minute({status:"AGU assessment required", due:"2026-12-01"}), minute({status:"Ministry response required", due:"2026-11-20"}), minute({status:"Insufficient Update", due:"2026-11-15"})]; }},
+  {id:"overdue", label:"Overdue", like:"The released minute is overdue. The draft is not, even with an earlier date, because it has not been released.", fill(s){ s.kickoff.required = true; s.feedback = "2026-04-01"; s.final = "2026-06-01"; s.tbmbc = "2026-07-01"; s.minutes = [minute({status:"Ministry response required", due:"2026-10-01"}), minute({due:"2026-09-01"})]; }},
+  {id:"done", label:"All addressed", like:"Every minute is Addressed, so the minutes step on the timeline is done too.", fill(s){ s.kickoff.required = true; s.kickoff.date = "2026-01-10"; s.feedback = "2026-03-01"; s.final = "2026-04-01"; s.tbmbc = "2026-05-01"; s.minutes = [minute({status:"Addressed", reportBack:true, due:"2026-08-01"}), minute({status:"Addressed", reportBack:false, due:""})]; }},
+  {id:"hold-progress", label:"On hold, in progress", like:"Kick-off is answered. On Hold pauses the dates. Take it off and the status is In progress. Minutes are not affected, and the ministry does not see the review.", fill(s){ s.onHold = true; s.kickoff.required = true; s.kickoff.date = "2026-03-02"; }},
+  {id:"hold-complete", label:"On hold, complete", like:"The final report is in. On Hold pauses the dates. Take it off and the status is Complete.", fill(s){ s.onHold = true; s.kickoff.required = true; s.feedback = "2026-05-01"; s.final = "2026-07-01"; }}
+];
+
+function selfCheck(){
+  const fail = [];
+  const expect = (cond, msg) => { console.assert(cond, msg); if (!cond) fail.push(msg); };
+  const saved = TODAY_ISO;
+  TODAY_ISO = "2026-11-03";
+  const run = id => { const s = blank(); PRESETS.find(p => p.id === id).fill(s); return s; };
+  let s = run("new");
+  expect(reviewStatus(s) === "notStarted", "brand new status");
+  expect(nextAction(s, "agu").text === "Record whether a kick-off meeting is needed", "brand new action");
+  expect(nextAction(s, "ministry").text === "Nothing to do yet. Review is with AGU", "brand new ministry");
+  expect(ministrySees(s) === false, "no released minute, hidden");
+  expect(canAddMinutes(s) === false, "no dates, cannot add");
+  s = run("kickoff");
+  expect(reviewStatus(s) === "inProgress", "kick-off answered");
+  expect(nextAction(s, "agu").text === "Record the report feedback date", "kick-off next");
+  expect(ministrySees(s) === false, "kick-off alone stays hidden");
+  expect(canAddMinutes(s) === false, "kick-off alone cannot add");
+  s = run("feedback");
+  expect(reviewStatus(s) === "inProgress", "feedback status");
+  expect(nextAction(s, "agu").text === "Record when the final report is received", "feedback next");
+  expect(canAddMinutes(s) === false, "feedback cannot add");
+  expect(s.minutes.length === 0, "feedback has no minutes");
+  const no = blank(); no.kickoff.required = false;
+  expect(reviewStatus(no) === "inProgress", "kick-off answered No");
+  const fb = blank(); fb.feedback = "2026-05-01";
+  expect(reviewStatus(fb) === "inProgress", "feedback without kick-off");
+  s = run("final");
+  expect(reviewStatus(s) === "complete", "final report");
+  expect(nextAction(s, "agu").text === "Record the TB/MBC approval date", "final next");
+  expect(canAddMinutes(s) === false, "final without TB/MBC cannot add");
+  s = run("approved");
+  expect(reviewStatus(s) === "approved", "tbmbc without minutes");
+  expect(s.minutes.length === 0, "approved has no drafts");
+  expect(canAddMinutes(s) === true, "tbmbc without minutes can add");
+  expect(nextAction(s, "agu").text === "Add the TB/MBC minutes", "add minutes next");
+  s = run("drafts");
+  expect(reviewStatus(s) === "approved", "approved");
+  expect(canAddMinutes(s) === true, "full chain allows add");
+  expect(ministrySees(s) === false, "drafts stay hidden");
+  expect(nextAction(s, "agu").text === "Release 1 draft minute", "release draft");
+  expect(nextAction(s, "ministry").text === "Nothing to do yet. AGU is preparing the minutes", "ministry waits");
+  const koTb = blank(); koTb.kickoff.required = true; koTb.tbmbc = "2026-06-01";
+  expect(canAddMinutes(koTb) === true, "TB/MBC needs only the kick-off answer");
+  const badOrder = blank(); badOrder.kickoff.required = true; badOrder.kickoff.date = "2026-05-01"; badOrder.final = "2026-04-01"; badOrder.tbmbc = "2026-06-01";
+  expect(!!dateOrderProblem(badOrder), "an out-of-order date still fails");
+  s = run("mixed");
+  expect(ministrySees(s) === true, "a released minute is visible");
+  expect(nextAction(s, "agu").text === "Assess 1 submitted response; 2 minutes also with the ministry", "mixed agu");
+  expect(nextAction(s, "ministry").text === "Respond to 2 minutes", "mixed ministry");
+  s = run("overdue");
+  expect(minuteOverdue(s.minutes[0]) === true, "released minute overdue");
+  expect(minuteOverdue(s.minutes[1]) === false, "draft not overdue");
+  expect(days("2026-10-01") === -33, "33 days before today");
+  s = run("done");
+  expect(nextAction(s, "agu").text === "No action. All minutes addressed", "all addressed");
+  const mv = minute({});
+  expect(applyMove(mv, "release") && mv.status === "Ministry response required", "release");
+  expect(applyMove(mv, "submit") && mv.status === "AGU assessment required", "submit");
+  expect(applyMove(mv, "open") && mv.status === "Minute In Progress" && !mv.due, "follow-up date is optional");
+  const withDate = minute({status:"AGU assessment required", followUp:"2026-12-15"});
+  expect(applyMove(withDate, "open") && withDate.status === "Minute In Progress" && withDate.due === "2026-12-15", "follow-up date becomes the due date");
+  expect(applyMove(mv, "submit") && mv.status === "AGU assessment required", "submit again");
+  expect(applyMove(mv, "return") && mv.status === "Insufficient Update", "return");
+  expect(applyMove(mv, "answer") && mv.status === "Insufficient Update", "answer keeps Insufficient Update");
+  ["new","approved"].forEach(id => {
+    const held = run(id);
+    const back = reviewStatus(held);
+    held.onHold = true;
+    expect(reviewStatus(held) === back, id + " cannot be put on hold");
+    expect(nextAction(held, "agu").text !== HOLD_TEXT, id + " action stays");
+  });
+  ["kickoff","final"].forEach(id => {
+    const held = run(id);
+    const back = reviewStatus(held);
+    held.onHold = true;
+    expect(reviewStatus(held) === "onHold", id + " on hold");
+    expect(nextAction(held, "agu").text === HOLD_TEXT, id + " agu action");
+    expect(nextAction(held, "ministry").text === "Nothing to do yet. Review is with AGU", id + " ministry unchanged");
+    expect(canAddMinutes(held) === false, id + " still cannot add without TB/MBC");
+    held.onHold = false;
+    expect(reviewStatus(held) === back, id + " restored");
+  });
+  const heldLate = run("overdue");
+  heldLate.onHold = true;
+  expect(reviewStatus(heldLate) === "approved", "a TB/MBC review stays TB/MBC approved");
+  expect(minuteOverdue(heldLate.minutes[0], heldLate) === true, "a released minute stays overdue");
+  expect(applyMove(heldLate.minutes[0], "submit") === true, "a minute can still move");
+  TODAY_ISO = saved;
+  return fail;
+}
+
+let ROLE = "agu";
+let state = blank();
+let activePreset = "";
+let lastSaid = "";
+
+function statusSteps(r){
+  const d = k => milestoneReady(r, k);
+  const rows = [
+    ["The review is On Hold.", r.onHold && canHold(r), "On Hold only covers In progress or Complete. Take it off to restore that date status.", "reviewStatus"],
+    ["A TB/MBC date is recorded.", d("tbmbc"), "The status is TB/MBC approved. This is checked first, so it wins over every other date.", "reviewStatus, line 660"],
+    ["A final report date is recorded.", d("final"), "The status is Complete.", "reviewStatus, line 661"],
+    ["Kick-off is Yes or not needed, or a report feedback date is in.", d("kickoff") || d("feedback"), "The status is In progress. Yes and not needed both move the review on. Report feedback and the final report can be recorded either way.", "reviewStatus, line 662"],
+    ["Nothing above is recorded.", true, "The status is Not started.", "reviewStatus, line 663"]
+  ];
+  let done = false;
+  return rows.map(([label, take, detail, src]) => {
+    const row = {label, detail, src, state: done ? "skip" : take ? "match" : "no"};
+    if (!done && take) done = true;
+    return row;
+  });
+}
+function actionSteps(r){
+  const st = reviewStatus(r);
+  const ministryList = r.minutes.filter(m => MINISTRY_TURN.includes(m.status));
+  const aguList = r.minutes.filter(m => m.status === "AGU assessment required");
+  const drafts = r.minutes.filter(m => m.status === "Draft");
+  const ret = ministryList.filter(m => m.status === "Insufficient Update").length;
+  const rows = [
+    ["The review is On Hold, so AGU has no next action.", reviewStatus(r) === "onHold" && ROLE === "agu", "nextAction"],
+    ["The review is not TB/MBC approved yet. The next action is the next milestone still empty. Once the status is Complete, only the TB/MBC date is still asked for.", st !== "approved", "nextAction, lines 682–686"],
+    [`A minute is AGU assessment required (${aguList.length}). Assessing it comes before the ministry's work.`, aguList.length > 0, "nextAction, lines 688–692"],
+    [`A minute is with the ministry (${ministryList.length}${ret ? `, ${ret} with TBS Feedback` : ""}).`, ministryList.length > 0, "nextAction, lines 694–697"],
+    ["Every minute is Addressed.", r.minutes.length > 0 && r.minutes.every(m => m.status === "Addressed"), "nextAction, line 699"],
+    [drafts.length ? `Draft minutes are still to release (${drafts.length}).` : "Nothing is waiting, so AGU adds the minutes.", true, "nextAction, lines 700–701"]
+  ];
+  let done = false;
+  return rows.map(([label, take, src]) => {
+    const row = {label, src, state: done ? "skip" : take ? "match" : "no"};
+    if (!done && take) done = true;
+    return row;
+  });
+}
+const ref = () => "";
+function statusChip(st){ const s = REVIEW_STATUS[st]; return `<span class="chip st-${st}"><span class="ms" aria-hidden="true">${s.icon}</span>${s.label}</span>`; }
+function minuteChip(m){ const s = MINUTE_STATUS[m.status]; return `<span class="chip ${s.cls}"><span class="ms" aria-hidden="true">${s.icon}</span>${esc(m.status)}</span>`; }
+function ownerBadge(o){ return `<span class="owner owner-${o}">${o === "None" ? "No action" : o}</span>`; }
+const pg = extra => `class="${extra ? extra + " " : ""}pg" title="Playground only. Not part of the actual screen."`;
+
+function renderResults(){
+  const r = state;
+  const st = reviewStatus(r);
+  const na = nextAction(r, ROLE);
+  const otherRole = ROLE === "agu" ? "ministry" : "agu";
+  const other = nextAction(r, otherRole);
+  const statusRow = statusSteps(r).find(s => s.state === "match");
+  const actionRow = actionSteps(r).find(s => s.state === "match");
+  const ko = r.kickoff.required === false ? "Not required" : r.kickoff.date ? fmt(r.kickoff.date) : r.kickoff.required ? "Yes, date to be set" : "";
+  const addressed = r.minutes.filter(m => m.status === "Addressed").length;
+  const dates = {kickoff:ko, feedback:fmt(r.feedback), final:fmt(r.final), tbmbc:fmt(r.tbmbc)};
+  const steps = MILESTONES.map(x => [x.short, dates[x.key], milestoneReady(r, x.key)])
+    .concat([["Minutes", r.minutes.length ? `${addressed} of ${r.minutes.length} addressed` : "", r.minutes.length > 0 && addressed === r.minutes.length]]);
+  const now = steps.findIndex(s => !s[2]);
+  const sees = ministrySees(r);
+  const seeWhy = sees
+    ? "A minute has been released to the ministry contact."
+    : "No minute has been released yet. Drafts stay with AGU.";
+  const order = dateOrderProblem(r);
+  const addWhy = canAddMinutes(r)
+    ? "Add minute is available. The kick-off answer and the TB/MBC date are recorded."
+    : order || (r.kickoff.required === null ? "Minutes cannot be added yet. Answer whether a kick-off meeting is needed first."
+      : "Minutes cannot be added yet. Record the TB/MBC approval date. Report feedback and the final report are optional.");
+  const od = overdueMinutes(r);
+  const dueBit = iso => iso ? `${fmt(iso)} <span class="due-rel${relDue(iso).late ? " is-late" : ""}">${relDue(iso).text}</span>` : `<span class="due-rel">No deadline</span>`;
+  const gates = [`<p class="gate"><span class="ms" aria-hidden="true">${canAddMinutes(r) ? "check_circle" : "lock"}</span><span>${esc(addWhy)}</span></p>`]
+    .concat(r.minutes.map((m, i) => {
+      const problem = deadlineProblem(r, m);
+      if (!m.reportBack) return "";
+      if (!m.due) return `<p class="gate"><span class="ms" aria-hidden="true">info</span><span>Minute ${i + 1}: Due date missing.</span></p>`;
+      if (!r.tbmbc) return `<p class="gate"><span class="ms" aria-hidden="true">info</span><span>Minute ${i + 1} has a deadline, and there is no TB/MBC date to compare it with yet.</span></p>`;
+      return `<p class="gate"><span class="ms" aria-hidden="true">${problem ? "error" : "check_circle"}</span><span>${problem ? esc(problem) + ". " : `Minute ${i + 1} deadline ${fmt(m.due)} is on or after the TB/MBC date. `}${ref("minute form, line 1663")}</span></p>`;
+    }));
+  const minuteRows = r.minutes.map((m, i) => {
+    const turn = m.status === "Draft" ? "AGU, not released yet" : m.status === "AGU assessment required" ? "AGU" : MINISTRY_TURN.includes(m.status) ? "Ministry" : "No one";
+    let odWhy = "Not overdue.";
+    if (m.status === "Draft") odWhy = "A draft is never overdue. Only a released minute counts.";
+    else if (m.status === "Addressed") odWhy = "Addressed minutes are never overdue.";
+    else if (!m.reportBack || !m.due) odWhy = "No report-back deadline, so nothing to be overdue against.";
+    else if (minuteOverdue(m)) odWhy = `Overdue by ${plural(-days(m.due), "day")}.`;
+    else odWhy = relDue(m.due).text + ".";
+    return `<li><span class="mark">Minute ${i + 1}</span><div class="chips">${minuteChip(m)}</div><p ${pg("why")}><strong>Whose turn.</strong> ${esc(turn)}. ${esc(odWhy)}</p></li>`;
+  }).join("");
+  document.getElementById("results").innerHTML = `
+    <h2 id="out-h">What the system shows</h2>
+    <div class="result">
+      <h3>Review status</h3>
+      <div class="chips">${statusChip(st)}${od.length ? `<span class="chip st-overdue"><span class="ms" aria-hidden="true">schedule</span>Overdue by ${plural(Math.max(...od.map(m => -days(m.due))), "day")}</span>` : ""}</div>
+      <p ${pg("why")}><strong>Why.</strong> ${esc(statusRow.detail)}</p>
+    </div>
+    <div class="result">
+      <h3>Timeline</h3>
+      <ol class="stepper">${steps.map(([nm, dt, done], i) => `<li class="${done ? "done" : i === now ? "now" : ""}"${i === now ? ` aria-current="step"` : ""}>
+        <span class="dot" aria-hidden="true">${done ? `<span class="ms">check</span>` : ""}</span>
+        <span class="nm">${nm}<span class="sr-only">, ${done ? "completed" : i === now ? "current step" : "not started"}</span></span>
+        ${dt ? `<span class="dt">${esc(dt)}</span>` : ""}</li>`).join("")}</ol>
+    </div>
+    <div class="result">
+      <h3>Next action</h3>
+      <p ${pg()} style="margin:0"><strong>AGU sees:</strong> ${ownerBadge(na.owner)} ${esc(na.text)}</p>
+      ${na.due ? `<p ${pg("why")} style="margin-top:.25rem">${dueBit(na.due)}</p>` : ""}
+      <p ${pg("other-role")}><strong>Ministry sees:</strong> ${ownerBadge(other.owner)} ${esc(other.text)}</p>
+      <p ${pg("why")}><strong>Why.</strong> ${esc(actionRow.label)}</p>
+    </div>
+    <div ${pg("result")}>
+      <h3>Ministry can see this review</h3>
+      <p style="margin:0"><strong>${sees ? "Yes" : "No"}.</strong> ${esc(seeWhy)}</p>
+      <p ${pg("why")}>A ministry only sees a review after AGU releases a minute to its contact, and only for its own agencies.</p>
+    </div>
+    <div ${pg("result")}>
+      <h3>What is allowed</h3>
+      ${gates.join("") || `<p class="hint">No deadline checks yet.</p>`}
+    </div>
+    <div ${pg("result")}>
+      <h3>Each minute</h3>
+      ${minuteRows ? `<ul class="trace">${minuteRows}</ul>` : `<p class="hint">No minutes yet.</p>`}
+    </div>`;
+  const said = `${REVIEW_STATUS[st].label}. ${na.text}`;
+  const add = document.getElementById("add-minute");
+  add.disabled = !canAddMinutes(r);
+  const legalHold = r.onHold && canHold(r);
+  const holdBtn = document.getElementById("hold-toggle");
+  holdBtn.disabled = !legalHold && !canHold(r);
+  holdBtn.textContent = legalHold ? "Take off hold" : "Put on hold";
+  holdBtn.className = legalHold ? "btn btn-primary btn-sm" : "btn btn-default btn-sm";
+  document.getElementById("hold-note").textContent = legalHold
+    ? "This review is on hold. The dates stay as they are until you take it off hold. Take off hold happens now. It does not wait for a save."
+    : canHold(r)
+    ? "On Hold pauses the review. Put on hold happens now. It does not wait for a save."
+    : "On Hold is only available from In progress or Complete.";
+  document.getElementById("add-hint").textContent = addWhy;
+  if (said !== lastSaid){
+    lastSaid = said;
+    const live = document.getElementById("live");
+    live.textContent = "";
+    setTimeout(() => { live.textContent = said; }, 60);
+  }
+}
+
+function minuteCard(m, i){
+  const moves = [];
+  if (m.status === "Draft") moves.push(["release","Release"]);
+  if (MINISTRY_TURN.includes(m.status)) moves.push(["submit","Submit response"]);
+  if (m.status === "Insufficient Update") moves.push(["answer","Answer the TBS Feedback"]);
+  if (m.status === "AGU assessment required") moves.push(["addressed","Assess: Minute addressed"],["return","Insufficient Update"]);
+  const follow = m.status === "AGU assessment required" ? `<div class="form-group" style="margin:.6rem 0 0">
+      <label for="m-follow-${i}">Follow-up date, for Minute In Progress</label>
+      <input id="m-follow-${i}" class="form-control" style="max-width:12rem" type="date" data-f="follow" value="${esc(m.followUp)}"${m.error ? ` aria-invalid="true" aria-describedby="m-err-${i}"` : ""}>
+      <p class="hint">Optional. If you enter one, it becomes the report-back due date.</p>
+      <button type="button" class="btn btn-default btn-sm" data-go="open" style="margin-top:.4rem">Assess: Minute In Progress</button>
+      ${m.error ? `<p class="field-error" id="m-err-${i}" role="alert">${esc(m.error)}</p>` : ""}
+    </div>` : "";
+  const idle = m.status === "Addressed" ? `<p class="note">No further move. Addressed is the end of a minute.</p>` : "";
+  return `<div class="minute" data-i="${i}">
+    <h3>Minute ${i + 1}</h3>
+    <div class="grid-2">
+      <div class="form-group">
+        <span class="label-like">Status</span>
+        <div class="chips" id="m-status-${i}" tabindex="-1">${minuteChip(m)}</div>
+      </div>
+      <fieldset class="form-group" style="border:0;padding:0;margin:0">
+        <legend class="label-like">Report back</legend>
+        <div class="choices-inline">
+          <label class="choice"><input id="m-rb-${i}-yes" type="radio" name="rb-${i}" data-f="report" value="yes"${m.reportBack ? " checked" : ""}> Yes</label>
+          <label class="choice"><input id="m-rb-${i}-no" type="radio" name="rb-${i}" data-f="report" value="no"${m.reportBack ? "" : " checked"}> No</label>
+        </div>
+      </fieldset>
+      <div class="form-group">
+        <label for="m-due-${i}">Report-back deadline</label>
+        <input id="m-due-${i}" class="form-control" type="date" data-f="due" value="${esc(m.due)}"${m.reportBack ? "" : " disabled"}>
+        <p class="hint">${m.reportBack ? "Cannot be earlier than the TB/MBC date." : "Not applicable when report back is not required."}</p>
+      </div>
+      ${m.reportBack ? `<label class="choice pg" title="Playground only. Not part of the actual screen."><input id="m-past-${i}" type="checkbox" data-f="past"${m.due && days(m.due) < 0 ? " checked" : ""}> Deadline has passed</label>` : ""}
+    </div>
+    ${moves.length ? `<div class="moves">${moves.map(([k, label]) => `<button type="button" class="btn btn-default btn-sm" data-go="${k}">${label}</button>`).join("")}</div>` : ""}
+    ${follow}${idle}${m.note ? `<p class="note">${esc(m.note)} ${ref("bindMinute, line 1798")}</p>` : ""}
+    <button type="button" class="btn btn-default btn-sm" data-go="remove" style="margin-top:.6rem">Remove minute ${i + 1}</button>
+  </div>`;
+}
+function renderMinutes(focusId){
+  document.getElementById("minute-list").innerHTML = state.minutes.map(minuteCard).join("") || `<p class="hint">No minutes. Add one, or it will not affect the next action.</p>`;
+  if (focusId){ const el = document.getElementById(focusId); if (el) el.focus(); }
+}
+function writeForm(){
+  const ko = state.kickoff.required === true ? "yes" : state.kickoff.required === false ? "no" : "";
+  document.querySelector(`input[name=ko][value="${ko}"]`).checked = true;
+  document.getElementById("ko-date-wrap").hidden = ko !== "yes";
+  document.getElementById("ko-date").value = state.kickoff.date || "";
+  const fb = document.getElementById("feedback"), fin = document.getElementById("final"), tb = document.getElementById("tbmbc");
+  fb.value = state.feedback || "";
+  fin.value = state.final || "";
+  tb.value = state.tbmbc || "";
+  const koOn = state.kickoff.required !== null;
+  const frozen = state.onHold && canHold(state);
+  fb.disabled = fin.disabled = tb.disabled = frozen || !koOn;
+  document.getElementById("ko-date").disabled = frozen;
+  document.querySelectorAll('input[name=ko]').forEach(i => { i.disabled = frozen; });
+  document.getElementById("reset-dates").disabled = frozen;
+  document.querySelectorAll(".clear-date").forEach(b => { b.disabled = frozen; });
+  document.getElementById("feedback-hint").textContent = koOn ? "Optional. Day AGU sent feedback on the draft report." : "Answer whether a kick-off meeting is required first.";
+  document.getElementById("final-hint").textContent = koOn ? "Optional. Day AGU received the final report." : "Answer whether a kick-off meeting is required first.";
+  document.getElementById("tbmbc-hint").textContent = koOn ? "Needs the kick-off answer. Report feedback and the final report can stay blank." : "Answer whether a kick-off meeting is required first.";
+}
+function readReview(){
+  const ko = document.querySelector("input[name=ko]:checked").value;
+  state.kickoff.required = ko === "yes" ? true : ko === "no" ? false : null;
+  state.kickoff.date = ko === "yes" ? document.getElementById("ko-date").value : "";
+  if (state.kickoff.required === null) state.feedback = state.final = state.tbmbc = "";
+  else {
+    state.feedback = document.getElementById("feedback").value;
+    state.final = document.getElementById("final").value;
+    state.tbmbc = document.getElementById("tbmbc").value;
+  }
+  writeForm();
+}
+function paintPresets(){
+  document.querySelectorAll("[data-preset]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.preset === activePreset)));
+  const p = PRESETS.find(x => x.id === activePreset);
+  const fresh = !p || p.id === "new";
+  document.getElementById("in-h").textContent = fresh ? "Brand new review" : p.label;
+  document.getElementById("review-note").textContent = fresh
+    ? "Start with the milestone dates. Loading an example fills these fields, and you can still change them."
+    : "You are changing this example. Start with the milestone dates, then the minutes.";
+  document.getElementById("preset-note").textContent = fresh ? "No example loaded." : p.like;
+  document.getElementById("start-over").hidden = fresh;
+}
+function applyPreset(id){
+  const p = PRESETS.find(x => x.id === id);
+  state = blank();
+  ROLE = "agu";
+  TODAY_ISO = "2026-11-03";
+  p.fill(state);
+  activePreset = id;
+  writeForm();
+  renderMinutes();
+  renderResults();
+  paintPresets();
+}
+function onMinuteInput(e){
+  const card = e.target.closest(".minute");
+  if (!card) return;
+  const m = state.minutes[+card.dataset.i];
+  const f = e.target.dataset.f;
+  /* ponytail: "today" is fixed at TODAY_ISO; the checkbox just puts the deadline a day before or a month after it. */
+  if (f === "past") m.due = e.target.checked ? "2026-11-02" : "2026-12-03";
+  if (f === "report"){ m.reportBack = e.target.value === "yes"; if (!m.reportBack) m.due = ""; }
+  if (f === "due") m.due = e.target.value;
+  if (f === "follow"){ m.followUp = e.target.value; m.error = ""; }
+  activePreset = "";
+  paintPresets();
+  renderResults();
+  if (f === "past" || f === "report" || f === "due") renderMinutes(e.target.id);
+}
+document.getElementById("inputs").addEventListener("input", e => {
+  if (e.target.closest("#minute-list")){ onMinuteInput(e); return; }
+  if (state.onHold && canHold(state)) return;
+  readReview();
+  activePreset = "";
+  paintPresets();
+  renderResults();
+});
+function askHold(){
+  const on = state.onHold && canHold(state);
+  if (!on && !canHold(state)) return;
+  const dateLabel = REVIEW_STATUS[dateStatus(state)].label;
+  document.getElementById("hold-title").textContent = "Change the review status?";
+  document.getElementById("hold-body").textContent = on
+    ? `This moves the review from On Hold to ${dateLabel}.`
+    : `This moves the review from ${dateLabel} to On Hold.`;
+  document.getElementById("hold-warn").textContent = `${on ? "Take off hold" : "Put on hold"} happens now. It does not wait for Save changes.`;
+  document.getElementById("hold-ok").textContent = on ? "Take off hold" : "Put on hold";
+  document.getElementById("hold-dlg").showModal();
+}
+document.getElementById("hold-cancel").addEventListener("click", () => document.getElementById("hold-dlg").close());
+document.getElementById("hold-ok").addEventListener("click", () => {
+  if (!state.onHold && !canHold(state)){ document.getElementById("hold-dlg").close(); return; }
+  state.onHold = !state.onHold;
+  document.getElementById("hold-dlg").close();
+  activePreset = "";
+  writeForm();
+  paintPresets();
+  renderMinutes();
+  renderResults();
+});
+document.getElementById("inputs").addEventListener("click", e => {
+  if (e.target.closest("#hold-toggle")){ askHold(); return; }
+  const preset = e.target.closest("[data-preset]");
+  if (preset){ applyPreset(preset.dataset.preset); return; }
+  if (e.target.closest("#start-over")){ applyPreset("new"); return; }
+  if (e.target.closest("#reset-dates")){
+    if (state.onHold && canHold(state)) return;
+    state = Object.assign(blank(), {minutes: state.minutes});
+    activePreset = "";
+    writeForm();
+    paintPresets();
+    renderResults();
+    return;
+  }
+  if (e.target.closest("#add-minute")){
+    if (!canAddMinutes(state)) return;
+    state.minutes.push(minute({}));
+    activePreset = "";
+    paintPresets();
+    renderMinutes("m-status-" + (state.minutes.length - 1));
+    renderResults();
+    return;
+  }
+  const go = e.target.closest("[data-go]");
+  if (!go) return;
+  const i = +go.closest(".minute").dataset.i;
+  if (go.dataset.go === "remove"){
+    state.minutes.splice(i, 1);
+    activePreset = "";
+    paintPresets();
+    renderMinutes();
+    document.getElementById("add-minute").focus();
+    renderResults();
+    return;
+  }
+  const m = state.minutes[i];
+  const ok = applyMove(m, go.dataset.go);
+  activePreset = "";
+  paintPresets();
+  renderMinutes(ok ? "m-status-" + i : "m-follow-" + i);
+  renderResults();
+});
+document.getElementById("inputs").addEventListener("submit", e => e.preventDefault());
+["ko-date","feedback","final","tbmbc"].forEach(id => {
+  const input = document.getElementById(id);
+  const row = document.createElement("div");
+  row.style.cssText = "display:flex;gap:.4rem;align-items:center";
+  input.replaceWith(row);
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn btn-default btn-sm";
+  btn.setAttribute("aria-label", "Clear " + document.querySelector(`label[for=${id}]`).textContent);
+  btn.title = "Playground only. Not part of the actual screen. Clears this date.";
+  btn.classList.add("pg", "clear-date");
+  btn.innerHTML = `<span class="ms" aria-hidden="true">undo</span>`;
+  btn.addEventListener("click", () => { input.value = ""; input.dispatchEvent(new Event("input", {bubbles:true})); input.focus(); });
+  row.append(input, btn);
+});
+
+const failures = selfCheck();
+const check = document.getElementById("check");
+if (failures.length){
+  check.className = "check-bad";
+  check.setAttribute("role","alert");
+  check.innerHTML = `<h2>Rule check failed</h2><ul>${failures.map(f => `<li>${esc(f)}</li>`).join("")}</ul>`;
+} else {
+  console.info("Rule check passed.");
+}
+applyPreset("new");
+if (window.mermaid){
+  mermaid.initialize({startOnLoad:false, theme:"neutral", securityLevel:"strict", flowchart:{htmlLabels:true, curve:"basis"}});
+  mermaid.run({nodes:[...document.querySelectorAll(".mermaid")]});
+}
+</script>
+</body>
+</html>
