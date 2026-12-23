@@ -1,0 +1,38 @@
+# Runs the same checks as "Run checks" in VS Code. It never sends an email.
+# To turn it on: Azure DevOps > Pipelines > New pipeline > Azure Repos Git > this repo > Existing YAML file.
+
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  CI: true
+
+steps:
+  - task: UseNode@1
+    displayName: Use Node.js 24
+    inputs:
+      version: 24.x
+
+  - script: npm ci
+    displayName: Install packages
+
+  - script: npx playwright install --with-deps chromium
+    displayName: Install the test browser
+
+  - script: npm run check
+    displayName: Run checks and export
+
+  - task: PublishTestResults@2
+    displayName: Publish the screen test results
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: test-results/screens.xml
+      testRunTitle: Screens and accessibility
+
+  - publish: exports
+    displayName: Publish the HTML files
+    artifact: mandate-review-mockups
