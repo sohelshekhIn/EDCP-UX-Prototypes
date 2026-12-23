@@ -1,0 +1,37 @@
+{
+  // Terminal menu > Run Task. Each task runs one of the scripts in package.json.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "First-time setup",
+      "detail": "Install what the project needs. Run once, and again after package-lock.json changes.",
+      "type": "shell",
+      "command": "npm run first-time-setup",
+      "problemMatcher": []
+    },
+    {
+      "label": "Start preview",
+      "detail": "Open the mockups in your browser. The page updates when you save a file.",
+      "type": "shell",
+      "command": "npm run preview",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Run checks",
+      "detail": "Types, code rules, business rules, exports, screens and accessibility. No email is sent.",
+      "type": "shell",
+      "command": "npm run check",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Export HTML",
+      "detail": "Create the three files to share, in the exports folder.",
+      "type": "shell",
+      "command": "npm run export",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

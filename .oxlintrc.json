@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "jsx-a11y", "import"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+
+    // The mockup reads today's date while it draws a screen. That is what we want.
+    "react/purity": "off",
+    // Some effects run again on purpose when a value changes, for example to move focus.
+    "react/exhaustive-effect-dependencies": "off",
+
+    // Wide tables need tabIndex so keyboard users can scroll them. The axe tests check this.
+    "jsx-a11y/no-noninteractive-tabindex": "off",
+    // Escape and arrow keys are handled on the wrapper around the buttons.
+    "jsx-a11y/no-static-element-interactions": "off",
+    "jsx-a11y/prefer-tag-over-role": "off"
+  },
+  "ignorePatterns": ["exports", ".github"]
+}

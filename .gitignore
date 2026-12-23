@@ -1,0 +1,18 @@
+node_modules/
+exports/
+test-results/
+playwright-report/
+.a11y-history/
+
+# Impeccable runtime files. Critique deferrals in ignore.md may be kept.
+.impeccable/config.local.json
+.impeccable/history/
+.impeccable/live/
+.impeccable/critique/*
+!.impeccable/critique/ignore.md
+.impeccable-live.json
+.impeccable-live/
+**/.impeccable/hook.cache.json
+**/.impeccable/hook.pending.json
+.github/skills/impeccable/scripts/bin/
+.github/skills/impeccable/scripts/config.json
