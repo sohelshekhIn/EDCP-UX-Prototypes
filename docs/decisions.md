@@ -1,0 +1,151 @@
+# Decisions
+
+What was decided for Mandate Review, why, and what is still open. Written December 23, 2026 from the project's decision log, work items, PBIs, the "Updated requirements from the action items" document and the mockup.
+
+**When two sources disagree:** the newest decision wins, then the mockup, then the PBIs. If a decision and the mockup disagree, stop and ask.
+
+"Default" in the last column means the designer's AI assistant chose it and nobody has objected. Treat those as easier to change.
+
+## Current decisions
+
+### Status and dates
+
+| Decision | Why | Date and source |
+|---|---|---|
+| <a id="status-from-dates"></a>**Status comes from the milestone dates.** No one picks it and there is no "Completed" button | Workshop 1 set the triggers as answering the kick-off question or entering a date. An extra button adds a click | Nov 6. Workshop 1, 31:00, 40:38, 40:50 and 1:21:16, confirmed at 1:22:03 |
+| Minutes do not change the review status | The workshop separated scheduling from minutes | Nov 6. Workshop 1 |
+| Report feedback and the final report are optional. TB/MBC approval needs only the kick-off answer | The business does not always have those dates | Nov 13. Action items A-2, A-3, A-8 |
+| Dates that are entered must be in order | Catches typing mistakes | Nov 13 |
+| A blank optional date is never the current step, but stays on the timeline | It can be filled in later, even after the minutes are done | Nov 14. Designer |
+| Saving dates that change the status asks first | The change affects the dashboard and other people | Nov 13. Action item A-3 |
+| On Hold is a fifth status, from In progress or Complete only | The business asked for a pause | Dec 16. Designer |
+| The On Hold button is at the end of Milestone dates and applies right away | It belongs with what sets the status. Beside the status label it was easy to miss | Dec 16. Designer |
+| Unsaved changes are lost when a review is put on hold, and the confirmation says so | Holding a review does not save the form | Dec 16. Designer |
+| A TB/MBC date needs Omnibus or Standalone, with no default, and each is explained | People were guessing | Nov 13. Action item A-8 |
+
+### Dashboard and navigation
+
+| Decision | Why | Date and source |
+|---|---|---|
+| Three tabs: Dashboard, Create a review, Summary | A side menu took space and showed a dead link | Nov 3. Default, after designer feedback |
+| The dashboard has the cycle, filters, status cards and queue only. Deadlines and counts are on Summary | The page scrolled too far | Nov 3. Default, after designer feedback |
+| The first card counts reviews and reads "Total Reviews" | A joint review of two agencies is one review | Nov 13. Action item A-4 |
+| Filters include agency type and who leads | Asked for by the business | Nov 13. Action item A-1 |
+| Changing the cycle clears the year | Year 6 is 2026 in one cycle and 2032 in the next | Nov 12. Designer |
+| The header reads AGB | Matches the other EDCP applications | Nov 3. Designer |
+| A number in the Summary table opens the list of minutes behind it | Asked for by the business | Nov 13. Action item MR-3 |
+
+### Setup and contacts
+
+| Decision | Why | Date and source |
+|---|---|---|
+| Agency types are Board Governed, Non-Board Governed and Advisory, shown under the agency name | Requested by the business analyst | Nov 6. Change 6 |
+| Other is both a review type and a review stream | They answer different questions: how the review is organized, and what kind it is | Nov 13. Action items A-1, A-5, A-6 |
+| Who leads the review is separate from the contacts | The lead is information only. Contacts get the emails | Nov 6. Default |
+| A second review in one cycle needs an approved business direction | Keeps a record of the approval | Nov 3. Default |
+| "Copy agencies to a new review" is with the other actions on the right | It is an action, not a fact about the review | Nov 13. Action item A-7, placement is a default |
+| Contacts are chosen by typing a name or browsing. Chosen people stay visible | People usually know the name. A wall of checkboxes was hard to use | Nov 18. Contact picker brief |
+| Automation, system and read-only accounts are hidden. "eAgency Portal" stays | They are not people | Nov 18. Contact picker brief |
+| Contacts show the name only | The list already says the role. An email address does not help anyone choose | Nov 12. Designer |
+| Schedule notes and review notes are two fields, seen by AGU only | Each is about something different and sits beside it | Nov 6. Default |
+
+### Minutes and responses
+
+| Decision | Why | Date and source |
+|---|---|---|
+| A ministry sees a review of its own agencies only after a minute is released. Contacts do not decide who can see it | There is no separate "send" step. Access is by ministry | Nov 12. Designer |
+| The ministry does not see milestone dates or notes | Scheduling is private to AGU | Nov 13. Action item A-2 |
+| Release and Submit stay clickable and list what is missing | A disabled button cannot explain itself, and keyboard users can miss it | Nov 3. Default, WCAG 3.3.1 and 3.3.3 |
+| The report-back deadline is optional and reads "Due date missing" when blank | The date is not always known | Nov 13. Action item A-4 |
+| A follow-up date is optional | Same reason | Nov 13. Action item MR-3 |
+| Questions are called "TBS Feedback" | Requested by the business | Nov 13. Action item SR-1 |
+| Assessment choices, in order: Minute In Progress, Insufficient Update, Minute addressed | Requested by the business | Nov 13. Action item SR-4 |
+| Every response and assessment stays visible | The latest response alone lost the exchange | Nov 6. Default |
+| The response has no "rationale" field | Actions, outcome and next steps are enough | Nov 17. Default |
+| Reminders: 14 days with no response, and 30 days before a deadline | Requested by the business | Nov 13. Action items SR-2, SR-3 |
+
+### Design
+
+| Decision | Why | Date and source |
+|---|---|---|
+| The mockup is the source for the screens. PBI wording is not | Keeps one answer | Nov 17. Developer |
+| Same fonts as the live app, with no web font | The Ontario web font drew letters differently from the live app | Nov 3. Designer |
+| No database changes for now | Not approved. See [eagency-research.md](eagency-research.md) | Nov 17. Developer |
+
+## Replaced decisions
+
+Older documents may still say these. Do not bring them back.
+
+| Old | Replaced by |
+|---|---|
+| Six review statuses, including Awaiting ministry and Awaiting AGU (Nov 3) | Status from the dates (Nov 6), then On Hold (Dec 16) |
+| "Completed" buttons under each date (Nov 6, first version) | Removed later the same day |
+| Each date waits for the one before it (Nov 12) | Optional dates (Nov 13) |
+| "Total Agencies" card (Nov 6) | "Total Reviews" (Nov 13) |
+| One internal notes field (Nov 3) | Two fields (Nov 6) |
+| More than one lead with checkboxes (Nov 3) | One lead |
+| Commission Public Body as an agency type (Nov 4) | Removed (Nov 6) |
+| Minute statuses Awaiting ministry, Awaiting AGU, Returned, Open – update sufficient (Nov 3) | The names in [business-workflow.md](business-workflow.md) (Nov 13) |
+| Showing only the latest response (Nov 3) | Every response stays (Nov 6) |
+
+## Where the sources still disagree
+
+The mockup's version is used until someone decides.
+
+| Topic | Mockup | Other source |
+|---|---|---|
+| Name of the status after a ministry submits | AGU assessment required | Action item A-3, the PBIs and the work items say **AGPU** assessment required |
+| Purpose of a joint review | Required | The PBI says optional. Work item RS-06 says required |
+| Who opens Summary | AGU only | One PBI says a ministry can see its own counts |
+| Theme list | Depends on the pillar | The app lists every theme, because the database has no link between them |
+| Reminder times | 14 and 30 days | An older note says they are not decided |
+| What contacts get | The setup screen says contacts "get the emails and access" | The November 12 decision says access is by ministry, and contacts only get the emails. The mockup's behaviour follows the decision. Its wording does not |
+
+## Open questions
+
+1. Who decides that a review goes on hold, and should the ministry be told?
+2. What is the "Current Status Text Box for AGB" in the action items?
+3. Where does Enhanced and Spending information come from, so nobody enters it twice? The action items mention AMOR.
+4. After answering TBS Feedback, what should a ministry choose under "What are you reporting?"
+5. Should AGU be able to send every in-progress minute back at once, up to four times a year?
+6. What exactly counts as an approved business direction for a second review?
+7. Should Comprehensive Review open inside this module or separately?
+
+## What changed when the mockup moved to React
+
+The React version was compared with the old single-file mockup on 59 screens at two widths, on December 23, 2026. These differences are intended:
+
+- Sample AGU staff have made-up names. The old file had some real-looking ones.
+- French emails show French dates.
+- Messages no longer say people "were emailed" before that is known. They say whether the email was sent.
+- **Email settings** has a **Use the project settings** button.
+- **Reset** on the filters keeps the keyboard focus where it was.
+- A ministry can no longer read the name of a hidden review in the browser tab.
+- The TBS Feedback answer box shows its character limit.
+- A new review gets the highest number plus one.
+- Reviews with no due date always sort last.
+- Text typed into a form cannot run as a formula in an exported spreadsheet.
+- The playground uses the mockup's own rules, so the two cannot disagree. Its example dates move with today's date.
+
+## Sources
+
+The originals stay outside this repo because they include staff names, internal discussion and other modules. Ask Sohel Shekh for them.
+
+| Source | Used for |
+|---|---|
+| Decision log, Nov 3 to Dec 16, 2026 | This page |
+| Workshop 1, Nov 4, 2026 | Status rules. **The transcript is missing.** Only the times quoted in the decision log are left, so they could not be checked again |
+| Updated requirements from the action items, Nov 13, 2026 | Codes such as A-2 and SR-1 |
+| Mandate Review work items | Codes such as RS-05. See [requirements.md](requirements.md) |
+| 50 Mandate Review PBIs | [requirements.md](requirements.md) |
+| Contact picker brief, Nov 18, 2026 | Contact decisions |
+| Database gap list | [eagency-research.md](eagency-research.md) |
+| Two accessibility reports, Nov 10, 2026 | [accessibility.md](accessibility.md) |
+
+The Phase 2 scoping transcript was left out. It is about Outstanding Items, not Mandate Review.
+
+To add a transcript later, follow [transcripts/README.md](transcripts/README.md).
+
+## Add a decision
+
+Add a row to the right table with the reason, the date and who decided. Move the old one to **Replaced decisions**. Use roles, not names.
