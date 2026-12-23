@@ -1,0 +1,225 @@
+// Follows a review through the exported mockup, as AGU and as a ministry.
+
+import { AFA, expect, goToScreen, open, switchTo, test } from "./helpers";
+
+test("AGU creates a review, records dates, and adds and releases a minute", async ({ page, emailServer }) => {
+  await open(page, "mockup", "create");
+  await page.getByRole("button", { name: "Save review" }).click();
+  await expect(page.getByRole("alert")).toContainText("There are 5 problems to fix");
+  await expect(page.getByRole("alert")).toBeFocused();
+  await page.getByRole("link", { name: "Choose the agency" }).click();
+  await expect(page.getByLabel("Agency (required)")).toBeFocused();
+
+  await page.getByLabel("Agency (required)").selectOption("Conservation Review Board");
+  await page.getByRole("radio", { name: "Individual" }).check();
+  await page.getByRole("radio", { name: /Year 6/ }).check();
+  await page.getByRole("radio", { name: "AGU led" }).check();
+  const aguContacts = page.getByRole("group", { name: /AGU contacts/ });
+  await aguContacts.getByLabel("Find a contact").fill("avery");
+  await aguContacts.getByLabel("Find a contact").press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(aguContacts.getByRole("button", { name: "Remove Avery Stone" })).toBeVisible();
+  await page.getByRole("group", { name: /Ministry contacts/ }).getByText("Browse all contacts").click();
+  await page.getByRole("button", { name: "Add Sean Murphy" }).click();
+  await page.getByRole("button", { name: "Save review" }).click();
+
+  await expect(page.getByRole("heading", { name: "Conservation Review Board" })).toBeFocused();
+  await expect(page.getByText("Review MR-2026-12 saved.").first()).toBeVisible();
+
+  await page.getByRole("link", { name: "Record milestone dates" }).click();
+  await expect(page.getByLabel("TB/MBC approval", { exact: true })).toBeDisabled();
+  await page.getByRole("radio", { name: "No", exact: true }).check();
+  await page.getByLabel(/Why not needed/).fill("Scope was agreed in the mandate letter.");
+  await page.getByLabel("TB/MBC approval", { exact: true }).fill("2026-10-15");
+  await page.getByRole("radio", { name: /Standalone/ }).check();
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByRole("dialog")).toContainText("from Not started to TB/MBC approved");
+  await page.getByRole("button", { name: "Save dates" }).click();
+
+  await page.getByRole("link", { name: "Add minute" }).click();
+  await page.getByLabel(/^Pillar/).selectOption("Governance");
+  await page.getByLabel(/^Theme/).selectOption("Risk management");
+  await page.getByLabel(/TB\/MBC minute wording/).fill("The board will adopt a risk framework.");
+  await page.getByRole("radio", { name: "Yes" }).check();
+  await page.getByLabel("Report-back deadline").fill("2026-12-15");
+  await page.getByRole("button", { name: "Save draft" }).click();
+
+  await page.getByRole("button", { name: "Release selected drafts" }).click();
+  await expect(page.getByRole("alert")).toContainText("No drafts selected");
+  await page.getByRole("checkbox", { name: "Select all drafts" }).check();
+  await page.getByRole("button", { name: "Release selected drafts" }).click();
+  await page.getByRole("button", { name: "Release 1 minute" }).click();
+
+  await expect(page.locator(".notice-ok")).toHaveText("1 minute released to the ministry. Email sent to the test inbox.");
+  await expect(page.getByRole("cell", { name: "Ministry response required" })).toBeVisible();
+  expect(emailServer.sent).toHaveLength(1);
+  expect(emailServer.sent[0].subject).toContain("A TB/MBC minute has been released");
+  expect(emailServer.sent[0].body_html).toContain("Governance – Risk management");
+});
+
+test("a minute goes back and forth until AGU closes it", async ({ page, emailServer }) => {
+  await open(page, "mockup");
+  await switchTo(page, AFA);
+  await goToScreen(page, "minute/MR-2026-05/N2");
+
+  // The ministry must answer the TBS Feedback before it can submit.
+  await page.getByRole("radio", { name: "I have no new updates" }).check();
+  await page.getByLabel(/Why there are no new updates/).fill("Waiting for the chair.");
+  await page.getByRole("button", { name: "Submit to AGU" }).click();
+  await page.getByRole("link", { name: "Answer the TBS Feedback before you submit" }).click();
+  await expect(page.getByLabel(/Your answer/)).toBeFocused();
+  await page.getByLabel(/Your answer/).fill("Signing is planned for January.");
+  await page.getByRole("button", { name: "Post answer" }).click();
+  await expect(page.getByText("Answer posted.").first()).toBeVisible();
+  expect(emailServer.sent).toHaveLength(0);
+  await page.getByRole("button", { name: "Submit to AGU" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Submit to AGU" }).click();
+  await expect(page.locator(".notice-ok")).toHaveText("Response submitted to AGU. Email sent to the test inbox.");
+
+  await switchTo(page, "AGB");
+  await goToScreen(page, "minute/MR-2026-05/N2");
+  await expect(page.getByText("Signing is planned for January.")).toBeVisible();
+  const assess = async (outcome: RegExp) => {
+    await page.getByRole("radio", { name: outcome }).check();
+    if (String(outcome).includes("Insufficient")) await page.getByLabel(/TBS Feedback for the ministry/).fill("Please add the date.");
+    await page.getByRole("button", { name: "Submit assessment" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Submit assessment" }).click();
+  };
+  await assess(/Insufficient Update/);
+  await expect(page.locator(".notice-ok")).toContainText("Assessment saved: insufficient update. Email sent");
+  await expect(page.getByText("Please add the date.", { exact: true })).toBeVisible();
+
+  await goToScreen(page, "minute/MR-2026-05/N1");
+  await assess(/Minute In Progress/);
+  await expect(page.locator(".notice-ok")).toContainText("Assessment saved: minute in progress. Email sent");
+  await goToScreen(page, "minute/MR-2026-02/N2");
+  await assess(/Minute addressed/);
+  await expect(page.locator(".notice-ok")).toContainText("Assessment saved: minute addressed. Email sent");
+  expect(emailServer.sent.map(email => email.subject.split(" – ")[1])).toEqual([
+    "A ministry response is ready to assess", "A minute has been returned with TBS Feedback",
+    "Update accepted, a further report is due", "A minute has been closed",
+  ]);
+});
+
+for (const [respondWith, reason] of [["error", "The public key is invalid"], ["offline", ""]] as const) {
+  test(`when the email fails (${respondWith}), the action is kept and success is not claimed`, async ({ page, emailServer }) => {
+    emailServer.respondWith = respondWith;
+    await open(page, "mockup", "minute/MR-2026-04/N2");
+    await page.getByRole("button", { name: "Release to the ministry" }).click();
+    await page.getByRole("button", { name: "Release 1 minute" }).click();
+    await expect(page.locator(".notice-ok")).toContainText(`1 minute released to the ministry. Email not sent. ${reason}`);
+    await expect(page.locator(".notice-ok")).not.toContainText("Email sent");
+    await expect(page.getByRole("cell", { name: "Draft" })).toHaveCount(0);
+  });
+}
+
+test("reminders go to the test inbox", async ({ page, emailServer }) => {
+  await open(page, "mockup");
+  await page.getByRole("button", { name: "Send due reminders" }).click();
+  await expect(page.locator(".notice-ok")).toContainText("reminders sent to the test inbox.");
+  expect(emailServer.sent.length).toBeGreaterThan(5);
+  expect(new Set(emailServer.sent.map(email => email.to_email)).size).toBe(1);
+});
+
+test("someone can use their own email settings, and go back to the project's", async ({ page, emailServer }) => {
+  await open(page, "mockup", "minute/MR-2026-04/N2");
+  await page.getByRole("button", { name: "Email settings" }).click();
+  await page.getByLabel("Test inbox").fill("someone.else@ontario.ca");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.reload();
+  await page.getByRole("button", { name: "Release to the ministry" }).click();
+  await page.getByRole("button", { name: "Release 1 minute" }).click();
+  await expect(page.locator(".notice-ok")).toContainText("Email sent");
+  expect(emailServer.sent[0].to_email).toBe("someone.else@ontario.ca");
+
+  await page.getByRole("button", { name: "Email settings" }).click();
+  await page.getByRole("button", { name: "Use the project settings" }).click();
+  await expect(page.getByLabel("Test inbox")).not.toHaveValue("someone.else@ontario.ca");
+});
+
+test("On Hold locks the dates until it is taken off", async ({ page }) => {
+  await open(page, "mockup", "edit/MR-2026-01");
+  await expect(page).toHaveURL(/#record\/MR-2026-01$/); // Setup cannot be edited while on hold.
+  await page.getByRole("link", { name: "Milestone dates" }).click();
+  await expect(page.getByLabel("Report feedback", { exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Save changes" })).toBeDisabled();
+  await page.getByRole("button", { name: "Take off hold" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Take off hold" }).click();
+  await expect(page.locator(".notice-ok")).toHaveText("Review taken off hold. Status is In progress.");
+
+  await page.getByRole("link", { name: "Record milestone dates" }).click();
+  await page.getByRole("textbox", { name: "Review notes" }).fill("Not saved yet");
+  await page.getByRole("button", { name: "Put on hold" }).click();
+  await expect(page.getByRole("dialog")).toContainText("Unsaved changes to the milestone dates or review notes will be lost.");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Put on hold" })).toBeFocused();
+});
+
+test("a joint review can be copied, and a second review in a cycle needs a direction", async ({ page }) => {
+  await open(page, "mockup", "create/from/MR-2026-02");
+  await expect(page.getByText("1 selected")).toBeVisible();
+  await expect(page.getByText("This agency already has a review in the 2021–2026 cycle")).toBeVisible();
+  await page.getByRole("button", { name: "Remove Agricorp" }).click();
+  await expect(page.getByLabel("Search agencies")).toBeFocused();
+  await page.getByLabel(/Mandate review cycle/).selectOption("2027–2032");
+  await expect(page.getByLabel(/Approved business direction/)).toHaveCount(0);
+});
+
+test("the dashboard filters, sorts, exports and remembers its filters", async ({ page }) => {
+  await open(page, "mockup");
+  await page.getByRole("button", { name: /On Hold/ }).click();
+  await expect(page.getByText("1 review of 11 in the 2021–2026 cycle")).toBeVisible();
+  await page.getByRole("link", { name: "Metrolinx", exact: true }).click();
+  await page.getByRole("link", { name: "Back to dashboard" }).click();
+  await expect(page.getByRole("button", { name: /On Hold/ })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Reset" }).click();
+
+  await page.getByRole("button", { name: "Agency", exact: true }).click();
+  await expect(page.getByRole("columnheader", { name: "Agency" })).toHaveAttribute("aria-sort", "ascending");
+  await expect(page.getByRole("rowheader").first()).toContainText("Accessibility Standards Advisory Council");
+
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export to Excel" }).click();
+  expect((await download).suggestedFilename()).toBe("mandate-review-queue-2026-11-03.csv");
+});
+
+test("the summary lists the minutes behind a number", async ({ page }) => {
+  await open(page, "mockup", "summary");
+  await page.getByRole("button", { name: /overdue, Governance, Board composition/ }).click();
+  const list = page.getByRole("region", { name: "Overdue · Governance · Board composition" }).first();
+  await expect(list).toBeFocused();
+  await expect(list).toContainText("Agri-food research and insurance agencies");
+  await page.getByRole("button", { name: "Close" }).click();
+  await expect(list).toHaveCount(0);
+});
+
+test("a ministry cannot open AGU screens or see drafts", async ({ page }) => {
+  await open(page, "mockup");
+  await switchTo(page, AFA);
+  for (const screen of ["create", "summary", "edit/MR-2026-02", "dates/MR-2026-02", "minute-new/MR-2026-02"]) {
+    await goToScreen(page, screen);
+    await expect(page).toHaveURL(/#dashboard$/);
+  }
+  await expect(page.getByRole("rowheader")).toHaveCount(2);
+  await goToScreen(page, "record/MR-2026-07");
+  await expect(page.getByRole("heading", { name: "Review not found" })).toBeVisible();
+  await goToScreen(page, "record/MR-2026-02");
+  await expect(page.getByText("Schedule notes")).toHaveCount(0);
+  await expect(page.getByText("Feb 10, 2026")).toHaveCount(0); // AGU's milestone dates.
+});
+
+test("the record tabs and the account menu work with the keyboard", async ({ page }) => {
+  await open(page, "mockup", "record/MR-2026-02");
+  await page.getByRole("tab", { name: /Minutes/ }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Setup and team" })).toBeFocused();
+  await expect(page.getByRole("tabpanel", { name: "Setup and team" })).toBeVisible();
+  await page.keyboard.press("End");
+  await expect(page.getByRole("tab", { name: "Enhanced review" })).toHaveAttribute("aria-selected", "true");
+
+  const menu = page.getByRole("button", { name: "Switch Account" });
+  await menu.press("Enter");
+  await expect(page.getByRole("button", { name: "AGB", exact: true })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+});
