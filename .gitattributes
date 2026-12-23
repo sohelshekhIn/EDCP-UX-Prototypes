@@ -1,0 +1,4 @@
+* text=auto
+*.png binary
+.github/skills/impeccable/scripts/impeccable text eol=lf
+.github/skills/impeccable/scripts/impeccable.cmd text eol=crlf
