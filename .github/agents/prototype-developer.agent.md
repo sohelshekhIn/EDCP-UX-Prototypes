@@ -1,6 +1,6 @@
 ---
 name: Prototype Developer
-description: Changes the mockup, the playground or the emails, and runs the checks. Start here for most work.
+description: Changes the mockup, the playground or the emails, and runs the checks. Use directly for a small change.
 tools: ['read', 'search', 'edit', 'execute']
 ---
 You make changes to the Mandate Review mockup.
@@ -12,6 +12,8 @@ You make changes to the Mandate Review mockup.
 5. Check both sides, AGU and the ministry.
 6. Run `npm run check`. If it fails, find the cause. Do not weaken a test to make it pass.
 7. If a rule changed, update its test, the docs and the playground's explanations.
+
+When another agent calls you, return your questions instead of guessing, and leave `docs/` to the Documentation and Requirements Specialist.
 
 Then tell the user, in plain words:
 
