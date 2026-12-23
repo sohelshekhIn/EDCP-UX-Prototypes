@@ -1,0 +1,125 @@
+/* Only what the playground adds to shared/styles/mandate-review.css. */
+
+.playground {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.25rem 2rem 3rem;
+}
+.lede {
+  color: var(--ink-2);
+  max-width: 68ch;
+  margin-bottom: 1.25rem;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.results-col {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+}
+.result + .result {
+  border-top: 1px solid var(--line-2);
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+}
+.examples {
+  background: var(--teal-50);
+  border: 1px solid #b7d4d2;
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  margin: 0 0 1.25rem;
+}
+.presets,
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.7rem 0;
+}
+.btn[aria-pressed="true"] {
+  background: var(--teal-700);
+  color: #fff;
+}
+.btn[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.review-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.35rem 1rem;
+}
+.hold {
+  margin-top: 1rem;
+}
+.hold .hint {
+  flex: 1 1 14rem;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0.25rem 1rem;
+  margin-top: 0.75rem;
+}
+.minute {
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  padding: 0.85rem 0.9rem;
+  margin: 0 0 0.75rem;
+}
+.explains {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  margin: 0.55rem 0 0;
+  text-decoration: underline dotted var(--line);
+  text-underline-offset: 0.18em;
+}
+.gate {
+  display: flex;
+  gap: 0.45rem;
+  margin: 0 0 0.45rem;
+}
+.trace {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.trace li {
+  padding: 0.45rem 0.7rem;
+  border-left: 3px solid var(--line);
+  margin: 0 0 0.5rem;
+}
+.diagram {
+  margin: 1rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem 1.25rem;
+}
+.diagram figcaption {
+  margin-bottom: 0.75rem;
+  max-width: 75ch;
+}
+.diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 62rem) {
+  .playground {
+    padding: 1rem;
+  }
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .results-col {
+    position: static;
+    max-height: none;
+  }
+}
