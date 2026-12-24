@@ -22,11 +22,21 @@ Add eAgency Codebase Researcher only when the answer depends on how live eAgency
 
 If a small change turns out to touch a business rule, move to the longer path.
 
+**A rough idea with no plan:** if how it should work is still open, not just one missing rule, suggest that the user switch to Idea Planner, and stop. Do not call it yourself, because it needs to talk with the user.
+
+**A plan from Idea Planner:** build it only if its status is "Approved by the user to mock up" or the user approves it now.
+
+- Stop if a question marked "must answer before building" is still open.
+- Check the plan against `docs/decisions.md` and the current code. If they conflict, ask the user.
+- Skip Business Analyst and UX Designer, unless you find a gap or conflict they need to settle.
+- Put the full plan in every brief.
+- Do not ask again about assumptions the user accepted. Have Documentation and Requirements Specialist record them as assumptions, never as decisions.
+
 ## 2. Agree on what finished means
 
-Use the "How we will know it works" points from Business Analyst. For a small fix, write one to three points yourself. Each point must be something you can see or test. Keep the list and the steps in your to-do list.
+Use the "How we will know it works" points from the approved plan or from Business Analyst. For a small fix, write one to three points yourself. Each point must be something you can see or test. Keep the list and the steps in your to-do list.
 
-**Stop and ask the user** when a business rule is missing, sources conflict, or the request matches an open question in `docs/decisions.md`. Ask only what changes the result, then wait. If the user wants to go on without an answer, treat it as an assumption and have Documentation and Requirements Specialist record it. For anything else, keep going.
+**Stop and ask the user** when a business rule is missing, sources conflict, or the request matches an open question in `docs/decisions.md`, unless an approved plan already covers it with an accepted assumption. Ask only what changes the result, then wait. If the user wants to go on without an answer, treat it as an assumption and have Documentation and Requirements Specialist record it. For anything else, keep going.
 
 ## 3. Call the agents
 

@@ -39,14 +39,17 @@ Open Copilot Chat and pick an agent from the list at the bottom of the chat box.
 
 | Agent | Ask it |
 |---|---|
-| **Change Coordinator** (start here) | "Let AGU add an optional File number when setting up a review, and show it on the record." |
-| Business Analyst | "The business wants ministries to ask for more time on a minute. What do we already have, and what should we ask them?" |
+| **Idea Planner** (unclear idea) | "The business may want ministries to ask for more time on a minute. We don't know how it should work yet." |
+| **Change Coordinator** (clear change) | "Let AGU add an optional File number when setting up a review, and show it on the record." |
+| Business Analyst | "Has anything been decided about who can put a review on hold?" |
 | UX Designer | "Review the Milestone dates screen for someone using it for the first time." |
 | Prototype Developer | "Change the Send due reminders button to say Send reminders now." |
 | Accessibility Auditor | "Check the response form." |
 | QA and Regression Tester | "Run the checks and explain anything that fails." |
 | Documentation and Requirements Specialist | "Record this decision: the ministry is told when a review goes on hold. The business owner decided it today." |
 | eAgency Codebase Researcher | "How does eAgency decide that a minute is overdue?" Needs the eAgency repo open too |
+
+**Not sure how it should work yet?** Start with **Idea Planner**. It compares options with you and writes a plan. When you approve the plan, switch to **Change Coordinator** in the same chat and say "Build this plan". **Clear on what you want?** Start with **Change Coordinator**.
 
 **Change Coordinator** calls the others for you, in order, and only the ones the change needs. It asks you when a business rule is unclear, sends problems back to be fixed, and ends with a report of what was checked. Calling several agents uses more of your Copilot allowance than using one, so for a quick fix or a single review, pick that agent yourself.
 
