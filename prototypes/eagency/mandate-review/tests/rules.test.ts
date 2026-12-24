@@ -45,17 +45,23 @@ describe("review status comes from the milestone dates", () => {
     ["report feedback without a kick-off answer", { reportFeedback: "2026-05-01" }, "inProgress"],
     ["final report", { finalReport: "2026-07-01" }, "complete"],
     ["TB/MBC approval, optional dates blank", { kickoff: YES, tbMbcApproval: "2026-10-01" }, "approved"],
+    ["on hold from Not started", { onHold: true }, "onHold"],
     ["on hold from In progress", { kickoff: YES, onHold: true }, "onHold"],
     ["on hold from Complete", { kickoff: YES, finalReport: "2026-07-01", onHold: true }, "onHold"],
-    ["on hold is ignored before the review starts", { onHold: true }, "notStarted"],
     ["on hold is ignored after TB/MBC approval", { kickoff: YES, tbMbcApproval: "2026-10-01", onHold: true }, "approved"],
   ])("%s", (_name, values, expected) => {
     expect(reviewStatus(newReview(values))).toBe(expected);
   });
 
-  test("only In progress and Complete can go on hold", () => {
+  test("Not started, In progress and Complete can go on hold; approved cannot", () => {
     expect(["feedback", "final"].map(id => canGoOnHold(example(id)))).toEqual([true, true]);
-    expect([newReview(), example("approved")].map(canGoOnHold)).toEqual([false, false]);
+    expect([newReview(), example("approved")].map(canGoOnHold)).toEqual([true, false]);
+  });
+
+  test("taking Not started off hold restores Not started", () => {
+    const held = newReview({ onHold: true });
+    expect(reviewStatus(held)).toBe("onHold");
+    expect(reviewStatus({ ...held, onHold: false })).toBe("notStarted");
   });
 
   test("a blank optional date is never the current step on the timeline", () => {

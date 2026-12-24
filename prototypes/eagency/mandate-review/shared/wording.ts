@@ -54,7 +54,7 @@ export const NEXT_ACTION = {
 };
 
 export const HOLD = {
-  unavailable: "On Hold is only available from In progress or Complete.",
+  unavailable: "On Hold is available from Not started, In progress or Complete.",
   available:
     "On Hold pauses the review. Dates and notes cannot be changed until it is taken off hold. Put on hold happens now. Save changes does not apply it.",
   active:

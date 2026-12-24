@@ -42,7 +42,7 @@ Nobody picks the status. It comes from the dates. The first row that fits is the
 
 | Status | When |
 |---|---|
-| On Hold | AGU put it on hold, and the dates say In progress or Complete |
+| On Hold | AGU put it on hold, and the dates say Not started, In progress or Complete |
 | TB/MBC approved | The TB/MBC approval date is recorded |
 | Complete | The final report date is recorded |
 | In progress | The kick-off question is answered, or the report feedback date is recorded |
@@ -60,7 +60,7 @@ Details that are easy to miss:
 
 ### On Hold
 
-- Only a review that is In progress or Complete can be put on hold.
+- A Not started, In progress or Complete review can be put on hold. A TB/MBC approved review cannot.
 - The button is at the end of **Milestone dates**. It takes effect right away and does not save other changes on the page. The confirmation says so.
 - While on hold, dates, notes and setup cannot be changed. AGU's next action is "AGB has put this review on hold."
 - The ministry gets no email about a hold, and its next action does not mention it. It normally cannot see the review yet, because a hold is only possible before TB/MBC approval.

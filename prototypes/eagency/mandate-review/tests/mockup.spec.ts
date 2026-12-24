@@ -155,6 +155,31 @@ test("On Hold locks the dates until it is taken off", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Put on hold" })).toBeFocused();
 });
 
+test("taking a Not started review off hold restores Not started", async ({ page, emailServer }) => {
+  await open(page, "mockup", "dates/MR-2026-03");
+  await expect(page.getByRole("button", { name: "Put on hold" })).toBeVisible();
+  await expect(page.getByText("Not started", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "Put on hold" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Put on hold" }).click();
+  await expect(page.locator(".notice-ok")).toHaveText("Review put on hold.");
+  await expect(page.getByText("On Hold", { exact: true })).toBeVisible();
+
+  await page.getByRole("link", { name: "Milestone dates", exact: true }).click();
+  await expect(page.getByRole("radio", { name: "Yes", exact: true })).toBeDisabled();
+  await expect(page.getByRole("radio", { name: "No", exact: true })).toBeDisabled();
+  await expect(page.getByLabel("Report feedback", { exact: true })).toBeDisabled();
+  await expect(page.getByLabel("Final report received", { exact: true })).toBeDisabled();
+  await expect(page.getByLabel("TB/MBC approval", { exact: true })).toBeDisabled();
+  await expect(page.getByRole("radio", { name: /Omnibus/ })).toBeDisabled();
+  await expect(page.getByRole("radio", { name: /Standalone/ })).toBeDisabled();
+
+  await page.getByRole("button", { name: "Take off hold" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Take off hold" }).click();
+  await expect(page.locator(".notice-ok")).toHaveText("Review taken off hold. Status is Not started.");
+  expect(emailServer.sent).toHaveLength(0);
+});
+
 test("a joint review can be copied, and a second review in a cycle needs a direction", async ({ page }) => {
   await open(page, "mockup", "create/from/MR-2026-02");
   await expect(page.getByText("1 selected")).toBeVisible();

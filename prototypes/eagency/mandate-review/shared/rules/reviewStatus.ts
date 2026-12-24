@@ -20,10 +20,10 @@ export function statusFromDates(review: Milestones): Exclude<ReviewStatus, "onHo
   return "notStarted";
 }
 
-/** Only a review that is In progress or Complete can be put on hold. */
+/** A Not started, In progress or Complete review can be put on hold. TB/MBC approved reviews cannot. */
 export function canGoOnHold(review: Milestones) {
   const status = statusFromDates(review);
-  return status === "inProgress" || status === "complete";
+  return status === "notStarted" || status === "inProgress" || status === "complete";
 }
 
 export function reviewStatus(review: Milestones & { onHold: boolean }): ReviewStatus {

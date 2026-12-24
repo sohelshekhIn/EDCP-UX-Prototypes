@@ -20,7 +20,7 @@ Codes such as RS-01 come from the work items. The number in each heading is the 
 | RS-10 | Clear the year when the cycle changes | `ReviewSetup.tsx` |
 | RS-11 | Keep schedule notes and review notes apart, for AGU only | `AgencyRecord.tsx` |
 | RS-12 | After TB/MBC approval, take the next action from the minutes | `nextAction.ts` |
-| On Hold | Pause and resume a review from Milestone dates. Lock dates, notes and setup while paused. Added December 16, after the work items | `MilestoneDates.tsx`, `reviewStatus.ts` |
+| On Hold | Pause and resume a Not started, In progress or Complete review from Milestone dates. Taking Not started off hold restores Not started. Lock dates, notes and setup while paused. Approved reviews remain excluded | `MilestoneDates.tsx`, `reviewStatus.ts` |
 
 ## Dashboard (199569) and exports (199577)
 
