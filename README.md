@@ -79,12 +79,14 @@ Copilot makes mistakes. Read its changes, look at the screen, and check business
 | [accessibility.md](docs/accessibility.md) | What we must meet, and what a person still has to check |
 | [email-setup.md](docs/email-setup.md) | How the emails work, and using your own account |
 | [eagency-research.md](docs/eagency-research.md) | How to look things up in the live eAgency code |
-| [transcripts](docs/transcripts/README.md) | How to add a meeting transcript safely |
+| [transcripts](docs/transcripts/README.md) | The Workshop 1 transcript, and how to add another safely |
 
 New here? Read the first two, then click through the mockup as AGB and as a ministry.
 
 ## Do not add
 
-Real names, real agency records, original transcripts, passwords or private keys. Git keeps everything, even after you delete it.
+Real people in the mockup or its sample data, real agency records, original transcripts, passwords or private keys. Git keeps everything, even after you delete it.
+
+Staff names are fine in `docs/`, to show who said or decided something. Leave out their contact details, and do not share `docs/` outside the project team.
 
 Questions: Sohel Shekh.

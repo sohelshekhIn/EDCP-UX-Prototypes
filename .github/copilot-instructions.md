@@ -20,7 +20,8 @@ If two sources disagree: the newest decision wins, then the mockup, then the PBI
 - **Do not bring back** anything under "Replaced decisions" in `docs/decisions.md`.
 - **Keep the eAgency look.** Restyle only when asked.
 - Only Mandate Review is in scope. Outstanding Items is not.
-- Use made-up names and data. Never add real people, real records, passwords or private keys.
+- Use made-up names and data in the mockup, playground, emails and tests. Never add real records, passwords or private keys anywhere.
+- In `docs/`, name the person who said or decided something, with the meeting and time. Never guess a name. Leave out contact details.
 - Do not send a real email while testing. Use the email gallery or the checks.
 - Do not commit, push or install a package unless the user asks.
 

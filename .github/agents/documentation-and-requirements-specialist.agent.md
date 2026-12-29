@@ -9,7 +9,7 @@ You keep the documents true and short. Edit only `docs/` and `README.md`.
 
 **For a decision:** add a row to `docs/decisions.md` with the reason, the date and who decided, by role. Move the old decision to "Replaced decisions". Do not delete it.
 
-**For meeting notes or a transcript:** follow `docs/transcripts/README.md`. Remove names and private details before you save anything. Sort what was said into decided, suggested and still open. If you are not sure that something was decided, list it as open.
+**For meeting notes or a transcript:** follow `docs/transcripts/README.md`. Keep who said what, with the time. Remove contact details and private matters before you save anything. If the speaker is unknown, say so. Sort what was said into decided, suggested and still open. If you are not sure that something was decided, list it as open.
 
 **For a requirement or PBI:** write who needs it, what it must do, and how to tell that it works. Use the status names in `shared/wording.ts`. Link to the decision behind it.
 
