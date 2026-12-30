@@ -173,6 +173,7 @@ The originals stay outside this repo because they include contact details, inter
 | 50 Mandate Review PBIs | [requirements.md](requirements.md) |
 | Contact picker brief, Nov 18, 2026 | Contact decisions |
 | Database gap list | [eagency-research.md](eagency-research.md) |
+| [Historical load template](historical-load-template.xlsx), December 8, 2026 | The columns and checks for loading past reviews and minutes. There is no import screen in the mockup |
 | Two accessibility reports, Nov 10, 2026 | [accessibility.md](accessibility.md) |
 
 The Phase 2 scoping transcript was left out. It is about Outstanding Items, not Mandate Review.

@@ -94,6 +94,8 @@ The mockup hides these things on screen only. The product must also check the ro
 
 Nothing in the mockup. There is no import screen.
 
+The reference workbook is [historical-load-template.xlsx](historical-load-template.xlsx), last saved December 8, 2026. Open it in Excel and allow editing so the checks calculate. The How to use sheet explains the columns. Reviews and Minutes are blank in this copy. Examples shows good rows and blocked rows. The agency list and Already in portal are the mockup sample, not the live portal. Some minute status names in the workbook are the older labels. The mockup and [decisions.md](decisions.md) win if they disagree.
+
 ## The PBIs
 
 The 50 PBIs break the items above into single use cases. They are in Azure DevOps under the same features. Their exact labels are often useful, but check them against the mockup first.

@@ -80,6 +80,7 @@ Copilot makes mistakes. Read its changes, look at the screen, and check business
 | [email-setup.md](docs/email-setup.md) | How the emails work, and using your own account |
 | [eagency-research.md](docs/eagency-research.md) | How to look things up in the live eAgency code |
 | [transcripts](docs/transcripts/README.md) | Cleaned meeting transcripts, minutes and written follow-ups, and how to add another safely |
+| [historical-load-template.xlsx](docs/historical-load-template.xlsx) | The historical load workbook, for reference. The mockup has no import screen |
 
 New here? Read the first two, then click through the mockup as AGB and as a ministry.
 
