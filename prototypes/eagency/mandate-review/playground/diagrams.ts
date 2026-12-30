@@ -13,10 +13,10 @@ export const DIAGRAMS: Diagram[] = [
     id: "status",
     title: "How the status is calculated",
     description:
-      "On Hold is available when the dates say Not started, In progress or Complete. Kick-off Yes and kick-off not needed both make the status In progress. A final report date makes it Complete. A TB/MBC date makes it TB/MBC approved, with or without the optional dates.",
+      "Putting on hold is available only when the dates say Not started, In progress or Complete and the review contains no minute. Any minute state blocks the action. Kick-off Yes and kick-off not needed both make the status In progress. A final report date makes it Complete. A TB/MBC date makes it TB/MBC approved.",
     source: `
 flowchart TD
-  HOLD{"On Hold, and the dates say Not started, In progress or Complete?"} -->|Yes| OH["On Hold"]
+  HOLD{"Eligible: No minutes and Not started, In progress or Complete?"} -->|Yes| OH["Put on hold"]
   HOLD -->|No| KO{"Kick-off meeting required?"}
   KO -->|Not answered yet| NS["Not started"]
   KO -->|Yes| IP["In progress"]
@@ -29,7 +29,7 @@ flowchart TD
     id: "review",
     title: "How a review moves",
     description:
-      "Not started, In progress and Complete can be put on hold. TB/MBC approved has no path to On Hold. Taking a review off hold returns it to the status the dates still give.",
+      "A Not started, In progress or Complete review can be put on hold only if it has no minutes. A TB/MBC approved review cannot. Existing held-with-minutes records can still be taken off hold, which restores the date status.",
     source: `
 stateDiagram-v2
   [*] --> NotStarted: Created
@@ -37,9 +37,9 @@ stateDiagram-v2
   InProgress --> Complete: Final report
   InProgress --> Approved: TB/MBC date
   Complete --> Approved: TB/MBC date
-  NotStarted --> OnHold: Put on hold
-  InProgress --> OnHold: Put on hold
-  Complete --> OnHold: Put on hold
+  NotStarted --> OnHold: Put on hold (no minutes)
+  InProgress --> OnHold: Put on hold (no minutes)
+  Complete --> OnHold: Put on hold (no minutes)
   OnHold --> NotStarted: Back to Not started
   OnHold --> InProgress: Back to In progress
   OnHold --> Complete: Back to Complete

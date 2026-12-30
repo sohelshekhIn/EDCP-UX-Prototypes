@@ -25,6 +25,32 @@ test("the playground shows the result of each rule", async ({ page }) => {
   await expect(results).toContainText("No action. All minutes addressed");
 });
 
+test("minutes prevent a new hold in all eligible date statuses", async ({ page }) => {
+  await open(page, "playground");
+  await page.getByRole("button", { name: "TB/MBC approved" }).click();
+  await expect(page.getByRole("button", { name: "Put on hold" })).toHaveCount(0);
+  await expect(page.getByText("Cannot put on hold: TB/MBC approved reviews are excluded.", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "Add a minute" }).click();
+  await page.getByRole("button", { name: "Reset dates" }).click();
+
+  const holdButton = page.getByRole("button", { name: "Put on hold" });
+  const minuteMessage = page.getByText("Cannot put on hold: this review contains minutes.", { exact: true });
+  await expect(holdButton).toHaveCount(0);
+  await expect(minuteMessage).toBeVisible();
+
+  await page.getByRole("group", { name: "Milestone dates" }).getByRole("radio", { name: "Yes", exact: true }).check();
+  await expect(holdButton).toHaveCount(0);
+  await expect(minuteMessage).toBeVisible();
+
+  await page.getByLabel("Final report received").fill("2026-10-01");
+  await expect(holdButton).toHaveCount(0);
+  await expect(minuteMessage).toBeVisible();
+
+  await page.getByRole("button", { name: "On hold, in progress" }).click();
+  await expect(page.getByRole("button", { name: "Take off hold" })).toBeVisible();
+});
+
 test("the gallery shows every email in both languages", async ({ page }) => {
   await open(page, "emails");
   const preview = page.frameLocator("iframe");

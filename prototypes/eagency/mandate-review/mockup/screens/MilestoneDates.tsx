@@ -185,8 +185,16 @@ export function MilestoneDates({ review }: { review: Review }) {
           <h2 id="hold-heading">Review status</h2>
           <div className="body">
             <div className="chips"><StatusChip status={reviewStatus(review)} /></div>
-            <p>{isOnHold ? HOLD.active : canGoOnHold(review) ? HOLD.available : HOLD.unavailable}</p>
-            {canGoOnHold(review) && (
+            <p>
+              {isOnHold
+                ? HOLD.active
+                : review.minutes.length
+                  ? HOLD.withMinutes
+                  : canGoOnHold(review)
+                    ? HOLD.available
+                    : HOLD.unavailable}
+            </p>
+            {(isOnHold || canGoOnHold(review)) && (
               <div className="form-actions">
                 <button type="button" className={`btn ${isOnHold ? "btn-primary" : "btn-default"}`} onClick={askToChangeHold}>
                   <Icon name={isOnHold ? "play_circle" : "pause_circle"} />{isOnHold ? HOLD.takeOff : HOLD.put}

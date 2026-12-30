@@ -48,14 +48,48 @@ describe("review status comes from the milestone dates", () => {
     ["on hold from Not started", { onHold: true }, "onHold"],
     ["on hold from In progress", { kickoff: YES, onHold: true }, "onHold"],
     ["on hold from Complete", { kickoff: YES, finalReport: "2026-07-01", onHold: true }, "onHold"],
-    ["on hold is ignored after TB/MBC approval", { kickoff: YES, tbMbcApproval: "2026-10-01", onHold: true }, "approved"],
+    ["TB/MBC approval takes priority over an existing hold", { kickoff: YES, tbMbcApproval: "2026-10-01", onHold: true }, "approved"],
   ])("%s", (_name, values, expected) => {
     expect(reviewStatus(newReview(values))).toBe(expected);
   });
 
-  test("Not started, In progress and Complete can go on hold; approved cannot", () => {
+  test("no-minute Not started, In progress and Complete can go on hold; approved cannot", () => {
     expect(["feedback", "final"].map(id => canGoOnHold(example(id)))).toEqual([true, true]);
     expect([newReview(), example("approved")].map(canGoOnHold)).toEqual([true, false]);
+  });
+
+  test("every minute state blocks putting each eligible date status on hold", () => {
+    const minuteStates = [
+      "Draft",
+      "Ministry response required",
+      "AGU assessment required",
+      "Insufficient Update",
+      "Minute In Progress",
+      "Addressed",
+    ] as const;
+    const eligibleDates = [
+      ["Not started", {}],
+      ["In progress", { kickoff: YES }],
+      ["Complete", { kickoff: YES, finalReport: "2026-07-01" }],
+    ] as const;
+    for (const [dateStatus, dates] of eligibleDates) {
+      for (const minuteStatus of minuteStates) {
+        expect(
+          canGoOnHold(newReview({ ...dates, minutes: [newMinute({ status: minuteStatus })] })),
+          `${minuteStatus} minute on ${dateStatus}`,
+        ).toBe(false);
+      }
+    }
+  });
+
+  test("existing held-with-minutes records can be taken off hold and restore the date status", () => {
+    const held = newReview({
+      kickoff: YES,
+      onHold: true,
+      minutes: [newMinute({ status: "Draft" })],
+    });
+    expect(reviewStatus(held)).toBe("onHold");
+    expect(reviewStatus({ ...held, onHold: false })).toBe("inProgress");
   });
 
   test("taking Not started off hold restores Not started", () => {

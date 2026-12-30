@@ -54,7 +54,8 @@ export const NEXT_ACTION = {
 };
 
 export const HOLD = {
-  unavailable: "On Hold is available from Not started, In progress or Complete.",
+  unavailable: "Cannot put on hold: TB/MBC approved reviews are excluded.",
+  withMinutes: "Cannot put on hold: this review contains minutes.",
   available:
     "On Hold pauses the review. Dates and notes cannot be changed until it is taken off hold. Put on hold happens now. Save changes does not apply it.",
   active:

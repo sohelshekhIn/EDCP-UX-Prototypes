@@ -18,7 +18,7 @@ What was decided for Mandate Review, why, and what is still open. Written Decemb
 | Dates that are entered must be in order | Catches typing mistakes | Nov 13 |
 | A blank optional date is never the current step, but stays on the timeline | It can be filled in later, even after the minutes are done | Nov 14. Sohel Shekh |
 | Saving dates that change the status asks first | The change affects the dashboard and other people | Nov 13. Action item A-3 |
-| On Hold is a fifth status. A Not started, In progress or Complete review can be put on hold. Taking it off hold restores the status from the dates. A TB/MBC approved review remains excluded | A pause is approved before a review starts and during an active stage. A Not started review must resume as Not started | 2026-12-23. Decided by the business. **The person was not recorded** |
+| On Hold is a fifth status. A Not started, In progress or Complete review can be put on hold only when it contains no minute. Taking it off hold restores the status from the dates. A TB/MBC approved review remains excluded. Any minute state counts, and existing held-with-minutes records remain eligible for Take off hold | A pause is approved before a review starts and during an active stage, but a review that already has minutes must remain with the minute workflow. A Not started review must resume as Not started | 2026-12-30. User request; person not supplied |
 | The On Hold button is at the end of Milestone dates and applies right away | It belongs with what sets the status. Beside the status label it was easy to miss | Dec 16. Sohel Shekh |
 | Unsaved changes are lost when a review is put on hold, and the confirmation says so | Holding a review does not save the form | Dec 16. Sohel Shekh |
 | A TB/MBC date needs Omnibus or Standalone, with no default, and each is explained | People were guessing | Nov 13. Action item A-8 |
@@ -81,6 +81,7 @@ Older documents may still say these. Do not bring them back.
 |---|---|
 | Six review statuses, including Awaiting ministry and Awaiting AGU (Nov 3) | Status from the dates (Nov 6), then On Hold (Dec 16) |
 | On Hold is available only from In progress or Complete | On Hold is available from Not started, In progress or Complete. Taking it off hold restores Not started when the dates say Not started (2026-12-23) |
+| On Hold allowed a review with any minutes | Minute-containing reviews cannot be newly put on hold. Existing held-with-minutes records can still be taken off hold (2026-12-30) |
 | "Completed" buttons under each date (Nov 6, first version) | Removed later the same day |
 | Each date waits for the one before it (Nov 12) | Optional dates (Nov 13) |
 | "Total Agencies" card (Nov 6) | "Total Reviews" (Nov 13) |

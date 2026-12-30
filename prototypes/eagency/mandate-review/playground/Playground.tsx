@@ -134,10 +134,20 @@ function DateFields({ review, change, askToConfirm }: {
         <Icon name="undo" />Reset dates
       </button>
       <div className="review-head hold">
-        <p className="hint">{isOnHold ? HOLD.active : canGoOnHold(review) ? HOLD.available : HOLD.unavailable}</p>
-        <button type="button" className={`btn btn-sm ${isOnHold ? "btn-primary" : "btn-default"}`} disabled={!canGoOnHold(review)} onClick={askToChangeHold}>
-          {isOnHold ? HOLD.takeOff : HOLD.put}
-        </button>
+        <p className="hint">
+          {isOnHold
+            ? HOLD.active
+            : review.minutes.length
+              ? HOLD.withMinutes
+              : canGoOnHold(review)
+                ? HOLD.available
+                : HOLD.unavailable}
+        </p>
+        {(isOnHold || canGoOnHold(review)) && (
+          <button type="button" className={`btn btn-sm ${isOnHold ? "btn-primary" : "btn-default"}`} onClick={askToChangeHold}>
+            {isOnHold ? HOLD.takeOff : HOLD.put}
+          </button>
+        )}
       </div>
     </fieldset>
   );

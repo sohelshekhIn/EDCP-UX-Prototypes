@@ -20,14 +20,21 @@ export function statusFromDates(review: Milestones): Exclude<ReviewStatus, "onHo
   return "notStarted";
 }
 
-/** A Not started, In progress or Complete review can be put on hold. TB/MBC approved reviews cannot. */
-export function canGoOnHold(review: Milestones) {
+/** Minutes block a new hold. Existing holds remain eligible for Take off hold. */
+export function canGoOnHold(review: ReviewProgress) {
   const status = statusFromDates(review);
-  return status === "notStarted" || status === "inProgress" || status === "complete";
+  return review.minutes.length === 0 &&
+    (status === "notStarted" || status === "inProgress" || status === "complete");
 }
 
-export function reviewStatus(review: Milestones & { onHold: boolean }): ReviewStatus {
-  return review.onHold && canGoOnHold(review) ? "onHold" : statusFromDates(review);
+export function reviewStatus(review: ReviewProgress): ReviewStatus {
+  const dateStatus = statusFromDates(review);
+  if (dateStatus === "approved") return "approved";
+  if (review.onHold &&
+    (dateStatus === "notStarted" || dateStatus === "inProgress" || dateStatus === "complete")) {
+    return "onHold";
+  }
+  return dateStatus;
 }
 
 export interface TimelineStep {

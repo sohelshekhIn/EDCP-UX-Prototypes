@@ -60,7 +60,10 @@ Details that are easy to miss:
 
 ### On Hold
 
-- A Not started, In progress or Complete review can be put on hold. A TB/MBC approved review cannot.
+- A Not started, In progress or Complete review can be put on hold only if it contains no minute. A TB/MBC approved review cannot.
+- Any minute state counts: draft, released/Ministry response required, AGU assessment required, Insufficient Update, Minute In Progress and Addressed.
+- Minute-containing Not started, In progress or Complete reviews have no Put on hold action and show "Cannot put on hold: this review contains minutes."
+- Existing On Hold-with-minutes records keep Take off hold available. Taking it off restores the status from the dates.
 - The button is at the end of **Milestone dates**. It takes effect right away and does not save other changes on the page. The confirmation says so.
 - While on hold, dates, notes and setup cannot be changed. AGU's next action is "AGB has put this review on hold."
 - The ministry gets no email about a hold, and its next action does not mention it. Ministry View has no On Hold status card, queue or export status, or status chip on a held review. A held review cannot be reached by the ministry under the current access rules: a hold is only possible before TB/MBC approval, and ministry access starts after a minute is released.

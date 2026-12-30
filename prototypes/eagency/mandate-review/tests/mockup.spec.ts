@@ -181,6 +181,12 @@ test("taking a Not started review off hold restores Not started", async ({ page,
   expect(emailServer.sent).toHaveLength(0);
 });
 
+test("minute-containing and TB/MBC approved reviews cannot be put on hold", async ({ page }) => {
+  await open(page, "mockup", "dates/MR-2026-02");
+  await expect(page.getByRole("button", { name: "Put on hold" })).toHaveCount(0);
+  await expect(page.getByText("Cannot put on hold: this review contains minutes.", { exact: true })).toBeVisible();
+});
+
 test("a joint review can be copied, and a second review in a cycle needs a direction", async ({ page }) => {
   await open(page, "mockup", "create/from/MR-2026-02");
   await expect(page.getByText("1 selected")).toBeVisible();
