@@ -12,10 +12,10 @@
 
 **Run checks** opens the exported pages and tests them with axe:
 
-- 17 AGU screens and 5 ministry screens
+- 17 AGB screens and 5 ministry screens
 - A form with errors, the dialogs and the account menu
 - The playground and the email gallery
-- Reflow at 640 and 320 CSS pixels (equivalent widths for 200% and 400% zoom in a 1280-pixel window), with WCAG text spacing applied. This checks for page-wide horizontal scrolling on the tested AGU and ministry screens, playground and gallery
+- Reflow at 640 and 320 CSS pixels (equivalent widths for 200% and 400% zoom in a 1280-pixel window), with WCAG text spacing applied. This checks for page-wide horizontal scrolling on the tested AGB and ministry screens, playground and gallery
 - Moving through the record tabs and the account menu with the keyboard
 - Keyboard focus, account-menu dismissal and selected-cycle styling in Chromium's forced-colours mode
 - All 13 email samples at phone width in Chromium, with the logo images unavailable
@@ -40,9 +40,9 @@ For a full screen reader pass, do these three tasks:
 
 Open the exported mockup with the browser offline to run these workflows without sending real email. The actions still save in the prototype for that session; expect a notice that the email wasn't sent.
 
-1. As AGU, create a review, record the dates, add a minute and release it.
+1. As AGB, create a review, record the dates, add a minute and release it.
 2. As a ministry, find the minute and submit a response. Leave a field empty first.
-3. As AGU, send it back with TBS Feedback.
+3. As AGB, send it back with TBS Feedback.
 
 ## What has been checked so far
 

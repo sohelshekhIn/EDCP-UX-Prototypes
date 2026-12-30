@@ -3,8 +3,8 @@
 export type MinistryId = "AFA" | "TRN" | "SA" | "AG" | "NR" | "CM" | "EDJ";
 export type CycleId = "2021-2026" | "2027-2032";
 
-/** The two sides of the workflow. "agu" is the account shown as AGB in the header. */
-export type Role = "agu" | "ministry";
+/** The two sides of the workflow. "agb" is the account shown as AGB in the header. */
+export type Role = "agb" | "ministry";
 
 export interface Agency {
   id: number;
@@ -15,13 +15,13 @@ export interface Agency {
 
 export interface Contact {
   name: string;
-  /** Empty for AGU contacts. */
+  /** Empty for AGB contacts. */
   ministryIds: MinistryId[];
 }
 
 export type ReviewType = "Individual" | "Joint" | "Other";
 export type Stream = "standard" | "enhanced" | "spending" | "other";
-export type Lead = "agu" | "ministry" | "consultant";
+export type Lead = "agb" | "ministry" | "consultant";
 export type Approach = "Omnibus" | "Standalone";
 export type ReviewStatus = "notStarted" | "onHold" | "inProgress" | "complete" | "approved";
 export type MilestoneKey = "kickoff" | "reportFeedback" | "finalReport" | "tbMbcApproval";
@@ -61,7 +61,7 @@ export interface Review extends ReviewProgress {
   approvedDirection: string;
   ledBy: Lead | null;
   consultant: { name: string; contact: string };
-  aguContactIds: string[];
+  agbContactIds: string[];
   ministryContactIds: string[];
   submissionApproach: Approach | null;
   scheduleNotes: string;
@@ -74,7 +74,7 @@ export interface Review extends ReviewProgress {
 export type MinuteStatus =
   | "Draft"
   | "Ministry response required"
-  | "AGU assessment required"
+  | "AGB assessment required"
   | "Insufficient Update"
   | "Minute In Progress"
   | "Addressed";

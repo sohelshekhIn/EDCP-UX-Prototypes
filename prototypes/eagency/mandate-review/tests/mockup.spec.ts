@@ -1,9 +1,9 @@
-// Follows a review through the exported mockup, as AGU and as a ministry.
+// Follows a review through the exported mockup, as AGB and as a ministry.
 
 import { readFile } from "node:fs/promises";
 import { AFA, expect, goToScreen, open, switchTo, test } from "./helpers";
 
-test("AGU creates a review, records dates, and adds and releases a minute", async ({ page, emailServer }) => {
+test("AGB creates a review, records dates, and adds and releases a minute", async ({ page, emailServer }) => {
   await open(page, "mockup", "create");
   await page.getByRole("button", { name: "Save review" }).click();
   await expect(page.getByRole("alert")).toContainText("There are 5 problems to fix");
@@ -14,12 +14,12 @@ test("AGU creates a review, records dates, and adds and releases a minute", asyn
   await page.getByLabel("Agency (required)").selectOption("Conservation Review Board");
   await page.getByRole("radio", { name: "Individual" }).check();
   await page.getByRole("radio", { name: /Year 6/ }).check();
-  await page.getByRole("radio", { name: "AGU led" }).check();
-  const aguContacts = page.getByRole("group", { name: /AGU contacts/ });
-  await aguContacts.getByLabel("Find a contact").fill("avery");
-  await aguContacts.getByLabel("Find a contact").press("ArrowDown");
+  await page.getByRole("radio", { name: "AGB led" }).check();
+  const agbContacts = page.getByRole("group", { name: /AGB contacts/ });
+  await agbContacts.getByLabel("Find a contact").fill("avery");
+  await agbContacts.getByLabel("Find a contact").press("ArrowDown");
   await page.keyboard.press("Enter");
-  await expect(aguContacts.getByRole("button", { name: "Remove Avery Stone" })).toBeVisible();
+  await expect(agbContacts.getByRole("button", { name: "Remove Avery Stone" })).toBeVisible();
   await page.getByRole("group", { name: /Ministry contacts/ }).getByText("Browse all contacts").click();
   await page.getByRole("button", { name: "Add Sean Murphy" }).click();
   await page.getByRole("button", { name: "Save review" }).click();
@@ -58,7 +58,7 @@ test("AGU creates a review, records dates, and adds and releases a minute", asyn
   expect(emailServer.sent[0].body_html).toContain("Governance – Risk management");
 });
 
-test("a minute goes back and forth until AGU closes it", async ({ page, emailServer }) => {
+test("a minute goes back and forth until AGB closes it", async ({ page, emailServer }) => {
   await open(page, "mockup");
   await switchTo(page, AFA);
   await goToScreen(page, "minute/MR-2026-05/N2");
@@ -66,16 +66,16 @@ test("a minute goes back and forth until AGU closes it", async ({ page, emailSer
   // The ministry must answer the TBS Feedback before it can submit.
   await page.getByRole("radio", { name: "I have no new updates" }).check();
   await page.getByLabel(/Why there are no new updates/).fill("Waiting for the chair.");
-  await page.getByRole("button", { name: "Submit to AGU" }).click();
+  await page.getByRole("button", { name: "Submit to AGB" }).click();
   await page.getByRole("link", { name: "Answer the TBS Feedback before you submit" }).click();
   await expect(page.getByLabel(/Your answer/)).toBeFocused();
   await page.getByLabel(/Your answer/).fill("Signing is planned for January.");
   await page.getByRole("button", { name: "Post answer" }).click();
   await expect(page.getByText("Answer posted.").first()).toBeVisible();
   expect(emailServer.sent).toHaveLength(0);
-  await page.getByRole("button", { name: "Submit to AGU" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Submit to AGU" }).click();
-  await expect(page.locator(".notice-ok")).toHaveText("Response submitted to AGU. Email sent to the test inbox.");
+  await page.getByRole("button", { name: "Submit to AGB" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Submit to AGB" }).click();
+  await expect(page.locator(".notice-ok")).toHaveText("Response submitted to AGB. Email sent to the test inbox.");
 
   await switchTo(page, "AGB");
   await goToScreen(page, "minute/MR-2026-05/N2");
@@ -304,7 +304,7 @@ test("the summary lists the minutes behind a number", async ({ page }) => {
   await expect(list).toHaveCount(0);
 });
 
-test("a ministry cannot open AGU screens or see drafts", async ({ page }) => {
+test("a ministry cannot open AGB screens or see drafts", async ({ page }) => {
   await open(page, "mockup");
   await switchTo(page, AFA);
   for (const screen of ["create", "summary", "edit/MR-2026-02", "dates/MR-2026-02", "minute-new/MR-2026-02"]) {
@@ -316,7 +316,7 @@ test("a ministry cannot open AGU screens or see drafts", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Review not found" })).toBeVisible();
   await goToScreen(page, "record/MR-2026-02");
   await expect(page.getByText("Schedule notes")).toHaveCount(0);
-  await expect(page.getByText("Feb 10, 2026")).toHaveCount(0); // AGU's milestone dates.
+  await expect(page.getByText("Feb 10, 2026")).toHaveCount(0); // AGB's milestone dates.
 });
 
 test("the record tabs and the account menu work with the keyboard", async ({ page }) => {

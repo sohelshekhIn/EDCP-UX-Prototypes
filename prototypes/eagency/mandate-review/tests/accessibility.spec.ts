@@ -3,7 +3,7 @@
 
 import { AFA, expect, expectAccessible, goToScreen, open, switchTo, test } from "./helpers";
 
-const AGU_SCREENS = [
+const AGB_SCREENS = [
   "dashboard", "summary", "create", "create/from/MR-2026-02",
   "record/MR-2026-01", "record/MR-2026-02", "record/MR-2026-03", "record/MR-2026-07",
   "edit/MR-2026-08", "dates/MR-2026-01", "dates/MR-2026-05", "dates/MR-2026-03",
@@ -11,8 +11,8 @@ const AGU_SCREENS = [
 ];
 const MINISTRY_SCREENS = ["dashboard", "record/MR-2026-02", "minute/MR-2026-02/N1", "minute/MR-2026-02/N3", "minute/MR-2026-05/N2"];
 
-for (const screen of AGU_SCREENS) {
-  test(`AGU: ${screen}`, async ({ page }) => {
+for (const screen of AGB_SCREENS) {
+  test(`AGB: ${screen}`, async ({ page }) => {
     await open(page, "mockup", screen);
     await expect(page.locator("#main")).not.toBeEmpty();
     await expectAccessible(page);
@@ -65,7 +65,7 @@ for (const width of [640, 320]) {
     for (const name of ["mockup", "playground", "emails"] as const) {
       await open(page, name);
       await page.addStyleTag({ content: spacing });
-      for (const screen of name === "mockup" ? AGU_SCREENS : [""]) {
+      for (const screen of name === "mockup" ? AGB_SCREENS : [""]) {
         if (screen) await goToScreen(page, screen);
         const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect(extra, `${name} ${screen}`).toBeLessThanOrEqual(0);

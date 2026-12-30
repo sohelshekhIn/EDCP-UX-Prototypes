@@ -1,4 +1,4 @@
-// AGU's summary of minutes across the cycle: status counts, pillars and themes, deadlines and overdue minutes.
+// AGB's summary of minutes across the cycle: status counts, pillars and themes, deadlines and overdue minutes.
 
 import { useEffect, useRef } from "react";
 import { Icon } from "../../shared/components/Icon";
@@ -28,7 +28,7 @@ const COUNTS: Record<SummaryCount, { heading: string; spoken: string; includes: 
 const COUNT_KEYS = Object.keys(COUNTS) as SummaryCount[];
 
 const RELEASED_STATUSES: MinuteStatus[] = [
-  "Ministry response required", "AGU assessment required", "Insufficient Update", "Minute In Progress", "Addressed",
+  "Ministry response required", "AGB assessment required", "Insufficient Update", "Minute In Progress", "Addressed",
 ];
 
 interface PillarRow {

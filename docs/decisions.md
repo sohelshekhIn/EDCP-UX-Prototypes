@@ -31,10 +31,11 @@ What was decided for Mandate Review, why, and what is still open. Written Decemb
 | The dashboard has the cycle, filters, status cards and queue only. Deadlines and counts are on Summary | The page scrolled too far | Nov 3. Default, after feedback from Sohel Shekh |
 | Scheduling table mockup change: leave Agency, Ministry, Review type, Stream, Status and Open. Remove the overdue label under Status, plus Next action and Due date. A future separate minutes workflow is expected to show overdue report-backs, next action and due date. This change does not build that workflow and creates no Minutes tab, list or screen. Send due reminders stays unchanged | The scheduling table should show only its scheduling fields; the future minutes workflow needs the overdue and next-action fields separately | Dec 30, 2026. User request; name not supplied |
 | The first card counts reviews and reads "Total Reviews" | A joint review of two agencies is one review | Nov 13. Action item A-4 |
-| Ministry View does not display or expose On Hold as a status or option. AGU retains the On Hold status and existing behavior; other Ministry status cards remain unchanged | On Hold is an AGU workflow status, and is not a status the Ministry should see in its view | Dec 30, 2026. User request; name not supplied |
+| Ministry View does not display or expose On Hold as a status or option. AGB retains the On Hold status and existing behavior; other Ministry status cards remain unchanged | On Hold is an AGB workflow status, and is not a status the Ministry should see in its view | Dec 30, 2026. User request; name not supplied |
 | Filters include agency type and who leads | Asked for by the business | Nov 13. Action item A-1 |
 | Changing the cycle clears the year | Year 6 is 2026 in one cycle and 2032 in the next | Nov 12. Sohel Shekh |
 | The header reads AGB | Matches the other EDCP applications | Nov 3. Sohel Shekh |
+| The governance side is called AGB in current Mandate Review terminology. AGU and AGPU are historical source names, not separate names for the current side | AGB is the name the mockup and header use for the governance side | 2026-12-30. User request; person not supplied |
 | A number in the Summary table opens the list of minutes behind it | Asked for by the business | Nov 13. Action item MR-3 |
 
 ### Setup and contacts
@@ -49,14 +50,14 @@ What was decided for Mandate Review, why, and what is still open. Written Decemb
 | Contacts are chosen by typing a name or browsing. Chosen people stay visible | People usually know the name. A wall of checkboxes was hard to use | Nov 18. Contact picker brief, confirmed by Sohel Shekh |
 | Automation, system and read-only accounts are hidden. "eAgency Portal" stays | They are not people | Nov 18. Contact picker brief, confirmed by Sohel Shekh |
 | Contacts show the name only | The list already says the role. An email address does not help anyone choose | Nov 12. Sohel Shekh |
-| Schedule notes and review notes are two fields, seen by AGU only | Each is about something different and sits beside it | Nov 6. Default. In Workshop 1, Jasmit Jadoria said AGU wants to keep both (1:27:08) |
+| Schedule notes and review notes are two fields, seen by AGB only | Each is about something different and sits beside it | Nov 6. Default. In Workshop 1, Jasmit Jadoria said AGU wants to keep both (1:27:08) |
 
 ### Minutes and responses
 
 | Decision | Why | Date and source |
 |---|---|---|
 | A ministry sees a review of its own agencies only after a minute is released. Contacts do not decide who can see it | There is no separate "send" step. Access is by ministry | Nov 12. Sohel Shekh |
-| The ministry does not see milestone dates or notes | Scheduling is private to AGU | Nov 13. Action item A-2 |
+| The ministry does not see milestone dates or notes | Scheduling is private to AGB | Nov 13. Action item A-2 |
 | Release and Submit stay clickable and list what is missing | A disabled button cannot explain itself, and keyboard users can miss it | Nov 3. Default, WCAG 3.3.1 and 3.3.3 |
 | The report-back deadline is optional and reads "Due date missing" when blank | The date is not always known | Nov 13. Action item A-4 |
 | A follow-up date is optional | Same reason | Nov 13. Action item MR-3 |
@@ -99,9 +100,9 @@ The mockup's version is used until someone decides.
 
 | Topic | Mockup | Other source |
 |---|---|---|
-| Name of the status after a ministry submits | AGU assessment required | Action item A-3, the PBIs and the work items say **AGPU** assessment required |
+| Name of the status after a ministry submits | AGB assessment required | Action item A-3, the PBIs and the work items say **AGPU** assessment required |
 | Purpose of a joint review | Required | The PBI says optional. Work item RS-06 says required |
-| Who opens Summary | AGU only | One PBI says a ministry can see its own counts |
+| Who opens Summary | AGB only | One PBI says a ministry can see its own counts |
 | Theme list | Depends on the pillar | The app lists every theme, because the database has no link between them |
 | Reminder times | 14 and 30 days | An older note says they are not decided |
 | What contacts get | The setup screen says contacts "get the emails and access" | The November 12 decision says access is by ministry, and contacts only get the emails. The mockup's behaviour follows the decision. Its wording does not |
@@ -114,7 +115,7 @@ AGB's comments on the mockup, dated November 27, 2026. Jasmit Jadoria wrote the 
 
 | Request | What the mockup does now |
 |---|---|
-| Say AGB everywhere instead of AGU or AGPU | Uses AGU in most places, and AGB in the header |
+| Use AGB throughout the mockup | Uses AGB in the interface, shared wording, emails and playground |
 | Separate scheduling from minutes. Jasmit Jadoria asked for the same in Workshop 1 (0:15:30 and 0:33:15) | One dashboard covers both |
 | Take the overdue label, **Next action**, **Due date** and **Send due reminders** off the scheduling side, and put them with the minutes | The approved mockup-only change removes the overdue label, **Next action** and **Due date** from the scheduling table. **Send due reminders** stays unchanged. A future separate minutes workflow is expected to show these fields; no Minutes tab, list or screen is built now |
 | Add review year, agency type, led by, current status and TB/MBC approval date to the scheduling list | None of these is a column. Year, agency type and lead are filters |
@@ -134,7 +135,7 @@ The comments point to a Word document about the minutes workflow, shared by Thel
 2. What should AGB write in the current status text box, and can a ministry see it? Jasmit Jadoria in Workshop 1 (0:55:06) and the November 27 comments say it is free text that AGB fills in.
 3. Where does Enhanced and Spending information come from, so nobody enters it twice? The action items mention AMOR.
 4. After answering TBS Feedback, what should a ministry choose under "What are you reporting?"
-5. Should AGU be able to send every in-progress minute back at once, up to four times a year?
+5. Should AGB be able to send every in-progress minute back at once, up to four times a year?
 6. What exactly counts as an approved business direction for a second review?
 7. Should Comprehensive Review open inside this module or separately?
 8. Can one review have more than one stream, or is that always two reviews? Jasmit Jadoria asked in Workshop 1 (1:11:53). It was not answered.
@@ -144,7 +145,7 @@ The comments point to a Word document about the minutes workflow, shared by Thel
 
 The React version was compared with the old single-file mockup on 59 screens at two widths, on December 23, 2026. These differences are intended:
 
-- Sample AGU staff have made-up names. The old file had some real-looking ones.
+- Sample AGB staff have made-up names. The old file had some real-looking ones.
 - French emails show French dates.
 - Messages no longer say people "were emailed" before that is known. They say whether the email was sent.
 - **Email settings** has a **Use the project settings** button.

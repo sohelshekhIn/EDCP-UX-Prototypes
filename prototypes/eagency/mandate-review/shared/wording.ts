@@ -17,7 +17,7 @@ export const REVIEW_STATUS: Record<ReviewStatus, { label: string; icon: string; 
 export const MINUTE_STATUS: Record<MinuteStatus, { style: string; icon: string }> = {
   Draft: { style: "st-draft", icon: "edit_note" },
   "Ministry response required": { style: "st-awaitingMinistry", icon: "account_balance" },
-  "AGU assessment required": { style: "st-awaitingAgu", icon: "inbox" },
+  "AGB assessment required": { style: "st-awaitingAgb", icon: "inbox" },
   "Insufficient Update": { style: "st-awaitingMinistry", icon: "undo" },
   "Minute In Progress": { style: "st-open", icon: "event_repeat" },
   Addressed: { style: "st-complete", icon: "check_circle" },
@@ -31,7 +31,7 @@ export const MILESTONES: { key: MilestoneKey; shortLabel: string; optional: bool
 ];
 
 export const LEAD_LABELS: Record<Lead, string> = {
-  agu: "AGU led",
+  agb: "AGB led",
   ministry: "Ministry led",
   consultant: "Consultant led / other",
 };
@@ -47,8 +47,8 @@ export const NEXT_ACTION = {
   onHold: "AGB has put this review on hold.",
   answerKickoff: "Record whether a kick-off meeting is needed",
   recordApproval: "Record the TB/MBC approval date",
-  reviewIsWithAgu: "Nothing to do yet. Review is with AGU",
-  aguIsPreparingMinutes: "Nothing to do yet. AGU is preparing the minutes",
+  reviewIsWithAgb: "Nothing to do yet. Review is with AGB",
+  agbIsPreparingMinutes: "Nothing to do yet. AGB is preparing the minutes",
   addMinutes: "Add the TB/MBC minutes",
   allAddressed: "No action. All minutes addressed",
 };
@@ -66,8 +66,8 @@ export const HOLD = {
 
 export const DATE_HINT = {
   needsKickoffAnswer: "Answer whether a kick-off meeting is required first.",
-  reportFeedback: "Optional. Day AGU sent feedback on the draft report.",
-  finalReport: "Optional. Day AGU received the final report.",
+  reportFeedback: "Optional. Day AGB sent feedback on the draft report.",
+  finalReport: "Optional. Day AGB received the final report.",
   tbMbcApproval: "Day TB or MBC approved the report. The kick-off answer is enough to record it.",
 };
 

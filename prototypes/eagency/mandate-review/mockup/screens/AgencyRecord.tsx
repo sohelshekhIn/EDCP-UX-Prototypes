@@ -17,13 +17,13 @@ import { MinutesTab } from "./MinutesTab";
 
 export function AgencyRecord({ review }: { review: Review }) {
   const { account } = useMockup();
-  const isAgu = account.role === "agu";
+  const isAgb = account.role === "agb";
   const status = reviewStatus(review);
   const minutes = review.minutes
-    .filter(minute => isAgu || isReleased(minute))
+    .filter(minute => isAgb || isReleased(minute))
     .toSorted((a, b) => b.createdOn.localeCompare(a.createdOn));
-  // A ministry sees how the minutes are going, but not AGU's dates.
-  const steps = timelineSteps(review).map(step => (isAgu || step.label === "Minutes" ? step : { ...step, detail: "" }));
+  // A ministry sees how the minutes are going, but not AGB's dates.
+  const steps = timelineSteps(review).map(step => (isAgb || step.label === "Minutes" ? step : { ...step, detail: "" }));
 
   const tabs: Tab[] = [
     { id: "minutes", label: `Minutes (${minutes.length})`, content: <MinutesTab review={review} minutes={minutes} /> },
@@ -39,7 +39,7 @@ export function AgencyRecord({ review }: { review: Review }) {
 
   return (
     <>
-      <a className="back" href="#dashboard"><Icon name="chevron_left" />Back to {isAgu ? "dashboard" : "my reviews"}</a>
+      <a className="back" href="#dashboard"><Icon name="chevron_left" />Back to {isAgb ? "dashboard" : "my reviews"}</a>
       <div className="view-head">
         <h2 className="view-title" tabIndex={-1}>{reviewName(review)}</h2>
         {review.type === "Joint"
@@ -51,12 +51,12 @@ export function AgencyRecord({ review }: { review: Review }) {
       </div>
       <MessageArea />
       <div className="chips">
-        {(isAgu || status !== "onHold") && <StatusChip status={status} />}
+        {(isAgb || status !== "onHold") && <StatusChip status={status} />}
         <OverdueChip minutes={review.minutes} />
         <span className="tag">{review.type} review</span>
         <StreamTag stream={review.stream} />
       </div>
-      {isAgu && status === "onHold" && (
+      {isAgb && status === "onHold" && (
         <div className="space-above">
           <Notice kind="info" icon="pause_circle" title={NEXT_ACTION.onHold}><p>Open Milestone dates to take it off hold.</p></Notice>
         </div>
@@ -67,7 +67,7 @@ export function AgencyRecord({ review }: { review: Review }) {
             <h2 id="timeline-heading">Review timeline</h2>
             <div className="body">
               <ReviewTimeline steps={steps} />
-              {isAgu && (
+              {isAgb && (
                 <div className="note-block">
                   <h3>Review notes</h3>
                   <p>{review.reviewNotes || <span className="hint">None. Add them in Milestone dates.</span>}</p>
@@ -153,7 +153,7 @@ function SetupTab({ review }: { review: Review }) {
         <h2 id="setup-heading">Review setup</h2>
         <div className="body"><Facts rows={setupRows} /></div>
       </section>
-      {account.role === "agu" && (
+      {account.role === "agb" && (
         <section className="panel-bar" aria-labelledby="record-dates-heading">
           <h2 id="record-dates-heading">Milestone dates</h2>
           <div className="body">
@@ -198,7 +198,7 @@ function QuestionnaireTab({ review }: { review: Review }) {
 /** The panel on the right: next action, lead, contacts and schedule. */
 function AtAGlance({ review }: { review: Review }) {
   const { account } = useMockup();
-  const isAgu = account.role === "agu";
+  const isAgb = account.role === "agb";
   const action = nextAction(review, account.role);
   return (
     <aside className="rec-rail" aria-labelledby="glance-heading">
@@ -208,7 +208,7 @@ function AtAGlance({ review }: { review: Review }) {
         <p className="rail-next">
           <OwnerBadge owner={action.owner} />{action.text}{action.dueDate && `, due ${formatDate(action.dueDate)}`}
         </p>
-        {isAgu && <RecordActions review={review} />}
+        {isAgb && <RecordActions review={review} />}
       </section>
       <section className="rail-block" aria-labelledby="lead-heading">
         <h3 id="lead-heading">Who leads the review</h3>
@@ -221,7 +221,7 @@ function AtAGlance({ review }: { review: Review }) {
       <section className="rail-block" aria-labelledby="contacts-heading">
         <h3 id="contacts-heading">Portal contacts</h3>
         <Facts className="rail-dl" rows={[
-          ["AGU", contactNames(review.aguContactIds) || "None assigned"],
+          ["AGB", contactNames(review.agbContactIds) || "None assigned"],
           ["Ministry", contactNames(review.ministryContactIds) || <span className="text-error">None assigned</span>],
         ]} />
       </section>
@@ -231,13 +231,13 @@ function AtAGlance({ review }: { review: Review }) {
           ["Cycle", CYCLES[review.cycle].label],
           ["Review year", `Year ${review.year} (${calendarYear(review.cycle, review.year)})`],
         ]} />
-        {isAgu && <><h4>Schedule notes</h4><p>{review.scheduleNotes || <span className="hint">None</span>}</p></>}
+        {isAgb && <><h4>Schedule notes</h4><p>{review.scheduleNotes || <span className="hint">None</span>}</p></>}
       </section>
     </aside>
   );
 }
 
-/** AGU's buttons. Only one is highlighted: the one that matches the next action. */
+/** AGB's buttons. Only one is highlighted: the one that matches the next action. */
 function RecordActions({ review }: { review: Review }) {
   if (reviewStatus(review) === "onHold") {
     return (
@@ -246,7 +246,7 @@ function RecordActions({ review }: { review: Review }) {
       </div>
     );
   }
-  const toAssess = review.minutes.filter(minute => minute.status === "AGU assessment required");
+  const toAssess = review.minutes.filter(minute => minute.status === "AGB assessment required");
   const requiredDatesDone = MILESTONES.every(({ key, optional }) => optional || isMilestoneRecorded(review, key));
   const allDatesDone = MILESTONES.every(({ key }) => isMilestoneRecorded(review, key));
   return (

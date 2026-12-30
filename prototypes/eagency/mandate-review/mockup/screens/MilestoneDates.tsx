@@ -175,7 +175,7 @@ export function MilestoneDates({ review }: { review: Review }) {
           <div className="body">
             <TextAreaField
               id="review-notes" label="Review notes" maxLength={1000} rows={3} disabled={isOnHold}
-              hint="Findings, risks and context for the review itself. Visible to AGU only."
+              hint="Findings, risks and context for the review itself. Visible to AGB only."
               value={draft.reviewNotes} onChange={reviewNotes => change({ reviewNotes })}
             />
           </div>

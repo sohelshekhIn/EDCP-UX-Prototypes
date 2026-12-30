@@ -18,17 +18,17 @@ export const STATUS_REASON: Record<ReviewStatus, string> = {
 
 export function nextActionReason(review: ReviewProgress) {
   const status = reviewStatus(review);
-  if (status === "onHold") return "The review is On Hold, so AGU has no next action.";
+  if (status === "onHold") return "The review is On Hold, so AGB has no next action.";
   if (status !== "approved") {
     return "The review is not TB/MBC approved yet. Only the kick-off answer and the TB/MBC date are required, so blank feedback and final report dates are skipped.";
   }
-  const withAgu = review.minutes.filter(minute => minute.status === "AGU assessment required").length;
-  if (withAgu) return `A response is waiting for AGU (${withAgu}). Assessing it comes before the ministry's work.`;
+  const withAgb = review.minutes.filter(minute => minute.status === "AGB assessment required").length;
+  if (withAgb) return `A response is waiting for AGB (${withAgb}). Assessing it comes before the ministry's work.`;
   const withMinistry = review.minutes.filter(isMinistryTurn).length;
   if (withMinistry) return `Minutes are with the ministry (${withMinistry}).`;
   if (review.minutes.length && review.minutes.every(minute => minute.status === "Addressed")) return "Every minute is Addressed.";
   const drafts = review.minutes.filter(minute => minute.status === "Draft").length;
-  return drafts ? `Draft minutes are still to be released (${drafts}).` : "Nothing is waiting, so AGU adds the minutes.";
+  return drafts ? `Draft minutes are still to be released (${drafts}).` : "Nothing is waiting, so AGB adds the minutes.";
 }
 
 export function addMinutesReason(review: ReviewProgress) {
@@ -52,8 +52,8 @@ export function deadlineCheck(minute: MinuteProgress, tbMbcApproval: string | nu
 }
 
 export function turnReason(minute: MinuteProgress) {
-  if (minute.status === "Draft") return "AGU, not released yet";
-  if (minute.status === "AGU assessment required") return "AGU";
+  if (minute.status === "Draft") return "AGB, not released yet";
+  if (minute.status === "AGB assessment required") return "AGB";
   return isMinistryTurn(minute) ? "Ministry" : "No one";
 }
 

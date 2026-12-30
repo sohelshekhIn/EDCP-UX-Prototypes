@@ -54,16 +54,16 @@ stateDiagram-v2
     id: "minute",
     title: "How a minute moves",
     description:
-      "A released minute goes back and forth between the ministry and AGU until AGU assesses it as addressed. Answering TBS Feedback does not move the minute; submitting the response does. On Hold does not change a minute.",
+      "A released minute goes back and forth between the ministry and AGB until AGB assesses it as addressed. Answering TBS Feedback does not move the minute; submitting the response does. On Hold does not change a minute.",
     source: `
 flowchart TD
   Draft -->|Release| Resp["Ministry response required"]
-  Resp -->|Submit response| Agu["AGU assessment required"]
-  Insuf["Insufficient Update"] -->|Submit response| Agu
-  Prog["Minute In Progress"] -->|Submit response| Agu
-  Agu -->|Assess: Minute addressed| Addr["Addressed"]
-  Agu -->|Assess: Minute In Progress| Prog
-  Agu -->|Assess: Insufficient Update| Insuf
+  Resp -->|Submit response| Agb["AGB assessment required"]
+  Insuf["Insufficient Update"] -->|Submit response| Agb
+  Prog["Minute In Progress"] -->|Submit response| Agb
+  Agb -->|Assess: Minute addressed| Addr["Addressed"]
+  Agb -->|Assess: Minute In Progress| Prog
+  Agb -->|Assess: Insufficient Update| Insuf
   Insuf -->|Answer the TBS Feedback| Insuf`,
   },
 ];

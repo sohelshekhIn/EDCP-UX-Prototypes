@@ -69,11 +69,11 @@ export const EXAMPLES: Example[] = [
   },
   {
     id: "mixed", label: "Mixed minutes",
-    explanation: "One minute waits on AGU and two wait on the ministry. AGU's task comes first for AGU. The ministry can see the review because a minute was released.",
+    explanation: "One minute waits on AGB and two wait on the ministry. AGB's task comes first for AGB. The ministry can see the review because a minute was released.",
     review: newReview({
       ...ALL_DATES,
       minutes: [
-        newMinute({ status: "AGU assessment required", dueDate: daysFromToday(28) }),
+        newMinute({ status: "AGB assessment required", dueDate: daysFromToday(28) }),
         newMinute({ status: "Ministry response required", dueDate: daysFromToday(17) }),
         newMinute({ status: "Insufficient Update", dueDate: daysFromToday(12) }),
       ],

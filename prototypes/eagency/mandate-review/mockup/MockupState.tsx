@@ -22,7 +22,7 @@ export interface Account {
 }
 
 export const ACCOUNTS: Account[] = [
-  { role: "agu", ministryId: "AFA", label: "AGB" },
+  { role: "agb", ministryId: "AFA", label: "AGB" },
   { role: "ministry", ministryId: "AFA", label: "Ministry of Agriculture, Food and Agribusiness" },
   { role: "ministry", ministryId: "TRN", label: "Ministry of Transportation" },
   { role: "ministry", ministryId: "CM", label: "Ministry of Citizenship and Multiculturalism" },

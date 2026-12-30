@@ -1,6 +1,6 @@
 # Mockup emails
 
-The mockup can send real emails, so people can see what a ministry or AGU would receive. It uses [EmailJS](https://www.emailjs.com/), a service that sends email from a web page.
+The mockup can send real emails, so people can see what a ministry or AGB would receive. It uses [EmailJS](https://www.emailjs.com/), a service that sends email from a web page.
 
 **Every mockup email goes to one test inbox.** It never goes to the people named on a review. Those people are made up.
 

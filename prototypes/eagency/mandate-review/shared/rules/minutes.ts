@@ -10,10 +10,10 @@ export type MinuteMove = "release" | "submitResponse" | "assessAddressed" | "ass
 
 const MOVES: Record<MinuteMove, { from: MinuteStatus[]; to: MinuteStatus }> = {
   release: { from: ["Draft"], to: "Ministry response required" },
-  submitResponse: { from: MINISTRY_TURN, to: "AGU assessment required" },
-  assessAddressed: { from: ["AGU assessment required"], to: "Addressed" },
-  assessInProgress: { from: ["AGU assessment required"], to: "Minute In Progress" },
-  assessInsufficient: { from: ["AGU assessment required"], to: "Insufficient Update" },
+  submitResponse: { from: MINISTRY_TURN, to: "AGB assessment required" },
+  assessAddressed: { from: ["AGB assessment required"], to: "Addressed" },
+  assessInProgress: { from: ["AGB assessment required"], to: "Minute In Progress" },
+  assessInsufficient: { from: ["AGB assessment required"], to: "Insufficient Update" },
 };
 
 export function canMove(minute: MinuteProgress, move: MinuteMove) {

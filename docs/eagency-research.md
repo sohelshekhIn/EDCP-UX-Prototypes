@@ -71,7 +71,7 @@ What this shows:
 |---|---|
 | New, not released | Draft |
 | New, released | Ministry response required |
-| Pending review | AGU assessment required |
+| Pending review | AGB assessment required |
 | Returned | Insufficient Update |
 | Open – update sufficient | Minute In Progress |
 | Addressed | Addressed |

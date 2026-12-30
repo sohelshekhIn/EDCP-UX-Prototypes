@@ -1,4 +1,4 @@
-// Search, add and remove contacts. Used for AGU contacts and ministry contacts.
+// Search, add and remove contacts. Used for AGB contacts and ministry contacts.
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import type { ContactOption } from "../rules/reviews";

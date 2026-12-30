@@ -22,7 +22,7 @@ export function MinutePage({ review, minute }: { review: Review; minute: Minute 
     );
     facts.push(
       ["Report-back due", due || <DueDateMissing />],
-      ["Approach", minute.approach === "Omnibus" ? "Omnibus through AGU" : "Standalone through the ministry"],
+      ["Approach", minute.approach === "Omnibus" ? "Omnibus through AGB" : "Standalone through the ministry"],
     );
   }
   if (minute.releasedOn) facts.push(["Released", formatDate(minute.releasedOn)]);
@@ -70,14 +70,14 @@ export function MinutePage({ review, minute }: { review: Review; minute: Minute 
 
 function CurrentStep({ review, minute }: { review: Review; minute: Minute }) {
   const { account } = useMockup();
-  const isAgu = account.role === "agu";
+  const isAgb = account.role === "agb";
   const latest = minute.responses.at(-1);
 
-  if (isAgu && minute.status === "Draft") return <DraftPanel review={review} minute={minute} />;
-  if (isAgu && minute.status === "AGU assessment required") {
+  if (isAgb && minute.status === "Draft") return <DraftPanel review={review} minute={minute} />;
+  if (isAgb && minute.status === "AGB assessment required") {
     return <>{latest && <ResponsePanel title="Submitted response" response={latest} />}<AssessmentForm review={review} minute={minute} /></>;
   }
-  if (!isAgu && isMinistryTurn(minute)) {
+  if (!isAgb && isMinistryTurn(minute)) {
     return <>{latest && <ResponsePanel title="Last response sent" response={latest} />}<ResponseForm review={review} minute={minute} /></>;
   }
   if (latest) return <ResponsePanel title="Latest response" response={latest} />;
@@ -131,7 +131,7 @@ function ResponseDetails({ response }: { response: MinistryResponse }) {
         : [["No new updates", response.explanation]]} />
       {assessment && (
         <div className="assessment">
-          <p className="who"><strong>AGU assessment</strong> · {assessment.assessedBy}, {formatDate(assessment.assessedOn)}</p>
+          <p className="who"><strong>AGB assessment</strong> · {assessment.assessedBy}, {formatDate(assessment.assessedOn)}</p>
           <p><strong>{assessment.outcome}</strong>{assessment.note && `. ${assessment.note}`}</p>
         </div>
       )}

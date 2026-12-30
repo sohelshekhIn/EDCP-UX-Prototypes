@@ -9,7 +9,7 @@ import { isOverdue, statusAfter } from "../shared/rules/minutes";
 import { nextAction } from "../shared/rules/nextAction";
 import { remindersDue } from "../shared/rules/reminders";
 import { canGoOnHold, reviewStatus, timelineSteps } from "../shared/rules/reviewStatus";
-import { aguContactOptions, duplicateReviews, ministryContactOptions, visibleReviews } from "../shared/rules/reviews";
+import { agbContactOptions, duplicateReviews, ministryContactOptions, visibleReviews } from "../shared/rules/reviews";
 import {
   canAddMinutes, releaseBlockers, validateAssessment, validateMilestoneDates, validateMinute, validateResponse, validateSetup,
 } from "../shared/rules/validation";
@@ -62,7 +62,7 @@ describe("review status comes from the milestone dates", () => {
     const minuteStates = [
       "Draft",
       "Ministry response required",
-      "AGU assessment required",
+      "AGB assessment required",
       "Insufficient Update",
       "Minute In Progress",
       "Addressed",
@@ -106,40 +106,40 @@ describe("review status comes from the milestone dates", () => {
 
 describe("next action", () => {
   test.each([
-    ["kickoff", NEXT_ACTION.recordApproval, NEXT_ACTION.reviewIsWithAgu],
-    ["feedback", NEXT_ACTION.recordApproval, NEXT_ACTION.reviewIsWithAgu],
-    ["final", NEXT_ACTION.recordApproval, NEXT_ACTION.reviewIsWithAgu],
-    ["approved", NEXT_ACTION.addMinutes, NEXT_ACTION.aguIsPreparingMinutes],
-    ["drafts", "Release 1 draft minute", NEXT_ACTION.aguIsPreparingMinutes],
+    ["kickoff", NEXT_ACTION.recordApproval, NEXT_ACTION.reviewIsWithAgb],
+    ["feedback", NEXT_ACTION.recordApproval, NEXT_ACTION.reviewIsWithAgb],
+    ["final", NEXT_ACTION.recordApproval, NEXT_ACTION.reviewIsWithAgb],
+    ["approved", NEXT_ACTION.addMinutes, NEXT_ACTION.agbIsPreparingMinutes],
+    ["drafts", "Release 1 draft minute", NEXT_ACTION.agbIsPreparingMinutes],
     ["mixed", "Assess 1 submitted response; 2 minutes also with the ministry", "Respond to 2 minutes"],
     ["overdue", "Ministry to respond to 1 minute", "Respond to 1 minute"],
     ["done", NEXT_ACTION.allAddressed, NEXT_ACTION.allAddressed],
-    ["hold-progress", NEXT_ACTION.onHold, NEXT_ACTION.reviewIsWithAgu],
-    ["hold-complete", NEXT_ACTION.onHold, NEXT_ACTION.reviewIsWithAgu],
-  ])("%s", (id, forAgu, forMinistry) => {
-    expect(nextAction(example(id), "agu").text).toBe(forAgu);
+    ["hold-progress", NEXT_ACTION.onHold, NEXT_ACTION.reviewIsWithAgb],
+    ["hold-complete", NEXT_ACTION.onHold, NEXT_ACTION.reviewIsWithAgb],
+  ])("%s", (id, forAgb, forMinistry) => {
+    expect(nextAction(example(id), "agb").text).toBe(forAgb);
     expect(nextAction(example(id), "ministry").text).toBe(forMinistry);
   });
 
   test("a new review starts with the kick-off answer", () => {
-    expect(nextAction(newReview(), "agu")).toEqual({ owner: "AGU", text: NEXT_ACTION.answerKickoff, dueDate: null });
+    expect(nextAction(newReview(), "agb")).toEqual({ owner: "AGB", text: NEXT_ACTION.answerKickoff, dueDate: null });
   });
   test("the due date is the earliest one for whoever has to act", () => {
     expect(nextAction(sample("MR-2026-05"), "ministry").dueDate).toBe("2026-11-27");
-    expect(nextAction(sample("MR-2026-05"), "agu").dueDate).toBe("2026-11-20");
+    expect(nextAction(sample("MR-2026-05"), "agb").dueDate).toBe("2026-11-20");
   });
   test("minutes sent back are counted", () => {
-    expect(nextAction(sample("MR-2026-08"), "agu").text).toBe("Ministry to respond to 1 minute (1 with TBS Feedback)");
+    expect(nextAction(sample("MR-2026-08"), "agb").text).toBe("Ministry to respond to 1 minute (1 with TBS Feedback)");
   });
 });
 
 describe("minutes", () => {
-  test("a minute goes to the ministry, back to AGU, and closes when addressed", () => {
+  test("a minute goes to the ministry, back to AGB, and closes when addressed", () => {
     const minute = newMinute();
     const moves = [
-      ["release", "Ministry response required"], ["submitResponse", "AGU assessment required"],
-      ["assessInProgress", "Minute In Progress"], ["submitResponse", "AGU assessment required"],
-      ["assessInsufficient", "Insufficient Update"], ["submitResponse", "AGU assessment required"],
+      ["release", "Ministry response required"], ["submitResponse", "AGB assessment required"],
+      ["assessInProgress", "Minute In Progress"], ["submitResponse", "AGB assessment required"],
+      ["assessInsufficient", "Insufficient Update"], ["submitResponse", "AGB assessment required"],
       ["assessAddressed", "Addressed"], ["submitResponse", "Addressed"],
     ] as const;
     for (const [move, expected] of moves) {
@@ -175,21 +175,21 @@ describe("who sees what", () => {
   test("a ministry sees its own reviews, once a minute is released", () => {
     expect(visibleReviews(SAMPLE_REVIEWS, "ministry", "NR")).toEqual([]); // Drafts only.
     expect(visibleReviews(SAMPLE_REVIEWS, "ministry", "AFA").map(review => review.id)).toEqual(["MR-2026-02", "MR-2026-05"]);
-    expect(visibleReviews(SAMPLE_REVIEWS, "agu", "AFA")).toHaveLength(11);
+    expect(visibleReviews(SAMPLE_REVIEWS, "agb", "AFA")).toHaveLength(11);
   });
   test("system accounts are never offered as contacts", () => {
-    expect(aguContactOptions().map(contact => contact.id)).toEqual(["a0", "a1", "a2", "a3", "a4", "ep"]);
+    expect(agbContactOptions().map(contact => contact.id)).toEqual(["a0", "a1", "a2", "a3", "a4", "ep"]);
     expect(ministryContactOptions([1]).map(contact => contact.name)).toEqual(["Jamie Carter", "Kevin Osei"]);
   });
 });
 
 describe("form checks", () => {
-  const validSetup: Review = { ...sample("MR-2026-03"), id: "", agencyIds: [14], ledBy: "agu", aguContactIds: ["a1"] };
+  const validSetup: Review = { ...sample("MR-2026-03"), id: "", agencyIds: [14], ledBy: "agb", agbContactIds: ["a1"] };
 
   test("setup lists what is missing", () => {
     expect(validateSetup(validSetup, SAMPLE_REVIEWS)).toEqual([]);
-    expect(fields(validateSetup({ ...validSetup, agencyIds: [], type: "", year: null, ledBy: null, aguContactIds: [] }, []))).toEqual([
-      "agency", "review-type", "review-year", "led-by", "agu-contact",
+    expect(fields(validateSetup({ ...validSetup, agencyIds: [], type: "", year: null, ledBy: null, agbContactIds: [] }, []))).toEqual([
+      "agency", "review-type", "review-year", "led-by", "agb-contact",
     ]);
     expect(fields(validateSetup({ ...validSetup, type: "Joint" }, []))).toEqual(["joint-search", "joint-name", "joint-purpose"]);
     expect(fields(validateSetup({ ...validSetup, type: "Other", stream: "other", ledBy: "consultant" }, []))).toEqual([
@@ -258,8 +258,8 @@ describe("reminders", () => {
     expect(remindersFor({ releasedOn, dueDate: "2026-11-03" })).toEqual(["deadline-approaching"]);
     expect(remindersFor({ releasedOn, dueDate: "2026-11-02" })).toEqual(["deadline-overdue"]);
   });
-  test("drafts, addressed minutes and minutes with AGU are never reminded", () => {
-    for (const status of ["Draft", "Addressed", "AGU assessment required"] as const) {
+  test("drafts, addressed minutes and minutes with AGB are never reminded", () => {
+    for (const status of ["Draft", "Addressed", "AGB assessment required"] as const) {
       expect(remindersFor({ status, dueDate: "2026-10-01" })).toEqual([]);
     }
   });

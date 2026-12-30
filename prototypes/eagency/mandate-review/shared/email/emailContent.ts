@@ -38,7 +38,7 @@ export interface EmailText {
 export interface EmailContent {
   /** Shown in the email gallery and in docs, not in the email. */
   sentWhen: string;
-  sentTo: "Ministry contacts" | "AGU contacts";
+  sentTo: "Ministry contacts" | "AGB contacts";
   subject: string;
   en: (values: EmailValues) => EmailText;
   fr: (values: EmailValues) => EmailText;
@@ -48,13 +48,13 @@ const SUBJECT = "eAgency Mandate Review – ";
 
 export const EMAIL_CONTENT: Record<EmailKind, EmailContent> = {
   "minute-released": {
-    sentWhen: "AGU releases one or more draft minutes. One email lists every minute released together.",
+    sentWhen: "AGB releases one or more draft minutes. One email lists every minute released together.",
     sentTo: "Ministry contacts",
     subject: `${SUBJECT}A TB/MBC minute has been released`,
     en: v => ({
       title: "A TB/MBC minute has been released",
       paragraphs: [
-        `AGU has released a TB/MBC minute to you on the mandate review for ${v.reviewName}.`,
+        `AGB has released a TB/MBC minute to you on the mandate review for ${v.reviewName}.`,
         ...v.minuteLinesWithDueDate.en,
         "Please open the minute and submit the report back by the due date.",
       ],
@@ -62,7 +62,7 @@ export const EMAIL_CONTENT: Record<EmailKind, EmailContent> = {
     fr: v => ({
       title: "Une minute du TB/MBC vous a été transmise",
       paragraphs: [
-        `L’équipe de l’AGU vous a transmis une minute du TB/MBC dans le cadre de l’examen du mandat de ${v.reviewName}.`,
+        `L’équipe de l’AGB vous a transmis une minute du TB/MBC dans le cadre de l’examen du mandat de ${v.reviewName}.`,
         ...v.minuteLinesWithDueDate.fr,
         "Veuillez ouvrir la minute et présenter le rapport d’ici la date limite.",
       ],
@@ -71,14 +71,14 @@ export const EMAIL_CONTENT: Record<EmailKind, EmailContent> = {
 
   "response-submitted": {
     sentWhen: "The ministry submits a response on a minute.",
-    sentTo: "AGU contacts",
+    sentTo: "AGB contacts",
     subject: `${SUBJECT}A ministry response is ready to assess`,
     en: v => ({
       title: "A ministry response is ready to assess",
       paragraphs: [
         `${v.submittedBy} has submitted a response on a TB/MBC minute for ${v.reviewName}.`,
         ...v.minuteLines,
-        "The response is waiting for AGU to assess it.",
+        "The response is waiting for AGB to assess it.",
       ],
     }),
     fr: v => ({
@@ -86,19 +86,19 @@ export const EMAIL_CONTENT: Record<EmailKind, EmailContent> = {
       paragraphs: [
         `${v.submittedBy} a présenté une réponse à une minute du TB/MBC pour ${v.reviewName}.`,
         ...v.minuteLines,
-        "La réponse attend l’évaluation de l’AGU.",
+        "La réponse attend l’évaluation de l’AGB.",
       ],
     }),
   },
 
   "minute-returned": {
-    sentWhen: "AGU assesses a response as Insufficient Update and sends TBS Feedback.",
+    sentWhen: "AGB assesses a response as Insufficient Update and sends TBS Feedback.",
     sentTo: "Ministry contacts",
     subject: `${SUBJECT}A minute has been returned with TBS Feedback`,
     en: v => ({
       title: "A minute has been returned with TBS Feedback",
       paragraphs: [
-        `AGU has returned a TB/MBC minute on the mandate review for ${v.reviewName}. Please answer the TBS Feedback and submit the response again.`,
+        `AGB has returned a TB/MBC minute on the mandate review for ${v.reviewName}. Please answer the TBS Feedback and submit the response again.`,
         ...v.minuteLines,
         `TBS Feedback: ${v.tbsFeedback}`,
       ],
@@ -106,7 +106,7 @@ export const EMAIL_CONTENT: Record<EmailKind, EmailContent> = {
     fr: v => ({
       title: "Une minute vous a été retournée avec une rétroaction du SCT",
       paragraphs: [
-        `L’AGU a retourné une minute du TB/MBC dans le cadre de l’examen du mandat de ${v.reviewName}. Veuillez répondre à la rétroaction du SCT et présenter de nouveau la réponse.`,
+        `L’AGB a retourné une minute du TB/MBC dans le cadre de l’examen du mandat de ${v.reviewName}. Veuillez répondre à la rétroaction du SCT et présenter de nouveau la réponse.`,
         ...v.minuteLines,
         `Rétroaction du SCT : ${v.tbsFeedback}`,
       ],
@@ -114,13 +114,13 @@ export const EMAIL_CONTENT: Record<EmailKind, EmailContent> = {
   },
 
   "minute-update-sufficient": {
-    sentWhen: "AGU assesses a response as Minute In Progress. A follow-up date, if entered, becomes the new due date.",
+    sentWhen: "AGB assesses a response as Minute In Progress. A follow-up date, if entered, becomes the new due date.",
     sentTo: "Ministry contacts",
     subject: `${SUBJECT}Update accepted, a further report is due`,
     en: v => ({
       title: "Update accepted, a further report is due",
       paragraphs: [
-        `AGU has assessed the response on a TB/MBC minute for ${v.reviewName}. The update is sufficient and the minute is in progress.`,
+        `AGB has assessed the response on a TB/MBC minute for ${v.reviewName}. The update is sufficient and the minute is in progress.`,
         ...v.minuteLines,
         v.followUpDate.en ? `Please submit the next report back by ${v.followUpDate.en}.` : "No new follow-up date was set.",
       ],
@@ -128,7 +128,7 @@ export const EMAIL_CONTENT: Record<EmailKind, EmailContent> = {
     fr: v => ({
       title: "Mise à jour acceptée, un autre rapport est attendu",
       paragraphs: [
-        `L’AGU a évalué la réponse à une minute du TB/MBC pour ${v.reviewName}. La mise à jour est suffisante et la minute est en cours.`,
+        `L’AGB a évalué la réponse à une minute du TB/MBC pour ${v.reviewName}. La mise à jour est suffisante et la minute est en cours.`,
         ...v.minuteLines,
         v.followUpDate.fr
           ? `Veuillez présenter le prochain rapport d’ici le ${v.followUpDate.fr}.`
@@ -138,20 +138,20 @@ export const EMAIL_CONTENT: Record<EmailKind, EmailContent> = {
   },
 
   "minute-closed": {
-    sentWhen: "AGU assesses a response as Minute addressed.",
+    sentWhen: "AGB assesses a response as Minute addressed.",
     sentTo: "Ministry contacts",
     subject: `${SUBJECT}A minute has been closed`,
     en: v => ({
       title: "A minute has been closed",
       paragraphs: [
-        `AGU has assessed a TB/MBC minute on the mandate review for ${v.reviewName} as addressed. The minute is closed. No further report back is needed.`,
+        `AGB has assessed a TB/MBC minute on the mandate review for ${v.reviewName} as addressed. The minute is closed. No further report back is needed.`,
         ...v.minuteLines,
       ],
     }),
     fr: v => ({
       title: "Une minute a été fermée",
       paragraphs: [
-        `L’AGU a évalué une minute du TB/MBC de l’examen du mandat de ${v.reviewName} comme étant traitée. La minute est fermée. Aucun autre rapport n’est demandé.`,
+        `L’AGB a évalué une minute du TB/MBC de l’examen du mandat de ${v.reviewName} comme étant traitée. La minute est fermée. Aucun autre rapport n’est demandé.`,
         ...v.minuteLines,
       ],
     }),

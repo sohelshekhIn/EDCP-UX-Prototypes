@@ -13,6 +13,8 @@ Cleaned copies of Mandate Review meetings and the written follow-ups. Originals 
 
 What was decided is in [../decisions.md](../decisions.md). A transcript also holds ideas that were dropped or corrected later in the meeting.
 
+These records keep the words used at the time, including AGU and AGPU. The mockup and the current docs call that side AGB.
+
 Not in this folder:
 
 - The Phase 2 scoping transcript and minutes from November 18, 2026. Those meetings are about Outstanding Items.

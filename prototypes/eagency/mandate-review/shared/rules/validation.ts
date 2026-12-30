@@ -36,7 +36,7 @@ export function validateSetup(draft: Review, allReviews: Review[]): FieldError[]
   if (draft.ledBy === "consultant") {
     require(draft.consultant.name.trim(), "consultant-name", "Enter the consulting firm or other lead");
   }
-  require(draft.aguContactIds.length, "agu-contact", "Add at least one AGU contact");
+  require(draft.agbContactIds.length, "agb-contact", "Add at least one AGB contact");
   return errors;
 }
 
@@ -124,7 +124,7 @@ export function releaseBlockers(review: Review, minutes: Minute[]): ReleaseBlock
   if (!review.tbMbcApproval) {
     blockers.push({ text: "Record the TB/MBC approval date", link: `#dates/${review.id}`, linkText: "Milestone dates" });
   }
-  if (!review.aguContactIds.length) blockers.push({ text: "Assign at least one AGU contact", ...setup });
+  if (!review.agbContactIds.length) blockers.push({ text: "Assign at least one AGB contact", ...setup });
   if (!review.ministryContactIds.length) blockers.push({ text: "Assign at least one ministry contact", ...setup });
 
   for (const minute of minutes) {

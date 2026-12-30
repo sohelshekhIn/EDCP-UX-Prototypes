@@ -11,7 +11,7 @@ import { AGENCIES, CYCLES, MINISTRIES } from "../../shared/data/referenceLists";
 import { todayIso } from "../../shared/rules/dates";
 import { reviewStatus } from "../../shared/rules/reviewStatus";
 import {
-  aguContactOptions, calendarYear, duplicateReviews, findAgency, hasQuestionnaire, ministryContactOptions, reviewName,
+  agbContactOptions, calendarYear, duplicateReviews, findAgency, hasQuestionnaire, ministryContactOptions, reviewName,
 } from "../../shared/rules/reviews";
 import { validateSetup } from "../../shared/rules/validation";
 import type { CycleId, FieldError, Lead, Review, Stream } from "../../shared/types";
@@ -23,7 +23,7 @@ import { JointAgencyPicker } from "./JointAgencyPicker";
 const blankReview = (cycle: CycleId): Review => ({
   id: "", agencyIds: [], type: "", otherTypeExplanation: "", jointName: "", jointPurpose: "",
   stream: "standard", streamExplanation: "", questionnaire: null, cycle, year: null, approvedDirection: "",
-  ledBy: null, consultant: { name: "", contact: "" }, aguContactIds: [], ministryContactIds: [],
+  ledBy: null, consultant: { name: "", contact: "" }, agbContactIds: [], ministryContactIds: [],
   kickoff: { required: null, date: "", reason: "" }, reportFeedback: null, finalReport: null, tbMbcApproval: null,
   submissionApproach: null, onHold: false, scheduleNotes: "", reviewNotes: "",
   comprehensiveReviewHistory: [], createdOn: null, minutes: [],
@@ -214,7 +214,7 @@ export function ReviewSetup({ review, copyAgenciesFrom }: { review?: Review; cop
             <div className="span-all">
               <TextAreaField
                 id="schedule-notes" label="Schedule notes" maxLength={1000} rows={2}
-                hint="Changes to timing, such as a moved report date. Visible to AGU only."
+                hint="Changes to timing, such as a moved report date. Visible to AGB only."
                 value={draft.scheduleNotes} onChange={scheduleNotes => change({ scheduleNotes })}
               />
             </div>
@@ -251,11 +251,11 @@ export function ReviewSetup({ review, copyAgenciesFrom }: { review?: Review; cop
             <div className="team-part">
               <h3>Portal contacts</h3>
               <p className="hint">These people get the emails and access, whoever leads the review.</p>
-              <FieldGroup id="agu-contact-group" label="AGU contacts" required="at least one" error={error("agu-contact")}>
+              <FieldGroup id="agb-contact-group" label="AGB contacts" required="at least one" error={error("agb-contact")}>
                 <ContactPicker
-                  inputId="agu-contact" options={aguContactOptions()} announce={announce}
-                  selectedIds={draft.aguContactIds} onChange={aguContactIds => change({ aguContactIds })}
-                  emptyText="No AGU contact yet. At least one is required."
+                  inputId="agb-contact" options={agbContactOptions()} announce={announce}
+                  selectedIds={draft.agbContactIds} onChange={agbContactIds => change({ agbContactIds })}
+                  emptyText="No AGB contact yet. At least one is required."
                 />
               </FieldGroup>
               <FieldGroup id="ministry-contact-group" label="Ministry contacts" hint="At least one is needed before a minute is released.">

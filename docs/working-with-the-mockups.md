@@ -6,7 +6,7 @@ For setup, start with the [README](../README.md).
 
 | Page | Use it to |
 |---|---|
-| Mockup | Click through the whole module as AGU or a ministry |
+| Mockup | Click through the whole module as AGB or a ministry |
 | Playground | Change dates and minutes, and see which status and next action the rules give |
 | Email gallery | Read all nine emails in English and French, without sending any |
 
@@ -68,7 +68,7 @@ Example: a "File number" on the setup screen.
 ## Add a screen
 
 1. Create a file in `mockup/screens/`. Copy a small one such as `MinuteForm.tsx`.
-2. Add its address in `mockup/App.tsx`. If only AGU may open it, add it to `AGU_ONLY_SCREENS`.
+2. Add its address in `mockup/App.tsx`. If only AGB may open it, add it to `AGB_ONLY_SCREENS`.
 3. Give it one `<h2 className="view-title" tabIndex={-1}>`. Focus moves there when the screen opens.
 4. Add its address to `tests/accessibility.spec.ts`.
 

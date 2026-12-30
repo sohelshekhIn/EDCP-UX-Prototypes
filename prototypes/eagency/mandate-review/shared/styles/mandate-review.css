@@ -654,7 +654,7 @@ textarea.form-control {
 .ic-awaitingMinistry {
   color: #5b2b86;
 }
-.ic-awaitingAgu {
+.ic-awaitingAgb {
   color: #8a4a00;
 }
 .ic-complete {
@@ -990,7 +990,7 @@ button.link:hover {
   color: #5b2b86;
   border-color: #b493d3;
 }
-.st-awaitingAgu {
+.st-awaitingAgb {
   background: #fff4e0;
   color: #713c00;
   border-color: #d99a45;
@@ -1158,7 +1158,7 @@ table.mr .sub .agency {
   margin-right: 0.35rem;
   border: 1px solid;
 }
-.owner-AGU {
+.owner-AGB {
   color: #713c00;
   border-color: #d99a45;
   background: #fff4e0;

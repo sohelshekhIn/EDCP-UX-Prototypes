@@ -1,4 +1,4 @@
-// Dashboard for AGU, and "My reviews" for a ministry: filters, status cards and the work queue.
+// Dashboard for AGB, and "My reviews" for a ministry: filters, status cards and the work queue.
 
 import { useState, type ReactNode } from "react";
 import { AGENCIES, CYCLES } from "../../shared/data/referenceLists";
@@ -63,8 +63,8 @@ function sortRows(rows: QueueRow[], column: string, ascending: boolean) {
 export function Dashboard() {
   const { reviews, account, memory, remember, announce } = useMockup();
   const { cycle, filters, sort } = memory;
-  const isAgu = account.role === "agu";
-  const statuses = isAgu ? STATUSES : STATUSES.filter(status => status !== "onHold");
+  const isAgb = account.role === "agb";
+  const statuses = isAgb ? STATUSES : STATUSES.filter(status => status !== "onHold");
   const cycleLabel = CYCLES[cycle].label;
 
   const inCycle = visibleReviews(reviews, account.role, account.ministryId).filter(review => review.cycle === cycle);
@@ -72,7 +72,7 @@ export function Dashboard() {
     .filter(review => matchesFilters(review, filters))
     .map(review => ({ review, status: reviewStatus(review) }));
   const shown = sortRows(rows.filter(row => !filters.status || row.status === filters.status), sort.column, sort.ascending);
-  const visibleColumns = COLUMNS.filter(column => isAgu || column.key !== "ministry");
+  const visibleColumns = COLUMNS.filter(column => isAgb || column.key !== "ministry");
 
   const setFilter = (name: keyof Filters, value: string) => remember({ filters: { ...filters, [name]: value } });
   function resetFilters() {
@@ -84,7 +84,7 @@ export function Dashboard() {
     const headings = ["Review ID", "Agency / review", "Ministry", "Review type", "Stream", "Status"];
     exportSpreadsheet("mandate-review-queue", cycleLabel, headings, shown.map(({ review, status }) => [
       review.id, reviewName(review), ministryNames(review), review.type, STREAMS[review.stream].label,
-      !isAgu && status === "onHold" ? "" : REVIEW_STATUS[status].label,
+      !isAgb && status === "onHold" ? "" : REVIEW_STATUS[status].label,
     ]));
     announce(`Exported ${plural(shown.length, "review")} to a spreadsheet file.`);
   }
@@ -97,7 +97,7 @@ export function Dashboard() {
 
       <section aria-labelledby="status-heading">
         <h2 id="status-heading" className="sr-only">Reviews by status</h2>
-        <ul className={isAgu ? "strip" : "strip strip--ministry"}>
+        <ul className={isAgb ? "strip" : "strip strip--ministry"}>
           <StatusCard
             label="Total Reviews" icon="event_note" color="all" count={rows.length}
             isPressed={!filters.status} onPress={() => setFilter("status", "")}
@@ -119,7 +119,7 @@ export function Dashboard() {
             {plural(shown.length, "review")}{shown.length !== rows.length && ` of ${rows.length}`} in the {cycleLabel} cycle
           </p>
           <div className="push">
-            {isAgu && <SendRemindersButton />}
+            {isAgb && <SendRemindersButton />}
             <button type="button" className="btn btn-default btn-sm" onClick={exportQueue}><Icon name="download" />Export to Excel</button>
           </div>
         </div>
@@ -130,7 +130,7 @@ export function Dashboard() {
           <thead>
             <tr>
               {visibleColumns.map(column => (
-                column.sortValue && (isAgu || column.key !== "status")
+                column.sortValue && (isAgb || column.key !== "status")
                   ? <SortableHeading key={column.key} column={column.key} label={column.label} currentSort={sort} />
                   : <th key={column.key} scope="col">{column.label}</th>
               ))}
@@ -138,13 +138,13 @@ export function Dashboard() {
             </tr>
           </thead>
           <tbody>
-            {shown.map(row => <QueueTableRow key={row.review.id} row={row} isAgu={isAgu} />)}
+            {shown.map(row => <QueueTableRow key={row.review.id} row={row} isAgb={isAgb} />)}
             {!shown.length && (
               <tr>
                 <td colSpan={visibleColumns.length + 1} className="empty">
                   {inCycle.length
                     ? <>No reviews match these filters. <button type="button" className="btn-link-plain" onClick={resetFilters}>Reset filters</button></>
-                    : <>No reviews are scheduled in the {cycleLabel} cycle yet.{isAgu && <> <a href="#create">Create a review</a></>}</>}
+                    : <>No reviews are scheduled in the {cycleLabel} cycle yet.{isAgb && <> <a href="#create">Create a review</a></>}</>}
                 </td>
               </tr>
             )}
@@ -179,7 +179,7 @@ function FilterBar({ filters, setFilter, onReset }: {
           value={filters.search} onChange={event => setFilter("search", event.target.value)}
         />
       </div>
-      {account.role === "agu" && dropdown("ministryId", "Ministry", "All ministries", <MinistryOptions />)}
+      {account.role === "agb" && dropdown("ministryId", "Ministry", "All ministries", <MinistryOptions />)}
       {dropdown("year", "Review year", "All years", [1, 2, 3, 4, 5, 6].map(year => (
         <option key={year} value={year}>Year {year} ({calendarYear(memory.cycle, year)})</option>
       )))}
@@ -237,7 +237,7 @@ function SortableHeading({ column, label, currentSort }: {
   );
 }
 
-function QueueTableRow({ row: { review, status }, isAgu }: { row: QueueRow; isAgu: boolean }) {
+function QueueTableRow({ row: { review, status }, isAgb }: { row: QueueRow; isAgb: boolean }) {
   const name = reviewName(review);
   return (
     <tr>
@@ -247,11 +247,11 @@ function QueueTableRow({ row: { review, status }, isAgu }: { row: QueueRow; isAg
           ? <span className="sub">{review.agencyIds.map(id => <AgencyName key={id} agencyId={id} />)}</span>
           : <span className="atype">{findAgency(review.agencyIds[0]).type}</span>}
       </th>
-      {isAgu && <td>{ministryNames(review)}</td>}
+      {isAgb && <td>{ministryNames(review)}</td>}
       <td>{review.type}{review.type === "Other" && <span className="sub">{review.otherTypeExplanation}</span>}</td>
       <td><StreamTag stream={review.stream} /></td>
       <td><div className="chips">
-        {!isAgu && status === "onHold" ? null : <StatusChip status={status} />}
+        {!isAgb && status === "onHold" ? null : <StatusChip status={status} />}
       </div></td>
       <td><a className="btn btn-default btn-sm" href={`#record/${review.id}`}>Open<span className="sr-only"> {name}</span></a></td>
     </tr>

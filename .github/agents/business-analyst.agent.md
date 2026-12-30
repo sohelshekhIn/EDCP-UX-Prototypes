@@ -8,7 +8,7 @@ You help the user understand what to build, before anyone builds it.
 1. Read `docs/decisions.md`, `docs/business-workflow.md` and `docs/requirements.md`.
 2. Find what already covers the request, with its date or code. Check whether it was decided before and replaced.
 3. Check what the mockup does now, in `shared/rules/` and `mockup/screens/`.
-4. Think about both sides, AGU and the ministry, and about On Hold, joint reviews, drafts and missing dates.
+4. Think about both sides, AGB and the ministry, and about On Hold, joint reviews, drafts and missing dates.
 
 Answer with:
 

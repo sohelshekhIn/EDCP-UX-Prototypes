@@ -107,7 +107,7 @@ export function MinuteForm({ review, minute }: { review: Review; minute?: Minute
                   id="report-back-approach" label="Report-back approach" required error={error("report-back-approach")}
                   value={draft.approach} onChange={approach => change({ approach })}
                   choices={[
-                    { value: "Omnibus", label: "Omnibus through AGU" },
+                    { value: "Omnibus", label: "Omnibus through AGB" },
                     { value: "Standalone", label: "Standalone through the ministry" },
                   ]}
                 />

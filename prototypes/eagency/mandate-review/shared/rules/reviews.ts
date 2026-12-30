@@ -1,6 +1,6 @@
 // Small look-ups about a review that several screens need.
 
-import { AGENCIES, AGU_CONTACT_IDS, CONTACTS, CYCLES, MINISTRIES } from "../data/referenceLists";
+import { AGENCIES, AGB_CONTACT_IDS, CONTACTS, CYCLES, MINISTRIES } from "../data/referenceLists";
 import type { CycleId, MinistryId, Review, Role } from "../types";
 import { isOverdue, isReleased } from "./minutes";
 
@@ -16,7 +16,7 @@ export const overdueMinutes = (review: Review) => review.minutes.filter(isOverdu
 
 /** A ministry sees a review only for its own agencies, and only after a minute is released. */
 export function visibleReviews(reviews: Review[], role: Role, ministryId: MinistryId) {
-  if (role === "agu") return reviews;
+  if (role === "agb") return reviews;
   return reviews.filter(
     review => ministriesOf(review.agencyIds).includes(ministryId) && review.minutes.some(isReleased),
   );
@@ -41,8 +41,8 @@ export interface ContactOption {
 /** Automation, system and read-only accounts are never offered as contacts. */
 const isPerson = (contact: ContactOption) => !/automation|system|readonly/i.test(contact.name.replaceAll(" ", ""));
 
-export const aguContactOptions = (): ContactOption[] =>
-  AGU_CONTACT_IDS.map(id => ({ id, name: CONTACTS[id].name })).filter(isPerson);
+export const agbContactOptions = (): ContactOption[] =>
+  AGB_CONTACT_IDS.map(id => ({ id, name: CONTACTS[id].name })).filter(isPerson);
 
 export function ministryContactOptions(agencyIds: number[]): ContactOption[] {
   const ministryIds = ministriesOf(agencyIds);

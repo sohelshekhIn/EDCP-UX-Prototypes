@@ -37,7 +37,7 @@ export const CONTACTS: Record<string, Contact> = {
   a2: { name: "Morgan Ellis", ministryIds: [] },
   a3: { name: "Daniel Ortega Ruiz", ministryIds: [] },
   a4: { name: "Priya Raman", ministryIds: [] },
-  ax: { name: "eAgencyAGU Automation", ministryIds: [] },
+  ax: { name: "eAgencyAGB Automation", ministryIds: [] },
   sy: { name: "SYSTEM SYSTEM", ministryIds: [] },
   ro: { name: "TBS ReadOnly", ministryIds: [] },
   ep: { name: "eAgency Portal", ministryIds: [] },
@@ -52,7 +52,7 @@ export const CONTACTS: Record<string, Contact> = {
   m8: { name: "Fatima Noor", ministryIds: ["CM"] },
   m9: { name: "Jordan Blake", ministryIds: ["EDJ"] },
 };
-export const AGU_CONTACT_IDS = ["a0", "a1", "a2", "a3", "a4", "ax", "sy", "ro", "ep"];
+export const AGB_CONTACT_IDS = ["a0", "a1", "a2", "a3", "a4", "ax", "sy", "ro", "ep"];
 export const PILLARS: Record<string, string[]> = {
   Governance: ["Board composition", "Accountability framework", "Risk management"],
   Effectiveness: ["Performance measures", "Service delivery"],

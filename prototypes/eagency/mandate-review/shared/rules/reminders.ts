@@ -21,7 +21,7 @@ export interface Reminder {
 export function remindersDue(reviews: Review[]): Reminder[] {
   const reminders: Reminder[] = [];
   for (const review of reviews) {
-    // Drafts, addressed minutes and minutes waiting on AGU never get a reminder.
+    // Drafts, addressed minutes and minutes waiting on AGB never get a reminder.
     for (const minute of review.minutes.filter(isMinistryTurn)) {
       const waitingDays = minute.releasedOn ? -daysUntil(minute.releasedOn) : 0;
       if (minute.status === "Ministry response required" && waitingDays >= NO_RESPONSE_DAYS && !minute.responses.length) {

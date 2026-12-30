@@ -25,7 +25,7 @@ export function Playground() {
   const { announce, announcer } = useAnnouncer();
   const example = EXAMPLES.find(item => item.id === exampleId);
 
-  const result = `${REVIEW_STATUS[reviewStatus(review)].label}. ${nextAction(review, "agu").text}`;
+  const result = `${REVIEW_STATUS[reviewStatus(review)].label}. ${nextAction(review, "agb").text}`;
   useEffect(() => announce(result), [result, announce]);
 
   function change(changes: Partial<PlaygroundReview>) {
@@ -220,7 +220,7 @@ function MinuteCard({ minute, number, onChange, onRemove }: {
             value={minute.dueDate} onChange={dueDate => onChange({ dueDate })}
           />
         )}
-        {minute.status === "AGU assessment required" && (
+        {minute.status === "AGB assessment required" && (
           <DateField
             id={`follow-up-${number}`} label="Follow-up date" hint="Optional. Minute In Progress uses it as the new deadline."
             value={minute.followUpDate} onChange={followUpDate => onChange({ followUpDate })}
@@ -247,7 +247,7 @@ function MinuteCard({ minute, number, onChange, onRemove }: {
 
 function Results({ review }: { review: PlaygroundReview }) {
   const status = reviewStatus(review);
-  const forAgu = nextAction(review, "agu");
+  const forAgb = nextAction(review, "agb");
   const forMinistry = nextAction(review, "ministry");
   const canMinistrySee = review.minutes.some(isReleased);
   return (
@@ -264,8 +264,8 @@ function Results({ review }: { review: PlaygroundReview }) {
       </div>
       <div className="result">
         <h3>Next action</h3>
-        <p><strong>AGU sees:</strong> <OwnerBadge owner={forAgu.owner} />{forAgu.text}</p>
-        {forAgu.dueDate && <p><DueDate date={forAgu.dueDate} /></p>}
+        <p><strong>AGB sees:</strong> <OwnerBadge owner={forAgb.owner} />{forAgb.text}</p>
+        {forAgb.dueDate && <p><DueDate date={forAgb.dueDate} /></p>}
         <p><strong>Ministry sees:</strong> <OwnerBadge owner={forMinistry.owner} />{forMinistry.text}</p>
         <p className="explains"><strong>Why.</strong> {nextActionReason(review)}</p>
       </div>
@@ -273,7 +273,7 @@ function Results({ review }: { review: PlaygroundReview }) {
         <h3>Ministry can see this review</h3>
         <p className="explains">
           <strong>{canMinistrySee ? "Yes." : "No."}</strong>{" "}
-          {canMinistrySee ? "A minute has been released." : "No minute has been released yet. Drafts stay with AGU."}{" "}
+          {canMinistrySee ? "A minute has been released." : "No minute has been released yet. Drafts stay with AGB."}{" "}
           A ministry only ever sees reviews of its own agencies.
         </p>
       </div>

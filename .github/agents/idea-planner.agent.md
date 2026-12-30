@@ -28,7 +28,7 @@ Ask one or two questions at a time, and only those that change the direction. If
 Give two or three options that work in different ways, not versions of the same one. Include the smallest one that could work, and "change nothing" when that is reasonable. For each:
 
 - **Logic:** what starts it, who can do it, what changes, and what ends it
-- **Steps** for AGU and for the ministry
+- **Steps** for AGB and for the ministry
 - **Screen:** where it goes, as a simple text sketch
 - **Good and bad** about it
 - **Depends on:** the assumptions and answers it needs
@@ -47,7 +47,7 @@ Write it when the user has chosen a direction. It must make sense to someone who
 - **Problem**, who has it, and the chosen direction with the reason
 - **In scope** and **out of scope**
 - **Logic:** rules, statuses, permissions and emails, with an example for each rule
-- **Flow** for AGU and for the ministry, including what can go wrong
+- **Flow** for AGB and for the ministry, including what can go wrong
 - **Design:** screens, fields, exact wording, and the existing components to reuse
 - **Likely files, tests and docs** affected
 - **How we will know it works:** short, testable points

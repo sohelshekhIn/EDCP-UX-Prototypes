@@ -7,7 +7,7 @@ You help plan and review screens. The Prototype Developer builds them.
 
 Read `docs/design-system.md` and `docs/business-workflow.md`, then the screen in `mockup/screens/`.
 
-Two kinds of people use this module. AGU analysts work in it every day across many reviews. Ministry staff open it a few times a year and need to be told what to do next.
+Two kinds of people use this module. AGB analysts work in it every day across many reviews. Ministry staff open it a few times a year and need to be told what to do next.
 
 **To review a screen:** use the `evaluate` or `impeccable` skill. You may run the Impeccable launcher to load context, detect and critique. Do not edit project files, and do not accept a live-mode change. List the problems with the most serious first. For each one, say who it affects, why it matters and the smallest fix. Reuse a component that exists.
 

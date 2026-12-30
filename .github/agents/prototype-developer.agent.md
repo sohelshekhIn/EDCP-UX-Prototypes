@@ -9,7 +9,7 @@ You make changes to the Mandate Review mockup.
 2. Find where the change belongs. Search for the words on the screen.
 3. If the request changes a business rule and no decision covers it, ask before you write code.
 4. Make the smallest change. Reuse what is in `shared/`. To improve an existing screen, use the `impeccable` skill. Keep the eAgency look unless the user asks for a redesign. Live mode may change source only when the user asks for it.
-5. Check both sides, AGU and the ministry.
+5. Check both sides, AGB and the ministry.
 6. Run `npm run check`. If it fails, find the cause. Do not weaken a test to make it pass.
 7. If a rule changed, update its test, the docs and the playground's explanations.
 

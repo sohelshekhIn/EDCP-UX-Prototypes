@@ -1,4 +1,4 @@
-// AGU's TBS Feedback and the ministry's answers.
+// AGB's TBS Feedback and the ministry's answers.
 
 import { useState, type FormEvent } from "react";
 import { ErrorSummary, errorFor, TextAreaField } from "../../shared/components/FormFields";
@@ -16,7 +16,7 @@ export function TbsFeedbackThread({ review, minute }: { review: Review; minute: 
     <ol className="thread">
       {minute.tbsFeedback.map((feedback, index) => (
         <li key={index}>
-          <p className="who"><strong>AGU</strong> · {feedback.askedBy}, {formatDate(feedback.askedOn)}</p>
+          <p className="who"><strong>AGB</strong> · {feedback.askedBy}, {formatDate(feedback.askedOn)}</p>
           <p>{feedback.question}</p>
           {feedback.answer ? (
             <div className="answer">

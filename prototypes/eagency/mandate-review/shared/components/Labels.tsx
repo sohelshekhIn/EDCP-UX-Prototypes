@@ -42,7 +42,7 @@ export function OwnerBadge({ owner }: { owner: NextAction["owner"] }) {
 
 /** Who has to act on a released minute that is not addressed yet. */
 export const minuteOwner = (minute: MinuteProgress) =>
-  minute.status === "AGU assessment required" ? "AGU" : "Ministry";
+  minute.status === "AGB assessment required" ? "AGB" : "Ministry";
 
 export function DueDate({ date }: { date: string | null }) {
   if (!date) return <span className="due-rel">No deadline</span>;

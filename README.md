@@ -40,7 +40,7 @@ Open Copilot Chat and pick an agent from the list at the bottom of the chat box.
 | Agent | Ask it |
 |---|---|
 | **Idea Planner** (unclear idea) | "The business may want ministries to ask for more time on a minute. We don't know how it should work yet." |
-| **Change Coordinator** (clear change) | "Let AGU add an optional File number when setting up a review, and show it on the record." |
+| **Change Coordinator** (clear change) | "Let AGB add an optional File number when setting up a review, and show it on the record." |
 | Business Analyst | "Has anything been decided about who can put a review on hold?" |
 | UX Designer | "Review the Milestone dates screen for someone using it for the first time." |
 | Prototype Developer | "Change the Send due reminders button to say Send reminders now." |

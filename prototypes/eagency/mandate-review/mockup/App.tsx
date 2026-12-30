@@ -14,7 +14,7 @@ import { MinutePage } from "./screens/MinutePage";
 import { ReviewSetup } from "./screens/ReviewSetup";
 import { Summary } from "./screens/Summary";
 
-const AGU_ONLY_SCREENS = ["create", "edit", "dates", "summary", "minute-new", "minute-edit"];
+const AGB_ONLY_SCREENS = ["create", "edit", "dates", "summary", "minute-new", "minute-edit"];
 
 /**
  * Addresses:
@@ -25,10 +25,10 @@ const AGU_ONLY_SCREENS = ["create", "edit", "dates", "summary", "minute-new", "m
 function useScreen(): { screen: string; title: string; content: ReactNode; redirectTo?: string } {
   const { page, account, reviews } = useMockup();
   const [screen, ...ids] = page.split("/");
-  const isAgu = account.role === "agu";
-  const dashboard = { screen: "dashboard", title: isAgu ? "Dashboard" : "My reviews", content: <Dashboard /> };
+  const isAgb = account.role === "agb";
+  const dashboard = { screen: "dashboard", title: isAgb ? "Dashboard" : "My reviews", content: <Dashboard /> };
 
-  if (!isAgu && AGU_ONLY_SCREENS.includes(screen)) return { ...dashboard, redirectTo: "dashboard" };
+  if (!isAgb && AGB_ONLY_SCREENS.includes(screen)) return { ...dashboard, redirectTo: "dashboard" };
   if (screen === "summary") return { screen, title: "Summary", content: <Summary /> };
   if (screen === "create") {
     const copyFrom = ids[0] === "from" ? reviews.find(review => review.id === ids[1]) : undefined;
@@ -54,7 +54,7 @@ function useScreen(): { screen: string; title: string; content: ReactNode; redir
   }
 
   const minute = review.minutes.find(item => item.id === minuteId);
-  if (!minute || (!isAgu && minute.status === "Draft")) {
+  if (!minute || (!isAgb && minute.status === "Draft")) {
     return { screen, title: "Minute not found", content: <NotFound what="Minute" /> };
   }
   if (screen === "minute-edit") {
@@ -85,7 +85,7 @@ export function App() {
   }, [visit]);
 
   const section = screen === "create" || screen === "summary" ? screen : "dashboard";
-  const tabs = account.role === "agu"
+  const tabs = account.role === "agb"
     ? [["dashboard", "Dashboard"], ["create", "Create a review"], ["summary", "Summary"]]
     : [["dashboard", "My reviews"]];
 

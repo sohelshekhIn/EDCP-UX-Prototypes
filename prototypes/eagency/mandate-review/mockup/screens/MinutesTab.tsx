@@ -19,11 +19,11 @@ export function MinutesTab({ review, minutes }: { review: Review; minutes: Minut
   const [showHistory, setShowHistory] = useState(false);
   const { release, problem } = useReleaseMinutes(review);
 
-  const isAgu = account.role === "agu";
+  const isAgb = account.role === "agb";
   const drafts = review.minutes.filter(minute => minute.status === "Draft");
   const selectedDrafts = drafts.filter(minute => selectedIds.includes(minute.id));
-  const canSelect = isAgu && drafts.length > 0;
-  const isWaitingForAssessment = review.minutes.some(minute => minute.status === "AGU assessment required");
+  const canSelect = isAgb && drafts.length > 0;
+  const isWaitingForAssessment = review.minutes.some(minute => minute.status === "AGB assessment required");
   const areAllDatesRecorded = MILESTONES.every(({ key }) => isMilestoneRecorded(review, key));
   const isReleaseNext = areAllDatesRecorded && drafts.length > 0 && !isWaitingForAssessment;
 
@@ -68,7 +68,7 @@ export function MinutesTab({ review, minutes }: { review: Review; minutes: Minut
                     )}
                   </td>
                 )}
-                <MinuteCells review={review} minute={minute} isAgu={isAgu} />
+                <MinuteCells review={review} minute={minute} isAgb={isAgb} />
               </tr>
             ))}
           </tbody>
@@ -81,7 +81,7 @@ export function MinutesTab({ review, minutes }: { review: Review; minutes: Minut
         </p>
       )}
 
-      {isAgu && (
+      {isAgb && (
         <div className="below-table">
           {review.tbMbcApproval ? (
             <a className={`btn ${isWaitingForAssessment || isReleaseNext ? "btn-default" : "btn-primary"}`} href={`#minute-new/${review.id}`}>
@@ -113,7 +113,7 @@ export function MinutesTab({ review, minutes }: { review: Review; minutes: Minut
           </ul>
         </Notice>
       </div>
-      {isAgu && minutes.length > 0 && <ActionLegend />}
+      {isAgb && minutes.length > 0 && <ActionLegend />}
     </section>
   );
 }
@@ -133,7 +133,7 @@ function SelectAll({ count, total, onChange }: { count: number; total: number; o
 
 const LONGEST_PREVIEW = 110;
 
-function MinuteCells({ review, minute, isAgu }: { review: Review; minute: Minute; isAgu: boolean }) {
+function MinuteCells({ review, minute, isAgb }: { review: Review; minute: Minute; isAgb: boolean }) {
   const wording = minute.wording.length > LONGEST_PREVIEW ? `${minute.wording.slice(0, LONGEST_PREVIEW - 3).trim()}…` : minute.wording;
   const label = minuteLabel(minute);
   const page = `#minute/${review.id}/${minute.id}`;
@@ -149,12 +149,12 @@ function MinuteCells({ review, minute, isAgu }: { review: Review; minute: Minute
       <td><div className="chips"><MinuteStatusChip status={minute.status} /><OverdueChip minutes={[minute]} /></div></td>
       <td>
         <div className="chips">
-          {isAgu && minute.status === "AGU assessment required"
+          {isAgb && minute.status === "AGB assessment required"
             ? <a className="btn btn-primary btn-sm" href={page}>Assess<span className="sr-only"> {label}</span></a>
-            : !isAgu && isMinistryTurn(minute)
+            : !isAgb && isMinistryTurn(minute)
               ? <a className="btn btn-primary btn-sm" href={page}>Respond<span className="sr-only"> to {label}</span></a>
               : <a className="btn btn-default btn-sm" href={page}>View<span className="sr-only"> {label}</span></a>}
-          {isAgu && minute.status === "Draft" && (
+          {isAgb && minute.status === "Draft" && (
             <a className="btn btn-default btn-sm" href={`#minute-edit/${review.id}/${minute.id}`}>Edit<span className="sr-only"> {label}</span></a>
           )}
         </div>

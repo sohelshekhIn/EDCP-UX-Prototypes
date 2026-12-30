@@ -25,11 +25,11 @@ export function ResponseForm({ review, minute }: { review: Review; minute: Minut
   const [errors, setErrors] = useState<FieldError[]>([]);
   const change = (changes: Partial<ResponseDraft>) => setDraft(last => ({ ...last, ...changes }));
   const openFeedback = minute.tbsFeedback.filter(isUnanswered).length;
-  const recipients = contactNames(review.aguContactIds);
+  const recipients = contactNames(review.agbContactIds);
 
   function saveDraft() {
     saveMinute(review.id, { ...minute, draftResponse: draft, onTrackId: onTrackId.trim() });
-    announce("Draft saved. It has not been sent to AGU.");
+    announce("Draft saved. It has not been sent to AGB.");
   }
 
   function submit(event: FormEvent) {
@@ -38,9 +38,9 @@ export function ResponseForm({ review, minute }: { review: Review; minute: Minut
     setErrors(found);
     if (found.length) return;
     confirm({
-      title: "Submit your response to AGU?",
+      title: "Submit your response to AGB?",
       body: <p>{recipients} will be emailed. You cannot change the response after it is submitted.</p>,
-      confirmLabel: "Submit to AGU",
+      confirmLabel: "Submit to AGB",
       onConfirm: () => {
         const today = todayIso();
         const response: MinistryResponse = {
@@ -59,7 +59,7 @@ export function ResponseForm({ review, minute }: { review: Review; minute: Minut
           history: [...minute.history, { date: today, text: `Response submitted by ${USER_NAME}` }],
         };
         saveMinute(review.id, submitted);
-        showMessageAndEmail("Response submitted to AGU.", "response-submitted", { review, minutes: [submitted], submittedBy: USER_NAME });
+        showMessageAndEmail("Response submitted to AGB.", "response-submitted", { review, minutes: [submitted], submittedBy: USER_NAME });
       },
     });
   }
@@ -75,7 +75,7 @@ export function ResponseForm({ review, minute }: { review: Review; minute: Minut
     <section className="panel-mr" aria-labelledby="respond-heading">
       <h2 id="respond-heading">{HEADINGS[minute.status] ?? "Your response"}</h2>
       {minute.status === "Insufficient Update" && openFeedback > 0 && (
-        <Notice kind="warn" icon="help" title="AGU sent this minute back with TBS Feedback">
+        <Notice kind="warn" icon="help" title="AGB sent this minute back with TBS Feedback">
           <p>Answer {openFeedback === 1 ? "it" : "them"} under TBS Feedback before you submit.</p>
         </Notice>
       )}
@@ -105,7 +105,7 @@ export function ResponseForm({ review, minute }: { review: Review; minute: Minut
         )}
         <div className="form-actions">
           <button type="button" className="btn btn-default" onClick={saveDraft}><Icon name="save" />Save draft</button>
-          <button type="submit" className="btn btn-primary"><Icon name="send" />Submit to AGU</button>
+          <button type="submit" className="btn btn-primary"><Icon name="send" />Submit to AGB</button>
         </div>
         <p className="hint">Submitting emails {recipients}.</p>
       </form>

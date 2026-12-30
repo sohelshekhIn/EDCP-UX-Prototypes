@@ -1,4 +1,4 @@
-// AGU's decision on a submitted response.
+// AGB's decision on a submitted response.
 
 import { useState, type FormEvent } from "react";
 import { DateField, ErrorSummary, errorFor, RadioGroup, TextAreaField } from "../../shared/components/FormFields";
