@@ -1081,9 +1081,6 @@ table.mr tbody th {
 .queue tbody th {
   min-width: 13rem;
 }
-.queue td:nth-last-child(3) {
-  min-width: 12rem;
-}
 table.mr tbody tr:hover {
   background: #fafcfc;
 }

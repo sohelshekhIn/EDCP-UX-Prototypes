@@ -1,4 +1,4 @@
-// The "Next action" shown on the dashboard, the agency record and the playground.
+// The "Next action" shown on the agency record and in the playground.
 
 import type { MinuteProgress, ReviewProgress, Role } from "../types";
 import { NEXT_ACTION } from "../wording";

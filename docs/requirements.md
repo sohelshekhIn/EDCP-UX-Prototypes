@@ -29,7 +29,7 @@ Codes such as RS-01 come from the work items. The number in each heading is the 
 | LD-01 | Show one cycle at a time. An empty cycle says so, and offers AGU Create a review | `CyclePicker.tsx`, `Dashboard.tsx` |
 | LD-02 | Filter by search, ministry, year, type, agency type, lead and stream. Reset clears all but the cycle. A ministry has no ministry filter | `Dashboard.tsx` |
 | LD-03 | AGU needs Total Reviews and a card for every status, including On Hold. Ministry staff need Ministry View to omit On Hold as a status or option; other Ministry status cards stay unchanged. Cards add up to the total and filter the queue. Works when AGU sees the On Hold card, Ministry View has no On Hold card, queue or export status, or held-review status chip, and its other status cards still work as filters | `Dashboard.tsx` |
-| LD-04 | Sort the queue, show who acts next and by when, and open a review | `Dashboard.tsx` |
+| LD-04 | Sort the scheduling queue and open a review. Show Agency, Ministry, Review type, Stream, Status and Open. Do not show an overdue label, Next action or Due date | `Dashboard.tsx` |
 | EX-01 | Export the rows on screen, in the same order | `exportSpreadsheet.ts` |
 
 ## Enhanced and Spending reviews (199572)
@@ -98,7 +98,7 @@ The 50 PBIs break the items above into single use cases. They are in Azure DevOp
 
 | Group | PBIs cover |
 |---|---|
-| Dashboard | Cycle, filters, status cards, queue, next action, export |
+| Dashboard | Cycle, filters, status cards, scheduling queue, export |
 | Create | Type Other, stream, consultant, second review, joint name, copy agencies, opening the record |
 | Record | Header, timeline, actions, setup tab, edit setup, questionnaire tab |
 | Dates | Milestone dates, order, confirming a change, status, next step |

@@ -93,7 +93,7 @@ Details that are easy to miss:
 
 ## Next action
 
-The dashboard and the record show the same next action. The first row that fits is used.
+The review record and playground show the same next action. The first row that fits is used. The scheduling table leaves Agency, Ministry, Review type, Stream, Status and Open. It has no overdue label under Status, Next action or Due date columns. A future separate minutes workflow is expected to show overdue report-backs, next action and due date. This mockup change does not build that workflow or create a Minutes tab, list or screen.
 
 | Situation | AGU sees | Ministry sees |
 |---|---|---|

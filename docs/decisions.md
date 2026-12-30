@@ -29,6 +29,7 @@ What was decided for Mandate Review, why, and what is still open. Written Decemb
 |---|---|---|
 | Three tabs: Dashboard, Create a review, Summary | A side menu took space and showed a dead link | Nov 3. Default, after feedback from Sohel Shekh |
 | The dashboard has the cycle, filters, status cards and queue only. Deadlines and counts are on Summary | The page scrolled too far | Nov 3. Default, after feedback from Sohel Shekh |
+| Scheduling table mockup change: leave Agency, Ministry, Review type, Stream, Status and Open. Remove the overdue label under Status, plus Next action and Due date. A future separate minutes workflow is expected to show overdue report-backs, next action and due date. This change does not build that workflow and creates no Minutes tab, list or screen. Send due reminders stays unchanged | The scheduling table should show only its scheduling fields; the future minutes workflow needs the overdue and next-action fields separately | Dec 30, 2026. User request; name not supplied |
 | The first card counts reviews and reads "Total Reviews" | A joint review of two agencies is one review | Nov 13. Action item A-4 |
 | Ministry View does not display or expose On Hold as a status or option. AGU retains the On Hold status and existing behavior; other Ministry status cards remain unchanged | On Hold is an AGU workflow status, and is not a status the Ministry should see in its view | Dec 30, 2026. User request; name not supplied |
 | Filters include agency type and who leads | Asked for by the business | Nov 13. Action item A-1 |
@@ -82,6 +83,7 @@ Older documents may still say these. Do not bring them back.
 | Six review statuses, including Awaiting ministry and Awaiting AGU (Nov 3) | Status from the dates (Nov 6), then On Hold (Dec 16) |
 | On Hold is available only from In progress or Complete | On Hold is available from Not started, In progress or Complete. Taking it off hold restores Not started when the dates say Not started (2026-12-23) |
 | On Hold allowed a review with any minutes | Minute-containing reviews cannot be newly put on hold. Existing held-with-minutes records can still be taken off hold (2026-12-30) |
+| Mockup change for the scheduling table only: retain Agency, Ministry, Review type, Stream, Status and Open; remove the overdue label under Status, Next action and Due date. Do not add columns or change other screens (Dec 30, 2026) | Scheduling table mockup change, with a future separate minutes workflow and no new Minutes tab, list or screen (Dec 30, 2026) |
 | "Completed" buttons under each date (Nov 6, first version) | Removed later the same day |
 | Each date waits for the one before it (Nov 12) | Optional dates (Nov 13) |
 | "Total Agencies" card (Nov 6) | "Total Reviews" (Nov 13) |
@@ -114,7 +116,7 @@ AGB's comments on the mockup, dated November 27, 2026. Jasmit Jadoria wrote the 
 |---|---|
 | Say AGB everywhere instead of AGU or AGPU | Uses AGU in most places, and AGB in the header |
 | Separate scheduling from minutes. Jasmit Jadoria asked for the same in Workshop 1 (0:15:30 and 0:33:15) | One dashboard covers both |
-| Take the overdue label, **Next action**, **Due date** and **Send due reminders** off the scheduling side, and put them with the minutes | All four are on the dashboard |
+| Take the overdue label, **Next action**, **Due date** and **Send due reminders** off the scheduling side, and put them with the minutes | The approved mockup-only change removes the overdue label, **Next action** and **Due date** from the scheduling table. **Send due reminders** stays unchanged. A future separate minutes workflow is expected to show these fields; no Minutes tab, list or screen is built now |
 | Add review year, agency type, led by, current status and TB/MBC approval date to the scheduling list | None of these is a column. Year, agency type and lead are filters |
 | Add a current status text box that AGB can update, with a log of earlier entries | Not there |
 | Make the minute column wider | Minutes can be long and are hard to read |

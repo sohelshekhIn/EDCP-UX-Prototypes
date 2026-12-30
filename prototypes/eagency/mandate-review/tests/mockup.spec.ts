@@ -199,6 +199,17 @@ test("a joint review can be copied, and a second review in a cycle needs a direc
 
 test("the dashboard filters, sorts, exports and remembers its filters", async ({ page }) => {
   await open(page, "mockup");
+  const queue = page.getByRole("region", { name: "Review work queue table" });
+  await expect(queue.getByRole("columnheader")).toHaveCount(6);
+  for (const label of ["Agency", "Ministry", "Review type", "Stream", "Status", "Open"]) {
+    await expect(queue.getByRole("columnheader", { name: label })).toBeVisible();
+  }
+  for (const label of ["Overdue", "Next action", "Due date"]) {
+    await expect(queue.getByRole("columnheader", { name: label })).toHaveCount(0);
+  }
+  await expect(queue.locator(".st-overdue")).toHaveCount(0);
+  await expect(queue.locator("caption")).toHaveText("Scheduled mandate reviews with their status. Column headers with buttons sort the table.");
+
   await page.getByRole("button", { name: /On Hold/ }).click();
   await expect(page.getByText("1 review of 11 in the 2021–2026 cycle")).toBeVisible();
   await expect(page.getByRole("row").getByText("On Hold", { exact: true })).toBeVisible();
@@ -207,18 +218,38 @@ test("the dashboard filters, sorts, exports and remembers its filters", async ({
   await expect(page.getByRole("button", { name: /On Hold/ })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Reset" }).click();
 
-  await page.getByRole("button", { name: "Agency", exact: true }).click();
   await expect(page.getByRole("columnheader", { name: "Agency" })).toHaveAttribute("aria-sort", "ascending");
   await expect(page.getByRole("rowheader").first()).toContainText("Accessibility Standards Advisory Council");
+  await page.getByRole("button", { name: "Agency", exact: true }).click();
+  await expect(page.getByRole("columnheader", { name: "Agency" })).toHaveAttribute("aria-sort", "descending");
 
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export to Excel" }).click();
-  expect((await download).suggestedFilename()).toBe("mandate-review-queue-2026-11-03.csv");
+  const downloaded = await download;
+  expect(downloaded.suggestedFilename()).toBe("mandate-review-queue-2026-11-03.csv");
+  const exportPath = await downloaded.path();
+  expect(exportPath).not.toBeNull();
+  const exportedCsv = (await readFile(exportPath!, "utf8")).replace(/^\uFEFF/, "");
+  expect(exportedCsv).toContain('"Review ID","Agency / review","Ministry","Review type","Stream","Status"');
+  for (const removedHeading of ['"Overdue"', '"Action owner"', '"Next action"', '"Due date"']) {
+    expect(exportedCsv).not.toContain(removedHeading);
+  }
 });
 
 test("Ministry View does not show On Hold", async ({ page }) => {
   await open(page, "mockup");
   await switchTo(page, AFA);
+
+  const queue = page.getByRole("region", { name: "Review work queue table" });
+  await expect(queue.getByRole("columnheader")).toHaveCount(5);
+  for (const label of ["Agency", "Review type", "Stream", "Status", "Open"]) {
+    await expect(queue.getByRole("columnheader", { name: label })).toBeVisible();
+  }
+  await expect(queue.getByRole("columnheader", { name: "Ministry" })).toHaveCount(0);
+  for (const label of ["Overdue", "Next action", "Due date"]) {
+    await expect(queue.getByRole("columnheader", { name: label })).toHaveCount(0);
+  }
+  await expect(queue.locator(".st-overdue")).toHaveCount(0);
 
   await expect(page.getByRole("button", { name: /On Hold/ })).toHaveCount(0);
   await expect(page.getByText("On Hold", { exact: true })).toHaveCount(0);
@@ -237,6 +268,30 @@ test("Ministry View does not show On Hold", async ({ page }) => {
   await goToScreen(page, "record/MR-2026-02");
   await expect(page.getByRole("heading", { name: "Agri-food research and insurance agencies" })).toBeVisible();
   await expect(page.getByText("On Hold", { exact: true })).toHaveCount(0);
+});
+
+test("joint and draft reviews stay in the schedule without minute deadlines", async ({ page }) => {
+  await open(page, "mockup");
+  const queue = page.getByRole("region", { name: "Review work queue table" });
+
+  const jointReview = queue.getByRole("row", { name: /Agri-food research and insurance agencies/ });
+  await expect(jointReview.getByRole("rowheader")).toBeVisible();
+  await expect(jointReview.getByRole("cell", { name: "Joint" })).toBeVisible();
+
+  const draftReview = queue.getByRole("row", { name: /Algonquin Forestry Authority/ });
+  await expect(draftReview.getByRole("rowheader")).toBeVisible();
+  await expect(draftReview.getByRole("cell", { name: "Due date missing" })).toHaveCount(0);
+});
+
+test("an empty schedule keeps its message and columns", async ({ page }) => {
+  await open(page, "mockup");
+  await page.getByRole("radio", { name: "2027–2032" }).check();
+
+  const queue = page.getByRole("region", { name: "Review work queue table" });
+  await expect(queue.getByRole("columnheader")).toHaveCount(6);
+  await expect(queue.getByRole("cell")).toHaveAttribute("colspan", "6");
+  await expect(queue.getByRole("cell", { name: /No reviews are scheduled in the 2027–2032 cycle yet/ })).toBeVisible();
+  await expect(queue.getByRole("link", { name: "Create a review" })).toBeVisible();
 });
 
 test("the summary lists the minutes behind a number", async ({ page }) => {

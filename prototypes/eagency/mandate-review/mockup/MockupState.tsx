@@ -94,7 +94,7 @@ export function MockupProvider({ children }: { children: ReactNode }) {
   const [memory, setMemory] = useState<ScreenMemory>({
     cycle: "2021-2026",
     filters: NO_FILTERS,
-    sort: { column: "due", ascending: true },
+    sort: { column: "agency", ascending: true },
     recordTab: { reviewId: "", tab: "minutes" },
     deadlineDays: 30,
     summaryPick: null,

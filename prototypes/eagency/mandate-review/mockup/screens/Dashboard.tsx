@@ -4,17 +4,15 @@ import { useState, type ReactNode } from "react";
 import { AGENCIES, CYCLES } from "../../shared/data/referenceLists";
 import { Icon } from "../../shared/components/Icon";
 import {
-  AgencyName, DueDate, DueDateMissing, MinistryOptions, OverdueChip, OwnerBadge, StatusChip, StreamTag,
+  AgencyName, MinistryOptions, StatusChip, StreamTag,
 } from "../../shared/components/Labels";
 import { ScrollableTable } from "../../shared/components/ScrollableTable";
 import { canSendEmail, loadEmailSettings } from "../../shared/email/emailSettings";
 import { sendEmail } from "../../shared/email/sendEmail";
 import { plural } from "../../shared/rules/dates";
-import { isReleased } from "../../shared/rules/minutes";
-import { nextAction, type NextAction } from "../../shared/rules/nextAction";
 import { remindersDue } from "../../shared/rules/reminders";
 import { reviewStatus } from "../../shared/rules/reviewStatus";
-import { calendarYear, findAgency, ministriesOf, ministryNames, overdueMinutes, reviewName, visibleReviews } from "../../shared/rules/reviews";
+import { calendarYear, findAgency, ministriesOf, ministryNames, reviewName, visibleReviews } from "../../shared/rules/reviews";
 import type { Review, ReviewStatus } from "../../shared/types";
 import { LEAD_LABELS, REVIEW_STATUS, STREAMS } from "../../shared/wording";
 import { CyclePicker } from "../CyclePicker";
@@ -43,7 +41,6 @@ function matchesFilters(review: Review, filters: Filters) {
 interface QueueRow {
   review: Review;
   status: ReviewStatus;
-  action: NextAction;
 }
 
 const COLUMNS: { key: string; label: string; sortValue?: (row: QueueRow) => string | number }[] = [
@@ -52,8 +49,6 @@ const COLUMNS: { key: string; label: string; sortValue?: (row: QueueRow) => stri
   { key: "type", label: "Review type", sortValue: row => row.review.type },
   { key: "stream", label: "Stream", sortValue: row => STREAMS[row.review.stream].label },
   { key: "status", label: "Status", sortValue: row => REVIEW_STATUS[row.status].sortOrder },
-  { key: "action", label: "Next action", sortValue: row => row.action.owner + row.action.text },
-  { key: "due", label: "Due date", sortValue: row => row.action.dueDate ?? "" },
 ];
 
 function sortRows(rows: QueueRow[], column: string, ascending: boolean) {
@@ -61,8 +56,6 @@ function sortRows(rows: QueueRow[], column: string, ascending: boolean) {
   return rows.toSorted((a, b) => {
     const [first, second] = [sortValue(a), sortValue(b)];
     if (first === second) return reviewName(a.review).localeCompare(reviewName(b.review));
-    if (first === "") return 1; // Reviews with no due date stay at the bottom either way.
-    if (second === "") return -1;
     return (first < second ? -1 : 1) * (ascending ? 1 : -1);
   });
 }
@@ -73,15 +66,13 @@ export function Dashboard() {
   const isAgu = account.role === "agu";
   const statuses = isAgu ? STATUSES : STATUSES.filter(status => status !== "onHold");
   const cycleLabel = CYCLES[cycle].label;
-  const visibleSort = !isAgu && sort.column === "status"
-    ? { column: "due", ascending: sort.ascending }
-    : sort;
 
   const inCycle = visibleReviews(reviews, account.role, account.ministryId).filter(review => review.cycle === cycle);
   const rows = inCycle
     .filter(review => matchesFilters(review, filters))
-    .map(review => ({ review, status: reviewStatus(review), action: nextAction(review, account.role) }));
-  const shown = sortRows(rows.filter(row => !filters.status || row.status === filters.status), visibleSort.column, visibleSort.ascending);
+    .map(review => ({ review, status: reviewStatus(review) }));
+  const shown = sortRows(rows.filter(row => !filters.status || row.status === filters.status), sort.column, sort.ascending);
+  const visibleColumns = COLUMNS.filter(column => isAgu || column.key !== "ministry");
 
   const setFilter = (name: keyof Filters, value: string) => remember({ filters: { ...filters, [name]: value } });
   function resetFilters() {
@@ -90,15 +81,11 @@ export function Dashboard() {
   }
 
   function exportQueue() {
-    const headings = ["Review ID", "Agency / review", "Ministry", "Review type", "Stream", "Status", "Overdue", "Action owner", "Next action", "Due date"];
-    exportSpreadsheet("mandate-review-queue", cycleLabel, headings, shown.map(({ review, status, action }) => {
-      const overdue = overdueMinutes(review).length;
-      return [
-        review.id, reviewName(review), ministryNames(review), review.type, STREAMS[review.stream].label,
-        !isAgu && status === "onHold" ? "" : REVIEW_STATUS[status].label,
-        overdue ? `Yes (${plural(overdue, "minute")})` : "No", action.owner === "None" ? "No action" : action.owner, action.text, action.dueDate,
-      ];
-    }));
+    const headings = ["Review ID", "Agency / review", "Ministry", "Review type", "Stream", "Status"];
+    exportSpreadsheet("mandate-review-queue", cycleLabel, headings, shown.map(({ review, status }) => [
+      review.id, reviewName(review), ministryNames(review), review.type, STREAMS[review.stream].label,
+      !isAgu && status === "onHold" ? "" : REVIEW_STATUS[status].label,
+    ]));
     announce(`Exported ${plural(shown.length, "review")} to a spreadsheet file.`);
   }
 
@@ -138,13 +125,13 @@ export function Dashboard() {
         </div>
         <ScrollableTable
           className="queue" label="Review work queue table"
-          caption="Mandate reviews with their status, next action and due date. Column headers with buttons sort the table."
+          caption="Scheduled mandate reviews with their status. Column headers with buttons sort the table."
         >
           <thead>
             <tr>
-              {COLUMNS.filter(column => isAgu || column.key !== "ministry").map(column => (
+              {visibleColumns.map(column => (
                 column.sortValue && (isAgu || column.key !== "status")
-                  ? <SortableHeading key={column.key} column={column.key} label={column.label} currentSort={visibleSort} />
+                  ? <SortableHeading key={column.key} column={column.key} label={column.label} currentSort={sort} />
                   : <th key={column.key} scope="col">{column.label}</th>
               ))}
               <th scope="col"><span className="sr-only">Open</span></th>
@@ -154,7 +141,7 @@ export function Dashboard() {
             {shown.map(row => <QueueTableRow key={row.review.id} row={row} isAgu={isAgu} />)}
             {!shown.length && (
               <tr>
-                <td colSpan={isAgu ? 8 : 7} className="empty">
+                <td colSpan={visibleColumns.length + 1} className="empty">
                   {inCycle.length
                     ? <>No reviews match these filters. <button type="button" className="btn-link-plain" onClick={resetFilters}>Reset filters</button></>
                     : <>No reviews are scheduled in the {cycleLabel} cycle yet.{isAgu && <> <a href="#create">Create a review</a></>}</>}
@@ -250,10 +237,8 @@ function SortableHeading({ column, label, currentSort }: {
   );
 }
 
-function QueueTableRow({ row: { review, status, action }, isAgu }: { row: QueueRow; isAgu: boolean }) {
+function QueueTableRow({ row: { review, status }, isAgu }: { row: QueueRow; isAgu: boolean }) {
   const name = reviewName(review);
-  const isMissingDueDate = review.minutes.some(minute =>
-    isReleased(minute) && minute.reportBackRequired && !minute.dueDate && minute.status !== "Addressed");
   return (
     <tr>
       <th scope="row">
@@ -267,14 +252,7 @@ function QueueTableRow({ row: { review, status, action }, isAgu }: { row: QueueR
       <td><StreamTag stream={review.stream} /></td>
       <td><div className="chips">
         {!isAgu && status === "onHold" ? null : <StatusChip status={status} />}
-        <OverdueChip minutes={review.minutes} />
       </div></td>
-      <td><OwnerBadge owner={action.owner} />{action.text}</td>
-      <td>
-        {status === "onHold" ? <span className="due-rel">No action</span>
-          : !action.dueDate && isMissingDueDate ? <DueDateMissing />
-          : <DueDate date={action.dueDate} />}
-      </td>
       <td><a className="btn btn-default btn-sm" href={`#record/${review.id}`}>Open<span className="sr-only"> {name}</span></a></td>
     </tr>
   );

@@ -154,6 +154,9 @@ describe("minutes", () => {
     expect(isOverdue(newMinute({ status: "Addressed", dueDate }))).toBe(false);
     expect(isOverdue(newMinute({ status: "Ministry response required", dueDate: "2026-11-03" }))).toBe(false);
   });
+  test("a blank deadline is not overdue", () => {
+    expect(isOverdue(newMinute({ status: "Ministry response required", dueDate: null }))).toBe(false);
+  });
   test("minutes can be added after the kick-off answer and TB/MBC approval", () => {
     expect(canAddMinutes(newReview({ kickoff: NO, tbMbcApproval: "2026-06-01" }))).toBe(true);
     expect(canAddMinutes(newReview({ kickoff: NO, finalReport: "2026-06-01" }))).toBe(false);
