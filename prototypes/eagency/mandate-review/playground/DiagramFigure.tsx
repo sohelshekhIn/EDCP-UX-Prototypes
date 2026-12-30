@@ -17,7 +17,20 @@ export function DiagramFigure({ diagram: { id, title, description, source } }: {
       <figcaption>{description}</figcaption>
       {failed
         ? <p role="alert">This diagram could not be drawn. Check its text in diagrams.ts.</p>
-        : <div role="img" aria-label={`Diagram: ${title}`} dangerouslySetInnerHTML={{ __html: svg }} />}
+        : <div
+            className={id === "review" ? "diagram-image diagram-image-scrollable" : "diagram-image"}
+            role={id === "review" ? "region" : "img"}
+            aria-label={id === "review" ? `Diagram: ${title}. At narrow widths, scroll horizontally to view it.` : `Diagram: ${title}`}
+            tabIndex={id === "review" ? 0 : undefined}
+            onKeyDown={event => {
+              if (id !== "review" || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+              const region = event.currentTarget;
+              if (region.scrollWidth <= region.clientWidth) return;
+              event.preventDefault();
+              region.scrollBy({ left: event.key === "ArrowRight" ? 80 : -80 });
+            }}
+            dangerouslySetInnerHTML={{ __html: svg }}
+          />}
     </figure>
   );
 }

@@ -110,6 +110,14 @@
   max-width: 100%;
   height: auto;
 }
+.diagram-image-scrollable {
+  overflow-x: auto;
+}
+/* Mermaid emits a percentage-width SVG with an inline max-width; preserve its authored layout width. */
+.diagram-image-scrollable svg {
+  max-width: none !important;
+  min-width: 68rem;
+}
 
 @media (max-width: 62rem) {
   .playground {

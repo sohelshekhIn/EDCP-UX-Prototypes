@@ -32,6 +32,7 @@ flowchart TD
       "A Not started, In progress or Complete review can be put on hold only if it has no minutes. A TB/MBC approved review cannot. Existing held-with-minutes records can still be taken off hold, which restores the date status.",
     source: `
 stateDiagram-v2
+  direction LR
   [*] --> NotStarted: Created
   NotStarted --> InProgress: Kick-off or feedback
   InProgress --> Complete: Final report

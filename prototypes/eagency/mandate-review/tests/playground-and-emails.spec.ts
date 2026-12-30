@@ -25,6 +25,59 @@ test("the playground shows the result of each rule", async ({ page }) => {
   await expect(results).toContainText("No action. All minutes addressed");
 });
 
+test("review transition labels preserve meaning and do not overlap", async ({ page }) => {
+  await open(page, "playground");
+  const reviewDiagram = page.locator(".diagram").filter({ hasText: "How a review moves" });
+  const image = reviewDiagram.locator(".diagram-image-scrollable");
+  await expect(image.locator("svg")).toBeVisible();
+  await expect(image).toHaveRole("region");
+  await expect(image).toHaveAttribute("tabindex", "0");
+  await expect(image).toHaveAccessibleName("Diagram: How a review moves. At narrow widths, scroll horizontally to view it.");
+
+  let labelText: string[] = [];
+  for (const viewportWidth of [1280, 320]) {
+    await page.setViewportSize({ width: viewportWidth, height: 900 });
+    const { labels, clientWidth, scrollWidth } = await image.evaluate(element => ({
+      clientWidth: element.clientWidth,
+      scrollWidth: element.scrollWidth,
+      labels: [...element.querySelectorAll("svg g.edgeLabel > g.label")].map(label => {
+        const bounds = label.getBoundingClientRect();
+        return {
+          text: label.textContent?.trim() ?? "",
+          left: bounds.left,
+          right: bounds.right,
+          top: bounds.top,
+          bottom: bounds.bottom,
+          width: bounds.width,
+        };
+      }),
+    }));
+    labelText = labels.map(label => label.text);
+    const overlaps = labels.flatMap((label, index) => labels.slice(index + 1)
+      .filter(other =>
+        label.left < other.right &&
+        label.right > other.left &&
+        label.top < other.bottom &&
+        label.bottom > other.top,
+      )
+      .map(other => `${label.text} / ${other.text}`));
+    expect(overlaps, `Label overlap at ${viewportWidth}px`).toEqual([]);
+    expect(labels.find(label => label.text === "Put on hold (no minutes)")?.width).toBeGreaterThan(130);
+    if (viewportWidth === 320) {
+      expect(scrollWidth).toBeGreaterThan(clientWidth);
+      await image.focus();
+      const before = await image.evaluate(element => element.scrollLeft);
+      await image.press("ArrowRight");
+      expect(await image.evaluate(element => element.scrollLeft)).toBeGreaterThan(before);
+    }
+  }
+
+  expect(labelText.filter(text => text === "Put on hold (no minutes)")).toHaveLength(3);
+  expect(labelText).toContain("Back to Not started");
+  expect(labelText).toContain("Back to In progress");
+  expect(labelText).toContain("Back to Complete");
+});
+
 test("minutes prevent a new hold in all eligible date statuses", async ({ page }) => {
   await open(page, "playground");
   await page.getByRole("button", { name: "TB/MBC approved" }).click();
