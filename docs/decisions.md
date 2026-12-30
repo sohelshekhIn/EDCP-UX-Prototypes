@@ -163,10 +163,11 @@ The originals stay outside this repo because they include contact details, inter
 | Source | Used for |
 |---|---|
 | Decision log, Nov 3 to Dec 16, 2026, kept by Sohel Shekh | This page |
-| Workshop 1, Nov 4, 2026: transcript, minutes and discussion notes | Status rules. The times quoted on this page were checked against the transcript on December 24, 2026. See the [transcript](transcripts/2026-11-04-workshop-1.md) |
+| Workshop 1, Nov 4, 2026: [transcript](transcripts/2026-11-04-workshop-1.md), [minutes](transcripts/2026-11-04-workshop-1-minutes.md) and [discussion notes](transcripts/2026-11-04-workshop-1-discussion-notes.md) | Status rules. The times quoted on this page were checked against the transcript on December 24, 2026 |
 | Updated requirements, IT draft v3, Oct 5, 2026. File created by Thelesa Riley | Earlier requirements, field by field. The decisions above replace parts of it |
-| Mockup comments from AGB, Nov 27, 2026, written up by Jasmit Jadoria | [Business comments not in the mockup yet](#business-comments-not-in-the-mockup-yet) |
-| Updated requirements from the action items, Nov 13, 2026, prepared by Sohel Shekh. It does not name who asked for each item | Codes such as A-2 and SR-1 |
+| [Mockup comments from AGB, Nov 27, 2026](transcripts/2026-11-27-agb-mockup-comments.md), written up by Jasmit Jadoria | [Business comments not in the mockup yet](#business-comments-not-in-the-mockup-yet) |
+| [Updated requirements from the action items, Nov 13, 2026](transcripts/2026-11-13-updated-requirements-from-action-items.md), prepared by Sohel Shekh. It does not name who asked for each item | Codes such as A-2 and SR-1 |
+| [Requirements and design meeting, Dec 3, 2026](transcripts/2026-12-03-requirements-and-design.md) | Later discussion of status, scheduling and minutes. The captions are automatic. Decisions from this meeting are not yet written onto this page |
 | Mandate Review work items | Codes such as RS-05. See [requirements.md](requirements.md) |
 | 50 Mandate Review PBIs | [requirements.md](requirements.md) |
 | Contact picker brief, Nov 18, 2026 | Contact decisions |
