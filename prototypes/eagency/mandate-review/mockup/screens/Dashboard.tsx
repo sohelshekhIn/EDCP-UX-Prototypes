@@ -71,13 +71,17 @@ export function Dashboard() {
   const { reviews, account, memory, remember, announce } = useMockup();
   const { cycle, filters, sort } = memory;
   const isAgu = account.role === "agu";
+  const statuses = isAgu ? STATUSES : STATUSES.filter(status => status !== "onHold");
   const cycleLabel = CYCLES[cycle].label;
+  const visibleSort = !isAgu && sort.column === "status"
+    ? { column: "due", ascending: sort.ascending }
+    : sort;
 
   const inCycle = visibleReviews(reviews, account.role, account.ministryId).filter(review => review.cycle === cycle);
   const rows = inCycle
     .filter(review => matchesFilters(review, filters))
     .map(review => ({ review, status: reviewStatus(review), action: nextAction(review, account.role) }));
-  const shown = sortRows(rows.filter(row => !filters.status || row.status === filters.status), sort.column, sort.ascending);
+  const shown = sortRows(rows.filter(row => !filters.status || row.status === filters.status), visibleSort.column, visibleSort.ascending);
 
   const setFilter = (name: keyof Filters, value: string) => remember({ filters: { ...filters, [name]: value } });
   function resetFilters() {
@@ -90,7 +94,8 @@ export function Dashboard() {
     exportSpreadsheet("mandate-review-queue", cycleLabel, headings, shown.map(({ review, status, action }) => {
       const overdue = overdueMinutes(review).length;
       return [
-        review.id, reviewName(review), ministryNames(review), review.type, STREAMS[review.stream].label, REVIEW_STATUS[status].label,
+        review.id, reviewName(review), ministryNames(review), review.type, STREAMS[review.stream].label,
+        !isAgu && status === "onHold" ? "" : REVIEW_STATUS[status].label,
         overdue ? `Yes (${plural(overdue, "minute")})` : "No", action.owner === "None" ? "No action" : action.owner, action.text, action.dueDate,
       ];
     }));
@@ -105,12 +110,12 @@ export function Dashboard() {
 
       <section aria-labelledby="status-heading">
         <h2 id="status-heading" className="sr-only">Reviews by status</h2>
-        <ul className="strip">
+        <ul className={isAgu ? "strip" : "strip strip--ministry"}>
           <StatusCard
             label="Total Reviews" icon="event_note" color="all" count={rows.length}
             isPressed={!filters.status} onPress={() => setFilter("status", "")}
           />
-          {STATUSES.map(status => (
+          {statuses.map(status => (
             <StatusCard
               key={status} label={REVIEW_STATUS[status].label} icon={REVIEW_STATUS[status].icon} color={status}
               count={rows.filter(row => row.status === status).length} isPressed={filters.status === status}
@@ -138,15 +143,15 @@ export function Dashboard() {
           <thead>
             <tr>
               {COLUMNS.filter(column => isAgu || column.key !== "ministry").map(column => (
-                column.sortValue
-                  ? <SortableHeading key={column.key} column={column.key} label={column.label} />
+                column.sortValue && (isAgu || column.key !== "status")
+                  ? <SortableHeading key={column.key} column={column.key} label={column.label} currentSort={visibleSort} />
                   : <th key={column.key} scope="col">{column.label}</th>
               ))}
               <th scope="col"><span className="sr-only">Open</span></th>
             </tr>
           </thead>
           <tbody>
-            {shown.map(row => <QueueTableRow key={row.review.id} row={row} showMinistry={isAgu} />)}
+            {shown.map(row => <QueueTableRow key={row.review.id} row={row} isAgu={isAgu} />)}
             {!shown.length && (
               <tr>
                 <td colSpan={isAgu ? 8 : 7} className="empty">
@@ -221,10 +226,14 @@ function StatusCard({ label, icon, color, count, isPressed, onPress }: {
   );
 }
 
-function SortableHeading({ column, label }: { column: string; label: string }) {
-  const { memory, remember, announce } = useMockup();
-  const isSorted = memory.sort.column === column;
-  const { ascending } = memory.sort;
+function SortableHeading({ column, label, currentSort }: {
+  column: string;
+  label: string;
+  currentSort: { column: string; ascending: boolean };
+}) {
+  const { remember, announce } = useMockup();
+  const isSorted = currentSort.column === column;
+  const { ascending } = currentSort;
 
   function sort() {
     const next = isSorted ? !ascending : true;
@@ -241,7 +250,7 @@ function SortableHeading({ column, label }: { column: string; label: string }) {
   );
 }
 
-function QueueTableRow({ row: { review, status, action }, showMinistry }: { row: QueueRow; showMinistry: boolean }) {
+function QueueTableRow({ row: { review, status, action }, isAgu }: { row: QueueRow; isAgu: boolean }) {
   const name = reviewName(review);
   const isMissingDueDate = review.minutes.some(minute =>
     isReleased(minute) && minute.reportBackRequired && !minute.dueDate && minute.status !== "Addressed");
@@ -253,10 +262,13 @@ function QueueTableRow({ row: { review, status, action }, showMinistry }: { row:
           ? <span className="sub">{review.agencyIds.map(id => <AgencyName key={id} agencyId={id} />)}</span>
           : <span className="atype">{findAgency(review.agencyIds[0]).type}</span>}
       </th>
-      {showMinistry && <td>{ministryNames(review)}</td>}
+      {isAgu && <td>{ministryNames(review)}</td>}
       <td>{review.type}{review.type === "Other" && <span className="sub">{review.otherTypeExplanation}</span>}</td>
       <td><StreamTag stream={review.stream} /></td>
-      <td><div className="chips"><StatusChip status={status} /><OverdueChip minutes={review.minutes} /></div></td>
+      <td><div className="chips">
+        {!isAgu && status === "onHold" ? null : <StatusChip status={status} />}
+        <OverdueChip minutes={review.minutes} />
+      </div></td>
       <td><OwnerBadge owner={action.owner} />{action.text}</td>
       <td>
         {status === "onHold" ? <span className="due-rel">No action</span>

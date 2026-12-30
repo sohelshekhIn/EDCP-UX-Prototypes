@@ -30,6 +30,7 @@ What was decided for Mandate Review, why, and what is still open. Written Decemb
 | Three tabs: Dashboard, Create a review, Summary | A side menu took space and showed a dead link | Nov 3. Default, after feedback from Sohel Shekh |
 | The dashboard has the cycle, filters, status cards and queue only. Deadlines and counts are on Summary | The page scrolled too far | Nov 3. Default, after feedback from Sohel Shekh |
 | The first card counts reviews and reads "Total Reviews" | A joint review of two agencies is one review | Nov 13. Action item A-4 |
+| Ministry View does not display or expose On Hold as a status or option. AGU retains the On Hold status and existing behavior; other Ministry status cards remain unchanged | On Hold is an AGU workflow status, and is not a status the Ministry should see in its view | Dec 30, 2026. User request; name not supplied |
 | Filters include agency type and who leads | Asked for by the business | Nov 13. Action item A-1 |
 | Changing the cycle clears the year | Year 6 is 2026 in one cycle and 2032 in the next | Nov 12. Sohel Shekh |
 | The header reads AGB | Matches the other EDCP applications | Nov 3. Sohel Shekh |

@@ -51,7 +51,7 @@ export function AgencyRecord({ review }: { review: Review }) {
       </div>
       <MessageArea />
       <div className="chips">
-        <StatusChip status={status} />
+        {(isAgu || status !== "onHold") && <StatusChip status={status} />}
         <OverdueChip minutes={review.minutes} />
         <span className="tag">{review.type} review</span>
         <StreamTag stream={review.stream} />

@@ -9,7 +9,7 @@ import type { MinuteProgress, ReviewProgress, ReviewStatus } from "../shared/typ
 import { DUE_DATE_MISSING } from "../shared/wording";
 
 export const STATUS_REASON: Record<ReviewStatus, string> = {
-  onHold: "On Hold covers Not started, In progress or Complete. Take it off to go back to the status the dates give.",
+  onHold: "On Hold covers Not started, In progress or Complete. AGU sees it as the review status; Ministry View does not show On Hold as a status. Take it off to go back to the status the dates give.",
   approved: "A TB/MBC date is recorded. This is checked first, so it wins over every other date.",
   complete: "A final report date is recorded.",
   inProgress: "Kick-off is answered, or a report feedback date is in. Yes and No both move the review on.",

@@ -1,5 +1,6 @@
 // Follows a review through the exported mockup, as AGU and as a ministry.
 
+import { readFile } from "node:fs/promises";
 import { AFA, expect, goToScreen, open, switchTo, test } from "./helpers";
 
 test("AGU creates a review, records dates, and adds and releases a minute", async ({ page, emailServer }) => {
@@ -194,6 +195,7 @@ test("the dashboard filters, sorts, exports and remembers its filters", async ({
   await open(page, "mockup");
   await page.getByRole("button", { name: /On Hold/ }).click();
   await expect(page.getByText("1 review of 11 in the 2021–2026 cycle")).toBeVisible();
+  await expect(page.getByRole("row").getByText("On Hold", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Metrolinx", exact: true }).click();
   await page.getByRole("link", { name: "Back to dashboard" }).click();
   await expect(page.getByRole("button", { name: /On Hold/ })).toHaveAttribute("aria-pressed", "true");
@@ -206,6 +208,29 @@ test("the dashboard filters, sorts, exports and remembers its filters", async ({
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export to Excel" }).click();
   expect((await download).suggestedFilename()).toBe("mandate-review-queue-2026-11-03.csv");
+});
+
+test("Ministry View does not show On Hold", async ({ page }) => {
+  await open(page, "mockup");
+  await switchTo(page, AFA);
+
+  await expect(page.getByRole("button", { name: /On Hold/ })).toHaveCount(0);
+  await expect(page.getByText("On Hold", { exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /TB\/MBC approved/ })).toBeVisible();
+
+  const downloadReady = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export to Excel" }).click();
+  const download = await downloadReady;
+  const exportPath = await download.path();
+  expect(exportPath).not.toBeNull();
+  expect(await readFile(exportPath!, "utf8")).not.toContain("On Hold");
+
+  await goToScreen(page, "record/MR-2026-01");
+  await expect(page.getByRole("heading", { name: "Review not found" })).toBeVisible();
+
+  await goToScreen(page, "record/MR-2026-02");
+  await expect(page.getByRole("heading", { name: "Agri-food research and insurance agencies" })).toBeVisible();
+  await expect(page.getByText("On Hold", { exact: true })).toHaveCount(0);
 });
 
 test("the summary lists the minutes behind a number", async ({ page }) => {
